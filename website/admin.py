@@ -201,3 +201,13 @@ class JobApplicationAdmin(admin.ModelAdmin):
     list_display = ('name', 'opening', 'email', 'phone', 'created')
     list_filter = ('opening',)
     search_fields = ('name', 'email', 'phone')
+
+
+from .models import MembershipApplication
+
+
+@admin.register(MembershipApplication)
+class MembershipApplicationAdmin(admin.ModelAdmin):
+    list_display = ('__str__', 'applicant_type', 'applicant_name', 'mobile', 'email', 'gst_no', 'assigned_to', 'created')
+    list_filter = ('applicant_type', 'previous_member', 'assigned_to')
+    search_fields = ('organisation', 'applicant_name', 'email', 'mobile', 'gst_no')

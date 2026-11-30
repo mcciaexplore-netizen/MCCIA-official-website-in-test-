@@ -5,8 +5,26 @@
     <circle cx="10.500" cy="14.500" r="1.800" fill="#00487c"/><circle cx="16" cy="14.500" r="1.800" fill="#00487c"/><circle cx="21.500" cy="14.500" r="1.800" fill="#00487c"/>
   </svg>
 </button>
-<div class="chat-panel" id="chat-panel" role="dialog" aria-label="MSME helpdesk chat" hidden>
-  <div class="chat-head"><span>MSME Helpdesk</span><button type="button" data-chat-close aria-label="Close chat">&times;</button></div>
-  {% if landbot_url %}<iframe title="MSME helpdesk chat" data-src="{{ landbot_url }}" loading="lazy"></iframe>
-  {% else %}<div class="chat-fallback"><p>Our MSME helpdesk can answer your questions about GST, schemes, finance and more.</p><a class="btn-login" href="{% url 'website:msme_helpline' %}">Open MSME Helpline</a></div>{% endif %}
+<div class="chat-panel cn-panel" id="chat-panel" role="dialog" aria-label="Connect with MCCIA" hidden>
+  <div class="chat-head"><span>MCCIA</span><button type="button" data-chat-close aria-label="Close">&times;</button></div>
+  <form class="cn-form" id="cn-form" method="post" action="{% url 'website:msme_connect' %}" novalidate>
+    {% csrf_token %}
+    <p class="cn-intro">We&rsquo;d be happy to connect. Share a few details and our team will get back to you.</p>
+    <label>Person name <b>*</b><input name="name" placeholder="Your full name" required autocomplete="name"></label>
+    <label>Company name <b>*</b><input name="company" placeholder="Company or organisation" required autocomplete="organization"></label>
+    <label>Phone number <b>*</b><input name="phone" type="tel" placeholder="e.g. +91 98765 43210" required autocomplete="tel"></label>
+    <label>Domain <small>(optional)</small>
+      <select name="domain"><option value="">Select a domain</option>{% for d in consult_domains %}<option>{{ d }}</option>{% endfor %}</select>
+    </label>
+    <div class="cn-row">
+      <label>Preferred date <b>*</b><input name="preferred_date" type="date" required></label>
+      <label>Preferred time <b>*</b>
+        <select name="preferred_time" required><option value="">Select time</option>{% for v, t in consult_slots %}<option value="{{ v }}">{{ t }}</option>{% endfor %}</select>
+      </label>
+    </div>
+    <label>Concern <small>(optional)</small><textarea name="concern" rows="3" placeholder="What would you like to discuss?"></textarea></label>
+    <p class="cn-note">Sundays, the 2nd, 4th and 5th Saturdays and MCCIA holidays are not available.</p>
+    <p class="cn-msg" id="cn-msg" role="status"></p>
+    <button class="cn-submit" type="submit">Submit</button>
+  </form>
 </div>

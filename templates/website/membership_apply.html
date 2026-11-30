@@ -1,0 +1,56 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Registration Form - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/memapply.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+<section class="pg-banner"><div class="mb-wrap"><h1 class="split" style="--split: 100%">Registration Form</h1></div></section>
+
+<div class="ma-wrap">
+  <a class="mb-back" href="{% url 'website:membership' %}" aria-label="Back to membership"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+  <form class="ma-card" id="ma-form" action="{% url 'website:membership_apply_submit' %}" method="post" novalidate>
+    {% csrf_token %}
+    <ol class="ma-steps" aria-label="Progress"><li class="on">Previous membership</li><li>GST</li><li>Your details</li></ol>
+
+    <fieldset class="ma-step" data-step="1">
+      <legend>Were you a MCCIA member previously?</legend>
+      <div class="ma-radios"><label><input type="radio" name="previous_member" value="yes"> Yes</label><label><input type="radio" name="previous_member" value="no" checked> No</label></div>
+      <div id="ma-prev" hidden>
+        <p class="ma-help">Please provide any of the following details</p>
+        <label>Previous Membership Number<input name="previous_membership_no"></label>
+        <label>Udyam Certificate Number<input name="previous_udyam"></label>
+        <label>Pan Number<input name="previous_pan" maxlength="10" style="text-transform:uppercase"></label>
+      </div>
+      <p class="ma-err" role="alert"></p>
+      <button type="button" class="ma-btn" data-next>Submit</button>
+    </fieldset>
+
+    <fieldset class="ma-step" data-step="2" hidden>
+      <legend>GST</legend>
+      <div class="ma-radios"><label><input type="radio" name="gst_applicable" value="yes" checked> Yes</label><label><input type="radio" name="gst_applicable" value="no"> Not Applicable</label></div>
+      <label id="ma-gst">Enter Gst Number<input name="gst_no" maxlength="15" placeholder="e.g. 27ABCDE1234F1Z5" style="text-transform:uppercase"></label>
+      <p class="ma-err" role="alert"></p>
+      <div class="ma-nav"><button type="button" class="ma-btn ghost" data-back>Back</button><button type="button" class="ma-btn" data-next>Continue</button></div>
+    </fieldset>
+
+    <fieldset class="ma-step" data-step="3" hidden>
+      <legend>Applicant details</legend>
+      <div class="ma-radios"><label><input type="radio" name="applicant_type" value="Organization" checked> Organization</label><label><input type="radio" name="applicant_type" value="Individual"> Individual</label></div>
+      <div id="ma-org">
+        <label>Organisation Name <b>*</b><input name="organisation" autocomplete="organization"><small>Please enter Company/Organisation name as per company's registration</small></label>
+        <label>Contact Person Name <b>*</b><input name="contact_person"></label>
+      </div>
+      <label>Applicant Name <b>*</b><input name="applicant_name" autocomplete="name"><small>Please enter your name in the format Mr/Mrs FirstName LastName</small></label>
+      <div class="ma-phone"><label>Code<select name="country_code"><option>+91</option><option>+90</option><option>+93</option><option>+1</option><option>+44</option><option>+971</option></select></label>
+        <label>Mobile Number <b>*</b><input name="mobile" type="tel" autocomplete="tel-national"></label></div>
+      <label>Email ID <b>*</b><input name="email" type="email" autocomplete="email"></label>
+      <p class="ma-err" role="alert"></p>
+      <div class="ma-nav"><button type="button" class="ma-btn ghost" data-back>Back</button><button type="submit" class="ma-btn">Submit</button></div>
+    </fieldset>
+
+    <div class="ma-done" id="ma-done" hidden><h2>Thank you!</h2><p></p><a class="ma-btn" href="{% url 'website:membership' %}">Back to Membership</a></div>
+    <p class="ma-foot">By submitting you accept the <a href="https://mcciapune.com/media/printmedia/MCCIA_Terms_of_Use.pdf" target="_blank" rel="noopener">Terms of Use</a> and <a href="https://mcciapune.com/media/printmedia/MCCIA_Privacy_Policy.pdf" target="_blank" rel="noopener">Privacy Policy</a>. Need help? Call 020-25709000.</p>
+  </form>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/memapply.js' %}?v={{ asset_v }}"></script>{% endblock %}
