@@ -23,8 +23,8 @@
   </div>
 
   <div class="mb-cta">
-    <a class="btn-apply" href="#">Apply for New Membership</a>
-    <a class="btn-apply alt" href="#">Renew Old Membership</a>
+    <a class="btn-apply" href="{% url 'website:membership_apply' %}">Apply for New Membership</a>
+    <a class="btn-apply alt" href="#" data-signin>Renew Old Membership</a>
   </div>
 
   <!-- Benefits -->
@@ -50,7 +50,7 @@
       <li class="mb-step"><span class="mb-num">3</span><img src="{% static 'img/mb/step3.svg' %}" alt="" width="110" height="110"><span>Receive a Membership Number</span></li>
       <li class="mb-step"><span class="mb-num">4</span><img src="{% static 'img/mb/step4.svg' %}" alt="" width="110" height="110"><span>Enjoy exclusive access to our services</span></li>
     </ol>
-    <div class="mb-cta"><a class="btn-apply" href="#">Apply for New Membership</a></div>
+    <div class="mb-cta"><a class="btn-apply" href="{% url 'website:membership_apply' %}">Apply for New Membership</a></div>
   </section>
 
   <h2 class="mb-h mb-testi-h"><span>Testimonials</span></h2>

@@ -1,0 +1,357 @@
+erDiagram
+  MembershipApplication {
+    BigAuto id PK
+    Boolean previous_member
+    Char previous_membership_no
+    Char previous_udyam
+    Char previous_pan
+    Boolean gst_applicable
+    Char gst_no
+    Char applicant_type
+    Char organisation
+    Char contact_person
+    Char applicant_name
+    Char country_code
+    Char mobile
+    Char email
+    Char assigned_to
+    DateTime created
+  }
+  ConsultationRequest {
+    BigAuto id PK
+    Char name
+    Char company
+    Char phone
+    Char domain
+    Date preferred_date
+    Time preferred_time
+    Text concern
+    DateTime created
+  }
+  AdvisoryContact {
+    BigAuto id PK
+    Char name
+    Char email
+    Char topic
+    PositiveInteger order
+    Boolean is_active
+  }
+  VisaContact {
+    BigAuto id PK
+    Char name
+    Char email
+    Char topic
+    PositiveInteger order
+    Boolean is_active
+  }
+  NewsletterSubscriber {
+    BigAuto id PK
+    Char name
+    Char organisation
+    Char email UK
+    DateTime created_at
+  }
+  CareerOpening {
+    BigAuto id PK
+    Char code
+    Char title
+    Char location
+    Char job_type
+    PositiveSmallInteger experience_min
+    PositiveSmallInteger experience_max
+    Text description
+    PositiveInteger order
+    Boolean is_active
+  }
+  JobApplication {
+    BigAuto id PK
+    int opening FK
+    Char name
+    Char email
+    Char phone
+    File resume
+    Text message
+    DateTime created
+  }
+  AwardNomination {
+    BigAuto id PK
+    Char award_slug
+    Char award_title
+    Char applicant
+    Char email
+    Char phone
+    JSON data
+    JSON files
+    DateTime created
+  }
+  Committee {
+    BigAuto id PK
+    Char title
+    Text description
+    File icon
+    Char link
+    PositiveSmallInteger order
+    Boolean is_active
+    Slug slug
+    PositiveSmallInteger menu_order
+    Boolean in_cards
+    Boolean in_menu
+    Char activities_title
+    Text activities
+    Char achievements_title
+    Text achievements
+  }
+  CommitteeMember {
+    BigAuto id PK
+    int committee FK
+    Char name
+    Char email
+    Char designation
+    PositiveSmallInteger order
+  }
+  PastPresident {
+    BigAuto id PK
+    Char name
+    Char term
+    File photo
+    PositiveInteger order
+    Boolean is_active
+  }
+  Milestone {
+    BigAuto id PK
+    PositiveSmallInteger year
+    Char title
+    File photo
+    PositiveSmallInteger order
+  }
+  VisionMission {
+    BigAuto id PK
+    Text vision
+    Text mission
+  }
+  Office {
+    BigAuto id PK
+    Char name
+    Slug slug UK
+    Char address
+    File card_image
+    Boolean has_tour
+    PositiveSmallInteger order
+  }
+  Panorama {
+    BigAuto id PK
+    int office FK
+    Char hall_name
+    File image
+    File thumbnail
+    Char book_url
+    PositiveSmallInteger order
+  }
+  Event {
+    BigAuto id PK
+    Char title
+    File poster
+    DateTime start_at
+    Date end_date
+    Time end_time
+    Char program
+    PositiveInteger price
+    Char location
+    Char venue
+    Char register_url
+    Boolean is_active
+  }
+  Interest {
+    BigAuto id PK
+    Char name UK
+  }
+  FlagshipEvent {
+    BigAuto id PK
+    Char title
+    File image
+    Char link
+    PositiveSmallInteger order
+    Boolean is_active
+  }
+  PastEventCategory {
+    BigAuto id PK
+    Char title
+    File image
+    Char link
+    PositiveSmallInteger order
+    Boolean is_active
+  }
+  PastEventReport {
+    BigAuto id PK
+    Char title
+    File cover
+    File file
+    PositiveInteger order
+    Boolean is_active
+  }
+  Initiative {
+    BigAuto id PK
+    Char title
+    Text description
+    File icon
+    Char link
+    PositiveSmallInteger order
+    Boolean is_active
+  }
+  Blog {
+    BigAuto id PK
+    Char title
+    File image
+    Char tags
+    Date published_on
+    Char link
+    PositiveInteger order
+    Boolean is_active
+  }
+  Testimonial {
+    BigAuto id PK
+    Text quote
+    Char name
+    Char designation
+    File photo
+    Boolean is_active
+    PositiveSmallInteger order
+  }
+  StoryGroup {
+    BigAuto id PK
+    Char title
+    File cover
+    PositiveSmallInteger order
+  }
+  Story {
+    BigAuto id PK
+    int group FK
+    File image
+    Char caption
+    Char link
+    Boolean is_active
+    DateTime created_at
+  }
+  CeweVideo {
+    BigAuto id PK
+    Char title
+    Char youtube_id
+    PositiveSmallInteger order
+    Boolean is_active
+  }
+  CewePanorama {
+    BigAuto id PK
+    Char title
+    File image
+    PositiveSmallInteger order
+    Boolean is_active
+  }
+  Lounge {
+    BigAuto id PK
+    Char name
+    Char tag
+    File photo
+    Char location
+    Char address
+    Char rental
+    Char phone
+    Char contact_name
+    Char email
+    PositiveSmallInteger capacity
+    PositiveInteger rate_2h
+    PositiveInteger rate_4h
+    PositiveInteger rate_8h
+    PositiveInteger rate_extra
+    PositiveInteger booked_others
+    Char book_url
+    PositiveSmallInteger order
+    Boolean is_active
+  }
+  LoungeNotice {
+    BigAuto id PK
+    Char text
+    PositiveSmallInteger order
+    Boolean is_active
+  }
+  Studio {
+    BigAuto id PK
+    Char name
+    Char tag
+    File photo
+    Char address
+    Char contact_name
+    Char phone
+    Char email
+    Text facilities
+    PositiveInteger rate_member
+    PositiveInteger rate_non_member
+    Char book_url
+    PositiveSmallInteger order
+    Boolean is_active
+  }
+  LibraryCategory {
+    BigAuto id PK
+    Char name
+    PositiveInteger order
+    Boolean is_active
+  }
+  LibraryStat {
+    BigAuto id PK
+    Char count
+    Char label
+    PositiveInteger order
+  }
+  User {
+    Auto id PK
+    Char password
+    DateTime last_login
+    Boolean is_superuser
+    Char username UK
+    Char first_name
+    Char last_name
+    Char email
+    Boolean is_staff
+    Boolean is_active
+    DateTime date_joined
+  }
+  Group {
+    Auto id PK
+    Char name UK
+  }
+  Permission {
+    Auto id PK
+    Char name
+    int content_type FK
+    Char codename
+  }
+  ContentType {
+    Auto id PK
+    Char app_label
+    Char model
+  }
+  LogEntry {
+    Auto id PK
+    DateTime action_time
+    int user FK
+    int content_type FK
+    Text object_id
+    Char object_repr
+    PositiveSmallInteger action_flag
+    Text change_message
+  }
+  Session {
+    Char session_key PK
+    Text session_data
+    DateTime expire_date
+  }
+  CareerOpening |o--o{ JobApplication : "opening"
+  Committee ||--o{ CommitteeMember : "committee"
+  Office ||--o{ Panorama : "office"
+  Event }o--o{ Interest : "interests"
+  StoryGroup ||--o{ Story : "group"
+  User }o--o{ Group : "groups"
+  User }o--o{ Permission : "user_permissions"
+  Group }o--o{ Permission : "permissions"
+  ContentType ||--o{ Permission : "content_type"
+  User ||--o{ LogEntry : "user"
+  ContentType |o--o{ LogEntry : "content_type"

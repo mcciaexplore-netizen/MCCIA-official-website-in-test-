@@ -2,6 +2,11 @@ from datetime import timedelta, datetime
 
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
+import logging
+
+import time as _time
+
+from django.db import OperationalError, transaction
 from django.db.models import Prefetch
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -725,6 +730,19 @@ def msme_helpline(request):
         'domain_choices': [d for d, _ in ConsultationRequest.DOMAINS]})
 
 
+MCCIA_HOLIDAYS_RECURRING = {'01-01', '01-26', '05-01', '08-15', '10-02', '12-25'}
+MCCIA_HOLIDAYS = {'2026-03-19', '2026-08-28', '2026-09-14', '2026-09-25', '2026-10-20', '2026-11-09', '2026-11-10', '2026-11-11'}
+
+
+def is_bookable_date(d):
+    """Consultation days: Mon-Fri, plus only the 1st and 3rd Saturday; never a holiday (same rule as the live site)."""
+    if d.weekday() == 6:
+        return False
+    if d.weekday() == 5 and (d.day - 1) // 7 + 1 not in (1, 3):
+        return False
+    return d.strftime('%m-%d') not in MCCIA_HOLIDAYS_RECURRING and d.isoformat() not in MCCIA_HOLIDAYS
+
+
 @require_POST
 def msme_connect(request):
     """POST /initiatives/msme-helpline/connect/  - "Connect with Us" consultation request.
@@ -750,8 +768,8 @@ def msme_connect(request):
     if p.get('preferred_date'):
         try:
             date = datetime.strptime(p['preferred_date'], '%Y-%m-%d').date()
-            if date.weekday() == 6:
-                errors['preferred_date'] = 'Sundays are not available.'
+            if not is_bookable_date(date):
+                errors['preferred_date'] = 'Sundays, 2nd/4th/5th Saturdays and MCCIA holidays are unavailable.'
         except ValueError:
             errors['preferred_date'] = 'Enter a valid date.'
     if p.get('preferred_time'):
@@ -1464,3 +1482,147 @@ def hall_booking(request):
     return render(request, 'website/hall_booking.html', {
         'hall': hall, 'pano_url': pano_url, 'pano_preview': pano_preview, 'office_slug': _HALL_OFFICE.get(hall['loc'], ''),
         'hall_json': {k: hall[k] for k in ('id', 'name', 'member', 'non_member')}})
+
+
+_GST_RE = _re.compile(r'^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$')
+_PAN_RE = _re.compile(r'^[A-Z]{5}\d{4}[A-Z]$')
+
+
+def membership_apply(request):
+    """GET /memberships/membership-basic-form/  - "Apply for New Membership" registration form (3 steps)."""
+    return render(request, 'website/membership_apply.html')
+
+
+_audit = logging.getLogger('website.membership')
+DEFAULT_OFFICERS = ['Membership Desk 1', 'Membership Desk 2', 'Membership Desk 3']
+
+
+def assign_officer():
+    """Load distribution: pick the membership officer with the fewest open applications.
+
+    Officers come from settings.MEMBERSHIP_OFFICERS (default: 3 desks). Ties go to the first in list order, so
+    equal load rotates round-robin as counts grow. Call inside transaction.atomic() so two simultaneous
+    submissions do not both read the same counts (select_for_update locks the rows on databases that support it).
+    """
+    from django.conf import settings
+    from django.db.models import Count
+    from .models import MembershipApplication
+    officers = list(getattr(settings, 'MEMBERSHIP_OFFICERS', DEFAULT_OFFICERS))
+    counts = dict(MembershipApplication.objects.select_for_update().filter(assigned_to__in=officers)
+                  .values_list('assigned_to').annotate(n=Count('id')))
+    return min(officers, key=lambda o: (counts.get(o, 0), officers.index(o)))
+
+
+def _rate_limited(request):
+    """Per-IP throttle for the public form/sign-in POSTs (settings.MEMBERSHIP_RATE_LIMIT per minute, default 60)."""
+    from django.conf import settings
+    from django.core.cache import cache
+    limit = getattr(settings, 'MEMBERSHIP_RATE_LIMIT', 60)
+    key = 'mrl:%s:%s' % (request.path, request.META.get('REMOTE_ADDR', ''))
+    cache.add(key, 0, 60)
+    try:
+        return cache.incr(key) > limit
+    except ValueError:
+        return False
+
+
+@require_POST
+def membership_apply_submit(request):
+    """POST /memberships/membership-basic-form/submit/  - saves a MembershipApplication.
+
+    Form fields: previous_member (yes/no), previous_membership_no / previous_udyam / previous_pan (when yes,
+    at least one), gst_applicable (yes/no), gst_no (15-char GSTIN when applicable), applicant_type
+    (Organization|Individual), organisation (Organization only), contact_person, applicant_name, country_code,
+    mobile (10-15 digits), email. 201 {"ok": true, "message"} or 400 {"ok": false, "errors": {field: msg}}.
+    """
+    from .models import MembershipApplication
+    if _rate_limited(request):
+        return JsonResponse({'ok': False, 'errors': {'__all__': 'Too many requests. Please wait a minute.'}}, status=429)
+    p = request.POST
+    g = lambda k: p.get(k, '').strip()
+    prev, gst_on = g('previous_member') == 'yes', g('gst_applicable') != 'no'
+    kind, gst, pan = g('applicant_type'), g('gst_no').upper(), g('previous_pan').upper()
+    errors = {}
+    if prev and not (g('previous_membership_no') or g('previous_udyam') or pan):
+        errors['previous_membership_no'] = 'Please provide any one previous detail.'
+    if pan and not _PAN_RE.match(pan):
+        errors['previous_pan'] = 'Please provide valid Pan Number.'
+    if gst_on and not _GST_RE.match(gst):
+        errors['gst_no'] = 'Please enter a valid GST Number.'
+    if kind not in ('Organization', 'Individual'):
+        errors['applicant_type'] = 'Choose Organization or Individual.'
+    if kind == 'Organization':
+        if len(g('organisation')) < 2:
+            errors['organisation'] = 'Please enter valid Organization name.'
+        if not g('contact_person'):
+            errors['contact_person'] = 'Please enter the contact person name.'
+    if len(g('applicant_name')) < 3:
+        errors['applicant_name'] = 'Please provide your valid name.'
+    if not 10 <= len(''.join(c for c in g('mobile') if c.isdigit())) <= 15:
+        errors['mobile'] = 'Please provide valid Mobile Number.'
+    try:
+        validate_email(g('email'))
+    except ValidationError:
+        errors['email'] = 'Please provide your valid Email ID.'
+    if errors:
+        return JsonResponse({'ok': False, 'errors': errors}, status=400)
+    fields = dict(
+        previous_member=prev, previous_membership_no=g('previous_membership_no'), previous_udyam=g('previous_udyam'),
+        previous_pan=pan, gst_applicable=gst_on, gst_no=gst if gst_on else '', applicant_type=kind,
+        organisation=g('organisation') if kind == 'Organization' else '', contact_person=g('contact_person'),
+        applicant_name=g('applicant_name'), country_code=g('country_code') or '+91', mobile=g('mobile'), email=g('email'))
+    for attempt in range(6):  # SQLite allows one writer at a time: back off and retry instead of failing the user
+        try:
+            with transaction.atomic():
+                officer = assign_officer()
+                app = MembershipApplication.objects.create(assigned_to=officer, **fields)
+            break
+        except OperationalError:
+            if attempt == 5:
+                return JsonResponse({'ok': False, 'errors': {'__all__': 'Server is busy. Please try again.'}}, status=503)
+            _time.sleep(0.05 * (attempt + 1))
+    _audit.info('membership application id=%s assigned_to=%s', app.pk, officer)
+    return JsonResponse({'ok': True, 'message': 'Thank you. Your application is received. Our Membership Department will contact you shortly.'}, status=201)
+
+
+@require_POST
+def member_signin(request):
+    """POST /memberships/signin/  - Sign in modal (Login button / Renew Old Membership).
+
+    Form: username (Membership No. or email), password, robot (checkbox - a simple human check; real
+    reCAPTCHA needs site keys). 200 {"ok": true, "next": url} or 400 {"ok": false, "errors": {field: msg}}.
+    Errors: "Invalid Username" (no such account), "Invalid Password".
+    """
+    from django.contrib.auth import authenticate, get_user_model, login
+    if _rate_limited(request):
+        return JsonResponse({'ok': False, 'errors': {'robot': 'Too many attempts. Please wait a minute.'}}, status=429)
+    p = request.POST
+    ident, pw = p.get('username', '').strip(), p.get('password', '')
+    errors = {}
+    if not ident:
+        errors['username'] = 'Please enter Membership No. or Email ID.'
+    if not pw:
+        errors['password'] = 'Please enter your password.'
+    if not p.get('robot'):
+        errors['robot'] = 'Please confirm you are not a robot.'
+    if errors:
+        return JsonResponse({'ok': False, 'errors': errors}, status=400)
+    U = get_user_model()
+    user = U.objects.filter(username__iexact=ident).first() or U.objects.filter(email__iexact=ident).first()
+    if not user:
+        return JsonResponse({'ok': False, 'errors': {'username': 'Invalid Username'}}, status=400)
+    if not authenticate(request, username=user.get_username(), password=pw):
+        return JsonResponse({'ok': False, 'errors': {'password': 'Invalid Password'}}, status=400)
+    login(request, user)
+    return JsonResponse({'ok': True, 'next': '/membership/'})
+
+
+@require_POST
+def member_forgot(request):
+    """POST /memberships/forgot/  - "Send Reset Link". Always answers the same message (no account probing).
+
+    No email backend is configured yet, so no mail is sent; the request is just acknowledged.
+    """
+    if not request.POST.get('identifier', '').strip():
+        return JsonResponse({'ok': False, 'errors': {'identifier': 'Please enter Membership No. or Email ID.'}}, status=400)
+    return JsonResponse({'ok': True, 'message': 'If the account exists, a reset link will be sent. For help call 020-25709000.'})

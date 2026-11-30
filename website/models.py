@@ -645,3 +645,29 @@ class JobApplication(models.Model):
 
     def __str__(self):
         return '%s - %s' % (self.name, self.opening or 'General')
+
+
+class MembershipApplication(models.Model):
+    """A "new membership" registration from /memberships/membership-basic-form/."""
+    previous_member = models.BooleanField(default=False)
+    previous_membership_no = models.CharField(max_length=40, blank=True)
+    previous_udyam = models.CharField(max_length=40, blank=True)
+    previous_pan = models.CharField(max_length=10, blank=True)
+    gst_applicable = models.BooleanField(default=True)
+    gst_no = models.CharField(max_length=15, blank=True)
+    applicant_type = models.CharField(max_length=12, choices=[('Organization', 'Organization'), ('Individual', 'Individual')])
+    organisation = models.CharField(max_length=200, blank=True)
+    contact_person = models.CharField(max_length=120, blank=True)
+    applicant_name = models.CharField(max_length=120)
+    country_code = models.CharField(max_length=6, default='+91')
+    mobile = models.CharField(max_length=15)
+    email = models.EmailField()
+    assigned_to = models.CharField(max_length=60, blank=True, db_index=True)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created']
+
+    def __str__(self):
+        return self.organisation or self.applicant_name
+

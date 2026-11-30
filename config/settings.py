@@ -42,6 +42,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'django.middleware.gzip.GZipMiddleware',  # compress HTML/JSON (about 5x smaller)
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -80,6 +81,11 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
+        # Concurrency: wait up to 20s for the write lock instead of failing, take the write lock up front
+        # (IMMEDIATE) so transactions queue cleanly, and use WAL so readers never block the writer.
+        'OPTIONS': {'timeout': 20, 'transaction_mode': 'IMMEDIATE', 'init_command': 'PRAGMA journal_mode=WAL;'},
+        # UAT/test runs use a real file (not shared in-memory) so locking behaves like production.
+        'TEST': {'NAME': BASE_DIR / 'test_uat.sqlite3'},
     }
 }
 

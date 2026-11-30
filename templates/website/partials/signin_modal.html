@@ -1,0 +1,38 @@
+{% load static %}
+<dialog class="si-dlg" id="si-dlg" aria-label="Sign in">
+  <button type="button" class="si-x" data-si-close aria-label="Close">&times;</button>
+  <img class="si-logo" src="{% static 'img/logo-header.png' %}" alt="MCCIA" width="150">
+
+  <form class="si-pane" id="si-login" action="{% url 'website:member_signin' %}" method="post" novalidate>
+    {% csrf_token %}
+    <h2>Sign in</h2>
+    <input name="username" placeholder="Membership No. or Email ID" autocomplete="username" aria-label="Username">
+    <p class="si-err" data-for="username"></p>
+    <button type="button" class="si-link right" data-si-show="si-fmn">Forgot Membership No.?</button>
+    <input name="password" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
+    <p class="si-err" data-for="password"></p>
+    <button type="button" class="si-link right" data-si-show="si-fpw">Forgot Password?</button>
+    <label class="si-robot"><input type="checkbox" name="robot"> <span>I'm not a robot</span></label>
+    <p class="si-err" data-for="robot"></p>
+    <button class="si-btn" type="submit">Login</button>
+    <a class="si-link" href="{% url 'website:membership_apply' %}">Sign up</a>
+    <p class="si-help">Facing trouble logging in? Contact Membership Department at 020-25709000.</p>
+  </form>
+
+  <form class="si-pane" id="si-fpw" action="{% url 'website:member_forgot' %}" method="post" hidden novalidate>
+    {% csrf_token %}
+    <h2>Forgot Password?</h2>
+    <ul class="si-list"><li>For members, please enter Membership No.</li><li>For non-members, please enter Email ID</li></ul>
+    <input name="identifier" placeholder="Membership No. or Email ID" aria-label="Membership No. or Email ID">
+    <p class="si-err" data-for="identifier"></p>
+    <p class="si-ok" data-ok></p>
+    <button class="si-btn" type="submit">Send Reset Link</button>
+    <button type="button" class="si-link" data-si-show="si-login">Back to Login</button>
+  </form>
+
+  <div class="si-pane" id="si-fmn" hidden>
+    <h2>Forgot Membership No.?</h2>
+    <p class="si-help left">The Username is the Email ID or Membership Number associated with the account. If you do not know the email ID, please get in touch with our Membership Department at 02025709168 for your account details.</p>
+    <button type="button" class="si-link" data-si-show="si-login">Back to Login</button>
+  </div>
+</dialog>

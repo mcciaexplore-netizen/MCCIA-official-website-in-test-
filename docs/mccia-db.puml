@@ -1,0 +1,380 @@
+@startuml
+title MCCIA website - database class diagram (generated from Django models)
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam class { BackgroundColor White BorderColor #00487c HeaderBackgroundColor #00487c }
+hide empty methods
+
+package "Membership Enquiries Careers" {
+  class MembershipApplication <<table website_membershipapplication>> {
+    {PK} id : BigAuto
+    previous_member : Boolean
+    previous_membership_no : Char
+    previous_udyam : Char
+    previous_pan : Char
+    gst_applicable : Boolean
+    gst_no : Char
+    applicant_type : Char
+    organisation : Char
+    contact_person : Char
+    applicant_name : Char
+    country_code : Char
+    mobile : Char
+    email : Char
+    assigned_to : Char
+    created : DateTime
+  }
+  class ConsultationRequest <<table website_consultationrequest>> {
+    {PK} id : BigAuto
+    name : Char
+    company : Char
+    phone : Char
+    domain : Char
+    preferred_date : Date?
+    preferred_time : Time?
+    concern : Text
+    created : DateTime
+  }
+  class AdvisoryContact <<table website_advisorycontact>> {
+    {PK} id : BigAuto
+    name : Char
+    email : Char
+    topic : Char
+    order : PositiveInteger
+    is_active : Boolean
+  }
+  class VisaContact <<table website_visacontact>> {
+    {PK} id : BigAuto
+    name : Char
+    email : Char
+    topic : Char
+    order : PositiveInteger
+    is_active : Boolean
+  }
+  class NewsletterSubscriber <<table website_newslettersubscriber>> {
+    {PK} id : BigAuto
+    name : Char
+    organisation : Char
+    {unique} email : Char
+    created_at : DateTime
+  }
+  class CareerOpening <<table website_careeropening>> {
+    {PK} id : BigAuto
+    code : Char
+    title : Char
+    location : Char
+    job_type : Char
+    experience_min : PositiveSmallInteger
+    experience_max : PositiveSmallInteger
+    description : Text
+    order : PositiveInteger
+    is_active : Boolean
+  }
+  class JobApplication <<table website_jobapplication>> {
+    {PK} id : BigAuto
+    opening : FK CareerOpening?
+    name : Char
+    email : Char
+    phone : Char
+    resume : File
+    message : Text
+    created : DateTime
+  }
+  class AwardNomination <<table website_awardnomination>> {
+    {PK} id : BigAuto
+    award_slug : Char
+    award_title : Char
+    applicant : Char
+    email : Char
+    phone : Char
+    data : JSON
+    files : JSON
+    created : DateTime
+  }
+}
+
+package "About Us Committees" {
+  class Committee <<table website_committee>> {
+    {PK} id : BigAuto
+    title : Char
+    description : Text
+    icon : File
+    link : Char
+    order : PositiveSmallInteger
+    is_active : Boolean
+    slug : Slug
+    menu_order : PositiveSmallInteger
+    in_cards : Boolean
+    in_menu : Boolean
+    activities_title : Char
+    activities : Text
+    achievements_title : Char
+    achievements : Text
+  }
+  class CommitteeMember <<table website_committeemember>> {
+    {PK} id : BigAuto
+    committee : FK Committee
+    name : Char
+    email : Char
+    designation : Char
+    order : PositiveSmallInteger
+  }
+  class PastPresident <<table website_pastpresident>> {
+    {PK} id : BigAuto
+    name : Char
+    term : Char
+    photo : File
+    order : PositiveInteger
+    is_active : Boolean
+  }
+  class Milestone <<table website_milestone>> {
+    {PK} id : BigAuto
+    year : PositiveSmallInteger
+    title : Char
+    photo : File
+    order : PositiveSmallInteger
+  }
+  class VisionMission <<table website_visionmission>> {
+    {PK} id : BigAuto
+    vision : Text
+    mission : Text
+  }
+  class Office <<table website_office>> {
+    {PK} id : BigAuto
+    name : Char
+    {unique} slug : Slug
+    address : Char
+    card_image : File
+    has_tour : Boolean
+    order : PositiveSmallInteger
+  }
+  class Panorama <<table website_panorama>> {
+    {PK} id : BigAuto
+    office : FK Office
+    hall_name : Char
+    image : File
+    thumbnail : File
+    book_url : Char
+    order : PositiveSmallInteger
+  }
+}
+
+package "Events Content" {
+  class Event <<table website_event>> {
+    {PK} id : BigAuto
+    title : Char
+    poster : File
+    start_at : DateTime
+    end_date : Date?
+    end_time : Time?
+    program : Char
+    price : PositiveInteger?
+    location : Char
+    venue : Char
+    register_url : Char
+    is_active : Boolean
+  }
+  class Interest <<table website_interest>> {
+    {PK} id : BigAuto
+    {unique} name : Char
+  }
+  class FlagshipEvent <<table website_flagshipevent>> {
+    {PK} id : BigAuto
+    title : Char
+    image : File
+    link : Char
+    order : PositiveSmallInteger
+    is_active : Boolean
+  }
+  class PastEventCategory <<table website_pasteventcategory>> {
+    {PK} id : BigAuto
+    title : Char
+    image : File
+    link : Char
+    order : PositiveSmallInteger
+    is_active : Boolean
+  }
+  class PastEventReport <<table website_pasteventreport>> {
+    {PK} id : BigAuto
+    title : Char
+    cover : File
+    file : File
+    order : PositiveInteger
+    is_active : Boolean
+  }
+  class Initiative <<table website_initiative>> {
+    {PK} id : BigAuto
+    title : Char
+    description : Text
+    icon : File
+    link : Char
+    order : PositiveSmallInteger
+    is_active : Boolean
+  }
+  class Blog <<table website_blog>> {
+    {PK} id : BigAuto
+    title : Char
+    image : File
+    tags : Char
+    published_on : Date
+    link : Char
+    order : PositiveInteger
+    is_active : Boolean
+  }
+  class Testimonial <<table website_testimonial>> {
+    {PK} id : BigAuto
+    quote : Text
+    name : Char
+    designation : Char
+    photo : File
+    is_active : Boolean
+    order : PositiveSmallInteger
+  }
+  class StoryGroup <<table website_storygroup>> {
+    {PK} id : BigAuto
+    title : Char
+    cover : File
+    order : PositiveSmallInteger
+  }
+  class Story <<table website_story>> {
+    {PK} id : BigAuto
+    group : FK StoryGroup
+    image : File
+    caption : Char
+    link : Char
+    is_active : Boolean
+    created_at : DateTime
+  }
+  class CeweVideo <<table website_cewevideo>> {
+    {PK} id : BigAuto
+    title : Char
+    youtube_id : Char
+    order : PositiveSmallInteger
+    is_active : Boolean
+  }
+  class CewePanorama <<table website_cewepanorama>> {
+    {PK} id : BigAuto
+    title : Char
+    image : File
+    order : PositiveSmallInteger
+    is_active : Boolean
+  }
+}
+
+package "Facilities Library" {
+  class Lounge <<table website_lounge>> {
+    {PK} id : BigAuto
+    name : Char
+    tag : Char
+    photo : File
+    location : Char
+    address : Char
+    rental : Char
+    phone : Char
+    contact_name : Char
+    email : Char
+    capacity : PositiveSmallInteger
+    rate_2h : PositiveInteger
+    rate_4h : PositiveInteger
+    rate_8h : PositiveInteger
+    rate_extra : PositiveInteger
+    booked_others : PositiveInteger
+    book_url : Char
+    order : PositiveSmallInteger
+    is_active : Boolean
+  }
+  class LoungeNotice <<table website_loungenotice>> {
+    {PK} id : BigAuto
+    text : Char
+    order : PositiveSmallInteger
+    is_active : Boolean
+  }
+  class Studio <<table website_studio>> {
+    {PK} id : BigAuto
+    name : Char
+    tag : Char
+    photo : File
+    address : Char
+    contact_name : Char
+    phone : Char
+    email : Char
+    facilities : Text
+    rate_member : PositiveInteger
+    rate_non_member : PositiveInteger
+    book_url : Char
+    order : PositiveSmallInteger
+    is_active : Boolean
+  }
+  class LibraryCategory <<table website_librarycategory>> {
+    {PK} id : BigAuto
+    name : Char
+    order : PositiveInteger
+    is_active : Boolean
+  }
+  class LibraryStat <<table website_librarystat>> {
+    {PK} id : BigAuto
+    count : Char
+    label : Char
+    order : PositiveInteger
+  }
+}
+
+package "Auth System" {
+  class User <<table auth_user>> {
+    {PK} id : Auto
+    password : Char
+    last_login : DateTime?
+    is_superuser : Boolean
+    {unique} username : Char
+    first_name : Char
+    last_name : Char
+    email : Char
+    is_staff : Boolean
+    is_active : Boolean
+    date_joined : DateTime
+  }
+  class Group <<table auth_group>> {
+    {PK} id : Auto
+    {unique} name : Char
+  }
+  class Permission <<table auth_permission>> {
+    {PK} id : Auto
+    name : Char
+    content_type : FK ContentType
+    codename : Char
+  }
+  class ContentType <<table django_content_type>> {
+    {PK} id : Auto
+    app_label : Char
+    model : Char
+  }
+  class LogEntry <<table django_admin_log>> {
+    {PK} id : Auto
+    action_time : DateTime
+    user : FK User
+    content_type : FK ContentType?
+    object_id : Text?
+    object_repr : Char
+    action_flag : PositiveSmallInteger
+    change_message : Text
+  }
+  class Session <<table django_session>> {
+    {PK} session_key : Char
+    session_data : Text
+    expire_date : DateTime
+  }
+}
+
+JobApplication "*" --> "0..1" CareerOpening : opening
+CommitteeMember "*" --> "1" Committee : committee
+Panorama "*" --> "1" Office : office
+Event "*" -- "*" Interest : interests
+Story "*" --> "1" StoryGroup : group
+User "*" -- "*" Group : groups
+User "*" -- "*" Permission : user_permissions
+Group "*" -- "*" Permission : permissions
+Permission "*" --> "1" ContentType : content_type
+LogEntry "*" --> "1" User : user
+LogEntry "*" --> "0..1" ContentType : content_type
+
+@enduml

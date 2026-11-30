@@ -254,6 +254,28 @@ document.querySelectorAll('.sub-item').forEach((item) => {
   fab.addEventListener('click', () => set(panel.hidden));
   panel.querySelector('[data-chat-close]').addEventListener('click', () => { set(false); fab.focus(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) set(false); });
+  const f = document.getElementById('cn-form'), m = document.getElementById('cn-msg');
+  if (f) {
+    f.elements.preferred_date.min = new Date().toISOString().slice(0, 10);
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      f.querySelectorAll('.err').forEach((x) => x.classList.remove('err'));
+      const dv = f.elements.preferred_date.value;
+      if (dv) { const x = new Date(dv + 'T00:00'), n = Math.ceil(x.getDate() / 7), w = x.getDay(), mmdd = dv.slice(5);
+        if (w === 0 || (w === 6 && n !== 1 && n !== 3) || ['01-01','01-26','05-01','08-15','10-02','12-25'].includes(mmdd)) {
+          f.elements.preferred_date.classList.add('err'); m.className = 'cn-msg bad'; m.textContent = 'Sundays, 2nd/4th/5th Saturdays and MCCIA holidays are unavailable.'; return; } }
+      const bad = ['name', 'company', 'phone', 'preferred_date', 'preferred_time'].filter((k) => !f.elements[k].value.trim());
+      if (bad.length) { bad.forEach((k) => f.elements[k].classList.add('err')); m.className = 'cn-msg bad'; m.textContent = 'Please fill the required fields.'; return; }
+      fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+        .then((r) => r.json().then((j) => [r.ok, j]))
+        .then(([ok, j]) => {
+          if (ok) { m.className = 'cn-msg ok'; m.textContent = j.message; f.reset(); return; }
+          m.className = 'cn-msg bad'; m.textContent = Object.values(j.errors).join(' ');
+          Object.keys(j.errors).forEach((k) => { if (f.elements[k]) f.elements[k].classList.add('err'); });
+        })
+        .catch(() => { m.className = 'cn-msg bad'; m.textContent = 'Could not send. Please try again.'; });
+    });
+  }
 })();
 
 // Banner titles: split on whole words, about 80% white / 20% green. One-word titles stay all white.
@@ -272,4 +294,33 @@ document.querySelectorAll('.sub-item').forEach((item) => {
     var g = document.createElement('span'); g.className = 'tt-g';
     g.textContent = words.slice(best).join(' '); h.appendChild(g);
   });
+})();
+
+// ---------- Sign-in modal ----------
+(function () {
+  const dlg = document.getElementById('si-dlg'); if (!dlg || !dlg.showModal) return;
+  const panes = [].slice.call(dlg.querySelectorAll('.si-pane'));
+  const show = (id) => panes.forEach((p) => { p.hidden = p.id !== id; });
+  const clear = (f) => { f.querySelectorAll('.bad').forEach((x) => x.classList.remove('bad')); f.querySelectorAll('.si-err,.si-ok').forEach((x) => { x.textContent = ''; }); };
+  document.querySelectorAll('[data-signin]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show('si-login'); dlg.showModal(); }));
+  dlg.querySelector('[data-si-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelectorAll('[data-si-show]').forEach((b) => b.addEventListener('click', () => show(b.dataset.siShow)));
+  const send = (f, done) => {
+    f.addEventListener('submit', (e) => {
+      e.preventDefault(); clear(f);
+      fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+        .then((r) => r.json().then((j) => [r.ok, j]))
+        .then(([ok, j]) => {
+          if (ok) return done(j, f);
+          Object.keys(j.errors).forEach((k) => {
+            const t = f.querySelector('[data-for=' + k + ']'); if (t) t.textContent = j.errors[k];
+            if (f.elements[k]) f.elements[k].classList.add('bad');
+          });
+        })
+        .catch(() => { const t = f.querySelector('.si-err'); if (t) t.textContent = 'Could not reach the server.'; });
+    });
+  };
+  send(document.getElementById('si-login'), (j) => { window.location.href = j.next; });
+  send(document.getElementById('si-fpw'), (j, f) => { f.querySelector('[data-ok]').textContent = j.message; });
 })();
