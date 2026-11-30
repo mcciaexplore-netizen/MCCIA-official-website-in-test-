@@ -1,0 +1,88 @@
+/* About MCCIA page (/about-us/). Design scale 1440px. */
+
+/* inception */
+.ab-inception { margin-top: 70px; background: #e6edf2; border-top: 1px solid #c9d6e2; }
+.ab-inc-grid { display: grid; grid-template-columns: 262px minmax(0, 1fr); padding: 72px 0 66px 22px; align-items: start; }
+.ab-inc-grid h2 { margin: 14px 0 0; font-size: 25px; font-weight: 600; text-transform: uppercase; color: #0b5a9a; }
+.ab-inc-grid h2 span { display: inline-block; padding-bottom: 6px; border-bottom: 4px solid var(--green); }
+.ab-inc-grid p { margin: 0; font-size: 17px; font-weight: 500; line-height: 25px; color: #111; }
+
+/* 90 years strong: the picture holds the texture, glass card and "90" mark; text is live on top */
+.yrs { position: relative; aspect-ratio: 1440 / 421; overflow: hidden; background: #6f9cc2 url("../img/years-bg.jpg") center / 100% 100% no-repeat; container-type: inline-size; }
+.yrs-logo { display: none; }
+.yrs-h, .yrs-tag, .yrs-line, .yrs-q { position: absolute; margin: 0; }
+.yrs-h { left: 26.8cqw; top: 37.5%; font-size: 2.78cqw; line-height: 1.2; font-weight: 700; text-transform: uppercase; color: #00487c; white-space: nowrap; }
+.yrs-line { left: 26.8cqw; top: 50.3%; width: 24.4cqw; height: .3cqw; min-height: 2px; background: #3fa34d; }
+.yrs-q { left: 52.6cqw; top: 36.6%; width: 4.9cqw; height: auto; aspect-ratio: 26 / 24; }
+.yrs-tag { left: 26.8cqw; top: 55%; font-size: 1.53cqw; line-height: 2.08cqw; font-weight: 600; color: #fff; }
+
+/* milestones */
+.ms { margin-top: 96px; }
+.ms-h { display: flex; align-items: center; justify-content: center; gap: 30px; margin: 0; color: var(--green); font-size: 25px; line-height: 36px; font-weight: 600; letter-spacing: .06em; }
+.ms-h::before, .ms-h::after { content: ""; width: 184px; height: 1px; background: #2f73ad; }
+.ms-track { position: relative; display: flex; gap: 8px; margin-top: 60px; padding-left: 32px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+.ms-track::-webkit-scrollbar { display: none; }
+.ms-tile { position: relative; flex: 0 0 445px; height: 298px; background: #1d3a6a; color: #fff; cursor: pointer; overflow: hidden; }
+.ms-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ms-tile::after { content: ""; position: absolute; inset: 0; background: rgba(66, 102, 158, .62); transition: opacity .3s; }
+.ms-tile.on::after { opacity: 0; }
+.ms-year, .ms-dash, .ms-title { position: absolute; z-index: 1; }
+.ms-year { left: 0; right: 0; top: 160px; text-align: center; font-family: "Noto Sans", "Montserrat", sans-serif; font-size: 26px; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+.ms-dash { left: 50%; top: 207px; width: 26px; height: 2px; margin-left: -13px; background: #fff; }
+.ms-title { left: 108px; top: 232px; font-size: 18px; font-weight: 600; text-transform: uppercase; white-space: nowrap; }
+.ms-tile:not(.on) .ms-title { display: none; }
+
+.ms-ctrl { display: flex; justify-content: space-between; margin: 24px 142px 0 116px; }
+.ms-arrow { width: 51px; height: 51px; border-radius: 50%; display: grid; place-items: center; border: 0; background: linear-gradient(135deg, #2a9a55, #0f6270); color: #fff; cursor: pointer; }
+.ms-arrow:hover:not(:disabled) { filter: brightness(1.12); }
+.ms-arrow:disabled { background: #fff; border: 2px solid #a8a8a8; color: #8b8b8b; cursor: default; }
+
+.ms-years { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(84px, 1fr); width: min(1270px, calc(100% - 2 * var(--pad))); margin: 14px auto 0; padding-top: 16px; overflow-x: auto; scrollbar-width: none; }
+.ms-years::-webkit-scrollbar { display: none; }
+.ms-years::before { content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 1px; background: #222; }
+.ms-yr { position: relative; height: 76px; border: 0; background: none; font-family: inherit; font-size: 27px; font-weight: 400; color: #111; cursor: pointer; }
+.ms-yr:hover { color: #00487c; }
+.ms-yr.on { font-weight: 700; color: #00487c; }
+.ms-yr.on::before { content: ""; position: absolute; left: 50%; top: -14px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: linear-gradient(135deg, #3aa94b, #0f6270); box-shadow: 0 0 0 1px #0c5a50; }
+
+/* guiding pillars */
+.ab-pillars { display: flex; gap: 56px; margin: 126px 0 114px 33px; }
+.ab-pillars p { flex: 0 1 948px; margin: 0; font-size: 16px; font-weight: 500; line-height: 28px; color: #111; }
+.ab-pillars h2 { flex: none; align-self: stretch; display: flex; align-items: center; margin: 0; padding-left: 43px; border-left: 4px solid var(--green); font-size: 25px; line-height: 38px; font-weight: 600; text-transform: uppercase; color: #0b5a9a; }
+
+@media (max-width: 1100px) {
+  .ab-inc-grid { grid-template-columns: 200px minmax(0, 1fr); padding-left: 0; }
+  .ms-ctrl { margin: 24px var(--pad) 0; }
+  .ab-pillars { margin-left: 0; gap: 36px; flex-wrap: wrap; }
+  .ab-pillars p { flex-basis: 100%; }
+  .ab-pillars h2 { padding: 12px 0 12px 28px; }
+}
+@media (max-width: 768px) {
+  .ab-inception { margin-top: 40px; }
+  .ab-inc-grid { grid-template-columns: minmax(0, 1fr); padding: 40px 0 42px; gap: 22px; }
+  .ab-inc-grid h2 { margin: 0; font-size: 20px; }
+  .ab-inc-grid p { font-size: 15px; line-height: 24px; }
+
+  .yrs { aspect-ratio: auto; background-size: auto 100%; background-position: right center; padding: 44px var(--pad); display: grid; gap: 14px; justify-items: start; }
+  .yrs-logo { display: block; width: 110px; height: auto; }
+  .yrs-h, .yrs-tag, .yrs-line, .yrs-q { position: static; }
+  .yrs-h { font-size: 25px; }
+  .yrs-line { width: min(260px, 100%); height: 3px; }
+  .yrs-q { width: 40px; }
+  .yrs-tag { font-size: 16px; line-height: 26px; }
+
+  .ms { margin-top: 56px; }
+  .ms-h { font-size: 18px; gap: 14px; line-height: 28px; }
+  .ms-h::before, .ms-h::after { width: 28px; }
+  .ms-track { margin-top: 36px; padding-left: var(--pad); gap: 8px; }
+  .ms-tile { flex-basis: min(445px, 78vw); height: min(298px, 56vw); }
+  .ms-year { top: 52%; font-size: 22px; }
+  .ms-dash { top: calc(52% + 38px); }
+  .ms-title { left: 18px; top: auto; bottom: 18px; font-size: 15px; }
+  .ms-ctrl { margin-top: 18px; }
+  .ms-arrow { width: 44px; height: 44px; }
+  .ms-yr { font-size: 20px; height: 64px; }
+  .ab-pillars { margin: 64px 0 70px; gap: 24px; }
+  .ab-pillars p { font-size: 15px; line-height: 25px; }
+  .ab-pillars h2 { font-size: 20px; line-height: 30px; }
+}

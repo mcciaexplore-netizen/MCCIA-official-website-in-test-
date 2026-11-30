@@ -1,0 +1,72 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Why Become a Member? - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/membership.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<!-- Page banner -->
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1>Why Become a <span class="accent">Member ?</span></h1>
+  </div>
+</section>
+
+<div class="mb-wrap">
+
+  <!-- Intro -->
+  <div class="mb-intro">
+    <a class="mb-back" href="{% url 'website:home' %}" aria-label="Back to home">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <p>MCCIA has always been driven with a mission to strengthen and empower the industry of Pune and beyond. With this very quest, our 91 year old chamber is opening its doors to you.</p>
+  </div>
+
+  <div class="mb-cta">
+    <a class="btn-apply" href="#">Apply for New Membership</a>
+    <a class="btn-apply alt" href="#">Renew Old Membership</a>
+  </div>
+
+  <!-- Benefits -->
+  <section class="mb-benefits" aria-labelledby="ben-h">
+    <h2 id="ben-h" class="mb-h"><span>Why become a Member?</span></h2>
+    <ul class="mb-ben-grid">
+      <li class="mb-ben"><img src="{% static 'img/mb/flip-1.svg' %}" alt="" width="72" height="72"><span>Evolve with industry trends</span></li>
+      <li class="mb-ben"><img src="{% static 'img/mb/flip-2.svg' %}" alt="" width="72" height="72"><span>Leverage business growth opportunities</span></li>
+      <li class="mb-ben"><img src="{% static 'img/mb/flip-3.svg' %}" alt="" width="72" height="72"><span>Get assistance about legal compliances</span></li>
+      <li class="mb-ben"><img src="{% static 'img/mb/flip-4.svg' %}" alt="" width="72" height="72"><span>MSME Schemes and Cluster</span></li>
+      <li class="mb-ben"><img src="{% static 'img/mb/flip-5.svg' %}" alt="" width="72" height="72"><span>Help development by technology transfer</span></li>
+      <li class="mb-ben"><img src="{% static 'img/mb/flip-6.svg' %}" alt="" width="72" height="72"><span>Cross functional networking</span></li>
+    </ul>
+  </section>
+
+  <!-- How to become a member -->
+  <section class="mb-steps" aria-labelledby="how-h">
+    <h2 id="how-h" class="mb-h"><span>How to become a Member?</span></h2>
+    <p class="mb-steps-lead">Claim membership rewards in 4 easy steps:</p>
+    <ol class="mb-step-grid">
+      <li class="mb-step"><span class="mb-num">1</span><img src="{% static 'img/mb/step1.svg' %}" alt="" width="110" height="110"><span>Apply for Membership Online</span></li>
+      <li class="mb-step"><span class="mb-num">2</span><img src="{% static 'img/mb/step2.svg' %}" alt="" width="110" height="110"><span>Get approved by our Membership Committee</span></li>
+      <li class="mb-step"><span class="mb-num">3</span><img src="{% static 'img/mb/step3.svg' %}" alt="" width="110" height="110"><span>Receive a Membership Number</span></li>
+      <li class="mb-step"><span class="mb-num">4</span><img src="{% static 'img/mb/step4.svg' %}" alt="" width="110" height="110"><span>Enjoy exclusive access to our services</span></li>
+    </ol>
+    <div class="mb-cta"><a class="btn-apply" href="#">Apply for New Membership</a></div>
+  </section>
+
+  <h2 class="mb-h mb-testi-h"><span>Testimonials</span></h2>
+
+  <div class="mb-testi">
+    {% for t in testimonials %}
+    <figure class="t-card">
+      <svg class="t-quote" viewBox="0 0 26 24" width="28" height="26" fill="#00487c" aria-hidden="true"><path d="M26 12V0H15v12h5.5c0 4-1.500 6-5.500 7v5c7-1 11-5 11-12zM11 12V0H0v12h5.500C5.500 16 4 18 0 19v5c7-1 11-5 11-12z"/></svg>
+      <blockquote>{{ t.quote }}</blockquote>
+      <figcaption>
+        <span class="t-who"><strong>{{ t.name }}</strong>{{ t.designation }}</span>
+        {% if t.photo %}<img class="t-photo" src="{{ t.photo.url }}" alt="{{ t.name }}">{% else %}<span class="t-photo" aria-hidden="true"></span>{% endif %}
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Visa Recommendation - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/advisory.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/coo.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="adv">
+  {% include 'website/partials/services_sidebar.html' with active='visa' %}
+
+  <div class="adv-main">
+    <h1 class="adv-title"><span>Visa Recommendation</span></h1>
+    <p class="adv-lead">The Mahratta Chamber of Commerce, Industries and Agriculture issues Visa Recommendation Letters for people working for companies based in the Pune region.</p>
+    <p class="coo-p">These letters facilitate overseas business travel to many countries. This service is available only to our Members and relies on a one-time indemnity bond executed by the company. Letters are usually addressed to the Embassy or High Commission in New Delhi, or to the Consulate or Deputy High Commission in Mumbai.</p>
+    <p class="coo-p">You can collect the Visa Recommendation Letters from any of our offices after applying online.</p>
+    <p class="coo-p">Charges for issue of Visa Recommendation Letters are: <strong class="visa-fee">&#8377;150 per Letter</strong></p>
+
+    <h2 class="coo-h">Office timings</h2>
+    <p class="coo-p">Tilak Road Branch Office: 12:30 pm to 4:00 pm<br>All other offices: 10:00 am to 5:00 pm</p>
+
+    <h2 class="coo-h">Criteria</h2>
+    <ol class="coo-steps">
+      {% for c in criteria %}<li>{{ c }}</li>{% endfor %}
+    </ol>
+    <div class="coo-docs"><a class="coo-btn" href="#">Apply</a></div>
+
+    <h2 class="coo-h">Contacts</h2>
+    <ul class="coo-contacts">
+      {% for c in contacts %}
+      <li>
+        <h3>{{ c.office }}</h3>
+        <p><b>{{ c.name }}</b><br><a href="mailto:{{ c.email }}">{{ c.email }}</a><br>{{ c.phone }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+{% endblock %}

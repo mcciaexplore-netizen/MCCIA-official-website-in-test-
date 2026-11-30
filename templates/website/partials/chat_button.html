@@ -1,0 +1,12 @@
+{% load static %}
+<button class="chat-fab" type="button" data-chat aria-label="Chat with the MSME helpdesk" aria-haspopup="dialog" aria-expanded="false">
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+    <path fill="#fff" d="M16 3C8.8 3 3 8 3 14.2c0 3.4 1.7 6.4 4.4 8.5-.2 1.9-.9 3.6-2 5 2.5-.3 4.7-1.2 6.4-2.5 1.3.4 2.7.5 4.2.5 7.200 0 13-5 13-11.500S23.200 3 16 3z"/>
+    <circle cx="10.500" cy="14.500" r="1.800" fill="#00487c"/><circle cx="16" cy="14.500" r="1.800" fill="#00487c"/><circle cx="21.500" cy="14.500" r="1.800" fill="#00487c"/>
+  </svg>
+</button>
+<div class="chat-panel" id="chat-panel" role="dialog" aria-label="MSME helpdesk chat" hidden>
+  <div class="chat-head"><span>MSME Helpdesk</span><button type="button" data-chat-close aria-label="Close chat">&times;</button></div>
+  {% if landbot_url %}<iframe title="MSME helpdesk chat" data-src="{{ landbot_url }}" loading="lazy"></iframe>
+  {% else %}<div class="chat-fallback"><p>Our MSME helpdesk can answer your questions about GST, schemes, finance and more.</p><a class="btn-login" href="{% url 'website:msme_helpline' %}">Open MSME Helpline</a></div>{% endif %}
+</div>

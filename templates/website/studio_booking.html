@@ -1,0 +1,38 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Studio Booking - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/lounge.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="lg">
+  <h1 class="lg-title"><span>Studio Booking</span></h1>
+  <p class="lg-note">Online Studio bookings will be available 24/7, except when an event is scheduled within the next 24 hours. In that case, bookings can only be made between 10:00 AM and 5:00 PM (on working days).</p>
+
+  <section class="lg-cards lg-one" aria-label="Studio">
+    {% for s in studios %}
+    <article class="lg-card lg-studio">
+      <div class="lg-photo">{% if s.photo %}<img src="{{ s.photo.url }}" alt="{{ s.name }}" loading="lazy">{% endif %}<span class="lg-tag">{{ s.tag }}</span></div>
+      <div class="lg-info">
+        <h2>{{ s.name }}</h2>
+        <p class="lg-addr">{{ s.address }}</p>
+        <p class="lg-who">{{ s.contact_name }} &middot; {{ s.phone }}{% if s.email %}<br><a href="mailto:{{ s.email }}">{{ s.email }}</a>{% endif %}</p>
+        <h3 class="lg-sub">Included Facilities</h3>
+        <dl class="lg-fac">
+          {% for head, items in s.facility_rows %}<dt>{{ head }}</dt><dd>{{ items|join:"; " }}</dd>{% endfor %}
+        </dl>
+        <table class="lg-rates">
+          <thead><tr><th scope="col">Rental</th><th scope="col">Per Hrs.</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Member</th><td>&#8377;{{ s.rate_member }} (Including GST)</td></tr>
+            <tr><th scope="row">Non Member</th><td>&#8377;{{ s.rate_non_member }} (Including GST)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <a class="lg-book" href="{% if s.book_url %}{{ s.book_url }}{% else %}#{% endif %}">Book</a>
+    </article>
+    {% empty %}<p class="lg-empty">No studio available.</p>{% endfor %}
+  </section>
+</div>
+
+{% endblock %}

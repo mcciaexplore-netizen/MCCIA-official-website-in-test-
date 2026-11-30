@@ -1,0 +1,49 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Sustainability Desk - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/advisory.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/coo.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/sdesk.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="adv">
+  {% include 'website/partials/services_sidebar.html' with active='sd' %}
+
+  <div class="adv-main">
+    <h1 class="adv-title"><span>Sustainability Desk</span></h1>
+
+    <h2 class="coo-h">We help large and small enterprises in</h2>
+    <ol class="coo-steps">{% for t in help_points %}<li>{{ t }}</li>{% endfor %}</ol>
+
+    <h2 class="coo-h">Why sustainability?</h2>
+    <ol class="coo-steps">{% for t in why_points %}<li>{{ t }}</li>{% endfor %}</ol>
+
+    <h2 class="coo-h">What is value proposition?</h2>
+    <ol class="coo-steps">{% for t in value_points %}<li>{{ t }}</li>{% endfor %}</ol>
+
+    <h2 class="coo-h">FAQs &ndash; Sustainability Desk</h2>
+    <div class="sd-faq">
+      {% for q, a in faqs %}
+      <details>
+        <summary>{{ q }}</summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+
+    <h2 class="coo-h">Contact</h2>
+    <ul class="coo-contacts">
+      <li>
+        <h3>MCCIA Trade Tower, S.B Road</h3>
+        <p><b>Mr. Sudhanwa Kopardekar</b><br><a href="mailto:sudhanwak@mcciapune.com">sudhanwak@mcciapune.com</a><br>+91-20-25709211</p>
+      </li>
+      <li>
+        <h3>Address</h3>
+        <p>5th Floor, 505/506 A/B Wing, MCCIA Trade Tower, 403-A, Senapati Bapat Road, Pune, Maharashtra, 411016<br>+91 20 2570 9000<br><a href="mailto:info@mcciapune.com">info@mcciapune.com</a></p>
+      </li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %}

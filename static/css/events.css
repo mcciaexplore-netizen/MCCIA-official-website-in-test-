@@ -1,0 +1,55 @@
+/* Events page (/events/): filter sidebar + event list, modelled on the live MCCIA events page. */
+.ev-page { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; padding: 70px 70px 120px 66px; align-items: start; }
+
+/* sidebar */
+.ev-side { color: #0b5a9a; position: sticky; top: 100px; max-height: calc(100vh - 120px); overflow-y: auto; padding-right: 6px; }
+.ev-filter { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: 20px; font-weight: 600; text-transform: uppercase; color: #0b4f86; }
+.ev-clear { margin-left: auto; font-size: 14px; text-transform: none; color: var(--green); text-decoration: underline; }
+.ev-group { padding: 14px 0; border-top: 1px solid #c7d2dc; }
+.ev-group summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 600; color: #0b5a9a; }
+.ev-group summary::-webkit-details-marker { display: none; }
+.chev { flex: none; width: 9px; height: 9px; border-right: 3px solid #0b4f86; border-bottom: 3px solid #0b4f86; transform: rotate(45deg); }
+.ev-group[open] .chev { transform: rotate(-135deg); }
+.ev-group ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.ev-scroll { max-height: 280px; overflow-y: auto; }
+.ev-group label { display: flex; align-items: center; gap: 10px; padding: 5px 0; font-size: 15px; font-weight: 500; line-height: 20px; color: #333; cursor: pointer; }
+.ev-group label span { flex: 1; }
+.ev-group label em { font-style: normal; font-size: 12px; color: #6b7c8c; }
+.ev-group label.dim { color: #9aa5b0; }
+.ev-group input { flex: none; width: 16px; height: 16px; accent-color: #00487c; }
+
+/* list */
+.ev-total { margin: 0 0 18px; font-size: 16px; font-weight: 600; color: #00487c; }
+.ev-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.ev-item { position: relative; display: grid; grid-template-columns: 260px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 20px; background: #f7f7f7; border: 1px solid #b9b9b9; border-radius: 14px; }
+.ev-item:not(:has(.ev-banner)) { grid-template-columns: minmax(0, 1fr) auto; }
+.ev-banner { height: 170px; background: #d9d9d9; border-radius: 8px; overflow: hidden; }
+.ev-banner img { width: 100%; height: 100%; object-fit: cover; }
+.ev-prog { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--green); }
+.ev-info h3 { margin: 0; font-size: 18px; font-weight: 600; line-height: 26px; color: #111; }
+.ev-meta { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; font-size: 15px; line-height: 20px; color: #222; }
+.ev-meta b { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #6b7c8c; }
+.ev-tags { display: flex; flex-wrap: wrap; gap: 6px 8px; list-style: none; margin: 14px 0 0; padding: 0; }
+.ev-tags a { display: block; background: #00487c; color: #fff; font-size: 13px; font-weight: 500; line-height: 22px; padding: 0 9px; }
+.ev-tags a:hover { background: #0b5a9a; }
+.ev-register { display: flex; align-items: center; justify-content: center; width: 130px; height: 40px; border-radius: 8px; background: linear-gradient(135deg, #43a047, #0b4f7a); color: #fff; font-size: 16px; font-weight: 600; }
+.ev-register:hover { filter: brightness(1.1); }
+.ev-none { grid-column: 1 / -1; padding: 30px; background: #f7f7f7; border: 1px solid #b9b9b9; border-radius: 14px; color: #555; }
+.ev-none a { color: var(--green); text-decoration: underline; }
+
+@media (max-width: 1360px) { .ev-page { padding-right: var(--pad); } }
+@media (max-width: 1100px) {
+  .ev-page { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 40px var(--pad) 80px; }
+  .ev-side { position: static; max-height: none; overflow: visible; }
+  .ev-item { grid-template-columns: 200px minmax(0, 1fr); }
+  .ev-item .ev-register { grid-column: 2; justify-self: start; }
+  .ev-item:not(:has(.ev-banner)) { grid-template-columns: minmax(0, 1fr); }
+  .ev-item:not(:has(.ev-banner)) .ev-register { grid-column: 1; }
+}
+@media (max-width: 768px) {
+  .ev-item, .ev-item:not(:has(.ev-banner)) { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; }
+  .ev-item .ev-register { grid-column: 1; width: 100%; }
+  .ev-banner { height: 160px; }
+  .ev-info h3 { font-size: 16px; line-height: 24px; }
+  .ev-meta { grid-template-columns: minmax(0, 1fr); }
+}

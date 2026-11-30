@@ -1,0 +1,46 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Library Services - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/advisory.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/coo.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/libsvc.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="adv">
+  {% include 'website/partials/services_sidebar.html' with active='library' %}
+
+  <div class="adv-main">
+    <h1 class="adv-title"><span>Library Services</span></h1>
+    <p class="adv-lead">The Commercial Reference Library of MCCIA was established on 6th May 1978 and inaugurated by the then Union Minister of Industries, Shri George Fernandez.</p>
+    <p class="coo-p">It is located in Pune, offers a quiet reading environment, and is open to everyone as a major reference resource. MCCIA invites you to become a library member to access its book and reference collection.</p>
+
+    <ul class="ls-stats">
+      {% for s in stats %}<li><img src="{% static 'img/lib-books.png' %}" alt="" width="37" height="44"><span><b>{{ s.count }}</b> {{ s.label }}</span></li>{% endfor %}
+    </ul>
+
+    <h2 class="coo-h">Reference categories</h2>
+    <ul class="ls-cats">
+      {% for c in categories %}<li>{{ c.name }}</li>{% endfor %}
+    </ul>
+
+    <p class="coo-p ls-visit">You are welcome to visit our Library to avail this service. Entry is free for our members. Others can avail this service at a nominal charge.</p>
+
+    <h2 class="coo-h">Available Books</h2>
+    <div class="coo-docs"><a class="coo-btn" href="#">View All Books</a></div>
+
+    <h2 class="coo-h">Contact</h2>
+    <ul class="coo-contacts">
+      <li>
+        <h3>Ms. Anuja Deshpande</h3>
+        <p>+91-20-25709231 / +91-20-25709000</p>
+      </li>
+      <li>
+        <h3>MCCIA Library</h3>
+        <p>Mahratta Chamber of Commerce, Industries and Agriculture, 505, A Wing, 5th Floor, MCCIA Trade Towers, Senapati Bapat Road, Pune 411 016.</p>
+      </li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %}

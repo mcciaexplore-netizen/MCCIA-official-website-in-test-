@@ -1,0 +1,58 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Pune Alternate Fuel Conclave 2022 - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/advisory.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/coo.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/afc.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1>Pune <span class="accent">AFC</span></h1>
+  </div>
+</section>
+
+<div class="adv">
+  {% include 'website/partials/initiatives_sidebar.html' with active='' %}
+
+  <div class="adv-main af-art">
+    <h2 class="adv-title"><span>Pune Alternate Fuel Conclave 2022</span></h2>
+    <img class="af-logos" src="{% static 'img/afc/combined-logos.jpg' %}" alt="Pune Alternate Fuel Conclave 2022: Government of Maharashtra, MIDC, MPCB and MCCIA">
+
+    <h2 class="coo-h">Context</h2>
+    {% for p in context %}<p class="coo-p">{{ p }}</p>{% endfor %}
+
+    <h2 class="coo-h">About the Pune Alternate Fuel Conclave 2022</h2>
+    <p class="coo-p">{{ about }}</p>
+    <p class="coo-p">The objectives of the Conclave include:</p>
+    <ul class="coo-steps">{% for o in objectives %}<li>{{ o }}</li>{% endfor %}</ul>
+
+    <h2 class="coo-h">Agenda</h2>
+    <p class="coo-p">Pune AFC 2022 will be conducted over 4 days&mdash;2nd April, Saturday, to 5th April, Tuesday&mdash;in three parts:</p>
+    <div class="af-parts">
+      {% for part in parts %}
+      <section class="af-part">
+        <h3><span>{{ forloop.counter }}</span>{{ part.title }}</h3>
+        {% for p in part.text %}<p>{{ p }}</p>{% endfor %}
+        {% if part.topics %}
+          <p><strong>Outline for the conference &ndash;</strong></p>
+          <p>{{ part.topics_title }}</p>
+          <ul class="coo-steps">{% for t in part.topics %}<li>{{ t }}</li>{% endfor %}</ul>
+        {% endif %}
+        <dl class="af-rows">{% for k, v in part.rows %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
+        {% if part.reg %}<a class="coo-btn" href="{% url 'website:events' %}">{{ part.reg }}</a>{% endif %}
+      </section>
+      {% endfor %}
+    </div>
+
+    <h2 class="coo-h">Contact</h2>
+    <ul class="af-contacts">
+      {% for q, name, email, phone in contacts %}
+      <li><p class="af-q">{{ q }}</p><h3>{{ name }}</h3><p><a href="mailto:{{ email }}">{{ email }}</a><br>{{ phone }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+{% endblock %}

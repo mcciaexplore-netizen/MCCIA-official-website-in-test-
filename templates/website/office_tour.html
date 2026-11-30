@@ -1,0 +1,38 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}{{ office.name }} - Virtual Tour - MCCIA{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css">
+<link rel="stylesheet" href="{% static 'css/tour.css' %}?v={{ asset_v }}">
+{% endblock %}
+{% block content %}
+<section class="tv" id="tour-viewer" aria-label="360 degree tour of {{ office.name }}">
+  <div id="panorama" class="tv-pano"></div>
+
+  <h2 id="tv-name" class="tv-name"></h2>
+  <a id="tv-book" class="tv-book" href="#" target="_blank" rel="noopener" hidden>Book Now</a>
+
+  <button id="tv-side-prev" class="tv-side tv-side-prev" type="button" aria-label="Previous thumbnails" hidden>&#10094;</button>
+  <button id="tv-side-next" class="tv-side tv-side-next" type="button" aria-label="Next thumbnails">&#10095;</button>
+
+  <div class="tv-bottom">
+    <div id="tv-thumbs" class="tv-thumbs"></div>
+    <div class="tv-controls">
+      <button id="tv-prev" type="button">&#9664;&nbsp; Back</button>
+      <button id="tv-all" type="button" aria-haspopup="dialog">&#9638;&nbsp; <b id="tv-count"></b></button>
+      <button id="tv-next" type="button">Next &nbsp;&#9654;</button>
+    </div>
+  </div>
+
+  <div id="tv-modal" class="tv-modal" role="dialog" aria-modal="true" aria-label="All views" hidden>
+    <button id="tv-close" class="tv-close" type="button">&times; CLOSE</button>
+    <div id="tv-grid" class="tv-grid"></div>
+  </div>
+</section>
+{{ tour|json_script:"tour-data" }}
+{% endblock %}
+{% block footer %}{% endblock %}
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+<script src="{% static 'js/tour.js' %}?v={{ asset_v }}"></script>
+{% endblock %}

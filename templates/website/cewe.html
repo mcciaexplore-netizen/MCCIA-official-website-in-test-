@@ -1,0 +1,114 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Centre of Excellence for Women Entrepreneurs - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css">
+<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/advisory.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/coo.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/msme.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1 class="split" style="--split: 42%">CEWE</h1>
+  </div>
+</section>
+
+<div class="adv">
+  {% include 'website/partials/initiatives_sidebar.html' with active='' %}
+
+  <div class="adv-main cewe-art">
+  <h2 class="adv-title"><span>Centre of Excellence for Women Entrepreneurs</span></h2>
+  <p class="coo-sub">Fostering Growth and Empowerment</p>
+  <p class="coo-sub"><strong>A Dedicated Space for Women to Innovate, Network, and Succeed</strong></p>
+
+  <p class="coo-p">The Mahratta Chamber of Commerce, Industries, and Agriculture (MCCIA) has been a strong advocate for women entrepreneurs, equipping them with the necessary resources, knowledge, and opportunities to grow their businesses. Through its Women Entrepreneurship Committee, MCCIA has created a thriving ecosystem that fosters business development, skill enhancement, and strategic networking.</p>
+  <p class="coo-p">At the core of this initiative is the Centre of Excellence for Women Entrepreneurs, a dedicated co-working and business facilitation space at MCCIA&rsquo;s Tilak Road office. This historic 1968 facility has been redesigned and repurposed to provide a professional, resource rich environment for women entrepreneurs to collaborate, innovate, and scale their ventures.</p>
+
+  <h2 class="coo-h">A Professional Space Designed for Growth</h2>
+  <p class="coo-p">The inauguration of the Centre of Excellence for Women Entrepreneurs was a significant milestone, attended by esteemed MCCIA board members.</p>
+  <ul class="coo-steps">
+    <li><strong>Private Cabins</strong> &ndash; Enclosed spaces for focused work, client meetings, and strategic planning.</li>
+    <li><strong>Dedicated Cubicles</strong> &ndash; Semi-private workspaces for seamless day-to-day operations.</li>
+    <li><strong>Flexible Workstations</strong> &ndash; Open desks in a collaborative setting.</li>
+    <li><strong>State-of-the-Art Conference Rooms</strong> &ndash; Fully equipped for meetings, presentations, and networking.</li>
+  </ul>
+  <p class="coo-p">With a business ready infrastructure in a professional and supportive environment, the Centre provides women entrepreneurs with the resources and space to work, connect, and grow.</p>
+
+  {% if panoramas %}
+  <section class="cewe-panos" aria-label="360 degree views of the space">
+    {% for p in panoramas %}
+    <div id="cewe-pano-{{ forloop.counter }}" class="cewe-pano" data-src="{{ p.image.url }}" role="img" aria-label="{% if p.title %}{{ p.title }}{% else %}360 degree view {{ forloop.counter }}{% endif %}"></div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <h2 class="coo-h">Beyond Workspace: Business Support</h2>
+  <p class="coo-p">The Centre is more than just a co-working space, it is a hub for business development. The Women Entrepreneurship Committee curates strategic programs and services to help women entrepreneurs:</p>
+  <ul class="coo-steps">
+    <li><strong>Strengthen Business Competitiveness</strong> &ndash; Branding, business sustainability, and technology adoption.</li>
+    <li><strong>Access Government Schemes</strong> &ndash; Guidance on MSME benefits, subsidies, and funding opportunities.</li>
+    <li><strong>Develop Essential Business Skills</strong> &ndash; Digital literacy, financial planning, investor pitching, and more.</li>
+    <li><strong>Expand Market Reach</strong> &ndash; Networking meetings, industry visits, and participation in exhibitions.</li>
+  </ul>
+  <p class="coo-p">By combining mentorship, hands-on guidance, and real-world business support, MCCIA ensures that women entrepreneurs receive practical, results-driven assistance.</p>
+
+  <h2 class="coo-h">Impact &amp; Engagement</h2>
+  <p class="coo-p">Since its inception, the Centre of Excellence for Women Entrepreneurs has:</p>
+  <ul class="coo-steps">
+    <li><strong>Engaged with over 250 women entrepreneurs</strong> through programs, mentorship, and networking events.</li>
+    <li>Provided critical resources and guidance to support <strong>business expansion and sustainability.</strong></li>
+    <li>Facilitated industry connections and collaborations to help women entrepreneurs scale their businesses.</li>
+  </ul>
+  <p class="coo-p">These numbers reflect the confidence, success, and growth of women entrepreneurs who have found support, direction, and new opportunities through the Centre.</p>
+
+  {% if videos %}
+  <section class="cewe-videos" aria-label="Videos">
+    {% for v in videos %}
+    <figure class="cewe-video">
+      <div class="cewe-frame">
+        <iframe src="https://www.youtube.com/embed/{{ v.youtube_id }}" title="{% if v.title %}{{ v.title }}{% else %}Centre of Excellence for Women Entrepreneurs, video {{ forloop.counter }}{% endif %}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </figure>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <h2 class="coo-h">Key Services Offered</h2>
+  <ul class="coo-steps">
+    <li><strong>Advisory &amp; Business Support</strong> &ndash; A <strong>six-month</strong> structured program covering ZED registration, branding, social media, and business sustainability.</li>
+    <li><strong>Business Facilitation</strong> &ndash; Assistance with Udyam, GeM, IEC registration, tender preparation, and intellectual property rights.</li>
+    <li><strong>Government Scheme Assistance</strong> &ndash; Expert guidance on government initiatives and funding opportunities.</li>
+    <li><strong>Upskilling &amp; Training Programs</strong> &ndash; Sessions on digital tools, financial literacy, advanced Excel, PowerPoint, and investor pitching.</li>
+    <li><strong>Industry Exposure &amp; Visits</strong> &ndash; Insights through visits to various industries and successful businesses.</li>
+    <li><strong>Networking &amp; Business Dialogues</strong> &ndash; Opportunities to connect with established entrepreneurs and industry leaders.</li>
+    <li><strong>Exhibitions &amp; Market Access</strong> &ndash; Showcasing products, participating in trade fairs, and expanding market reach.</li>
+  </ul>
+
+  <h2 class="coo-h">Building a Thriving Entrepreneurial Ecosystem</h2>
+  <p class="coo-p">Beyond providing business support, the committee is actively fostering a culture of collaboration, mentorship, and peer-to-peer support, ensuring that women entrepreneurs can learn from, uplift, empower one another and lead in their respective industries. Through structured mentorship, strategic business support, and access to key networks, the Centre of Excellence is paving the way for a more inclusive and vibrant business environment.</p>
+  <p class="coo-p"><strong>Join us at the Centre of Excellence for Women Entrepreneurs and take your business to the next level!</strong></p>
+  <p class="coo-p"><strong>Location:</strong> MCCIA Tilak Road Office</p>
+  <div class="ms-actions"><a class="coo-btn" href="{% url 'website:lounge_booking' %}">MCCIA Member&rsquo;s Lounge Booking</a></div>
+
+  <h2 class="coo-h">Contact</h2>
+  <ul class="coo-contacts">
+    {% for c in contacts %}
+    <li><h3>{{ c.name }}</h3><p>{{ c.phone }}<br><a href="mailto:{{ c.email }}">{{ c.email }}</a></p></li>
+    {% endfor %}
+  </ul>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+<script>
+(function () {
+  if (!window.pannellum) return;
+  document.querySelectorAll('.cewe-pano').forEach(function (el) {
+    el.style.opacity = 0;
+    var v = pannellum.viewer(el.id, { type: 'equirectangular', panorama: el.dataset.src, autoLoad: true, compass: false, autoRotate: 3, autoRotateInactivityDelay: 3000, showFullscreenCtrl: true, showZoomCtrl: true });
+    v.on('load', function () { el.style.opacity = 1; });
+  });
+})();
+</script>
+{% endblock %}

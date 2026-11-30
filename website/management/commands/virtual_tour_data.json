@@ -1,0 +1,325 @@
+[
+ {
+  "slug": "sb-road",
+  "name": "S.B.Road, Office.",
+  "address": "505, A-Wing, MCCIA Trade Tower,403, Senapati Bapat Road, Pune-411 016 INDIA.",
+  "card_image": "/media/ICC2.jpeg",
+  "has_tour": true,
+  "order": 0,
+  "panoramas": [
+   {
+    "hall_name": "S.B.Road, Office.",
+    "image": "/media/HallImage/MCCIA SB Road Office(2).jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Sumant Moolgaokar Auditorium, No. 1 (A Wing, Ground Floor)",
+    "image": "/media/HallImage/Sumant_Moolgaokar_Auditorium3.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=5"
+   },
+   {
+    "hall_name": "Bajaj Conference Hall, No. 2",
+    "image": "/media/HallImage/bajaj2_TYIZr3N.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=6"
+   },
+   {
+    "hall_name": "Shekhar Natu Training Hall, No. 3",
+    "image": "/media/HallImage/shekhar_natu2.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=7"
+   },
+   {
+    "hall_name": "Navalmal Firodia Seminar Hall No. 4 - West",
+    "image": "/media/HallImage/IMG_20240618_165434_00_080_PureShot.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=8"
+   },
+   {
+    "hall_name": "Navalmal Firodia Seminar Hall No. 5 - East",
+    "image": "/media/HallImage/navmal_east.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=9"
+   },
+   {
+    "hall_name": "Navalmal Firodia Seminar Hall No. 4+5 - East & West",
+    "image": "/media/HallImage/navmal_45_part3.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=10"
+   },
+   {
+    "hall_name": "Conference Hall No. 6",
+    "image": "/media/HallImage/Conference_Hall_6.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=11"
+   },
+   {
+    "hall_name": "Conference Hall No. 7",
+    "image": "/media/HallImage/Conference_Hall_No._6_and_7_wrPCbhm.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=12"
+   },
+   {
+    "hall_name": "Malhotra Weikfield Board Room, No. 12",
+    "image": "/media/HallImage/Malhotra_Weikfield_Board_Room1.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=15"
+   },
+   {
+    "hall_name": "Conference Hall No. 6 and 7",
+    "image": "/media/HallImage/Conference_Hall_No._6_and_72.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=28"
+   },
+   {
+    "hall_name": "Bajaj Gallery",
+    "image": "/media/HallImage/IMG_20260811_180809_00_007.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=49"
+   },
+   {
+    "hall_name": "Finolex Board Room",
+    "image": "/media/HallImage/Finolex Board Room(1).jpg",
+    "book_url": ""
+   }
+  ]
+ },
+ {
+  "slug": "tilak-road",
+  "name": "Tilak Road, Office.",
+  "address": "1014, Shukrawar Peth, Tilak Road, Pune - 411002 Maharashtra, INDIA",
+  "card_image": "/media/tilak_road_bulding.jpg",
+  "has_tour": true,
+  "order": 1,
+  "panoramas": [
+   {
+    "hall_name": "Pudumjee Hall (A/c)",
+    "image": "/media/HallImage/Pudumjee_Hall.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=3"
+   },
+   {
+    "hall_name": "Lakaki Hall",
+    "image": "/media/HallImage/Lakaki_Hall1.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=4"
+   },
+   {
+    "hall_name": "Ogale Hall A/C",
+    "image": "/media/HallImage/IMG_20240618_135657_00_041_PureShot.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=16"
+   },
+   {
+    "hall_name": "A.R. Bhat Hall",
+    "image": "/media/HallImage/A.R._Bhat_Hall.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=17"
+   }
+  ]
+ },
+ {
+  "slug": "bhosari",
+  "name": "Bhosari, Office.",
+  "address": "J-462, MIDC,TELCO Road, Ganesh Nagar,Bhosari, Pune - 411026 Maharashtra, INDIA",
+  "card_image": "/media/bhosari_buliding.jpg",
+  "has_tour": true,
+  "order": 2,
+  "panoramas": [
+   {
+    "hall_name": "Seminar hall I",
+    "image": "/media/HallImage/Bhosari_Seminar_Hall2.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=24"
+   },
+   {
+    "hall_name": "Seminar hall II",
+    "image": "/media/HallImage/Bhosari_Seminar_Hall_2.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=25"
+   },
+   {
+    "hall_name": "Conference hall",
+    "image": "/media/HallImage/Bhosari_Conference_Hall.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=26"
+   },
+   {
+    "hall_name": "Seminar hall I + II",
+    "image": "/media/HallImage/Bhosari_Seminar_Hall_24.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=29"
+   }
+  ]
+ },
+ {
+  "slug": "hadapsar",
+  "name": "Hadapsar, Office.",
+  "address": "Plot No. 7, A/3, Hadapsar Industrial Estate Pune - 411013 Maharashtra, INDIA",
+  "card_image": "/media/hadapsar_bulding.jpg",
+  "has_tour": true,
+  "order": 3,
+  "panoramas": [
+   {
+    "hall_name": "Auditorium - First Floor",
+    "image": "/media/HallImage/Hadapsar_Auditorium3.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=18"
+   },
+   {
+    "hall_name": "Meeting Room - Third Floor",
+    "image": "/media/HallImage/IMG_20240618_124140_00_013_PureShot.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=19"
+   },
+   {
+    "hall_name": "Hall No. 2-3",
+    "image": "/media/HallImage/IMG_20240618_124616_00_018_PureShot.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=21"
+   },
+   {
+    "hall_name": "Hall No. 3-3",
+    "image": "/media/HallImage/IMG_20240618_124616_00_018_PureShot_Myymx56.jpg",
+    "book_url": "https://www.mcciapune.com/hallbookings/hall-booking-page/?hall_id=23"
+   }
+  ]
+ },
+ {
+  "slug": "ahmednagar",
+  "name": "Ahmednagar, Office.",
+  "address": "Plot No. 7, A/3, Hadapsar Industrial Estate Pune - 411013 Maharashtra, INDIA",
+  "card_image": "/media/ahemednagar_bulding.jpg",
+  "has_tour": false,
+  "order": 4,
+  "panoramas": []
+ },
+ {
+  "slug": "auto-cluster",
+  "name": "Auto Cluster Development and Research Institute",
+  "address": "Auto Cluster Development & Research Institute H-Block, Plot No. C-181, Chinchwad East,Mumbai Pune Road, Pune - 411 019",
+  "card_image": "/static/assets/images/auto_cluster/auto_cluster.png",
+  "has_tour": false,
+  "order": 5,
+  "panoramas": []
+ },
+ {
+  "slug": "mecf",
+  "name": "MCCIA ELECTRONIC CLUSTER FOUNDATION (MECF)",
+  "address": "MECF,J/P,Telco Road,Bhosari,Pimpri-Chinchwad,Pune,Maharashtra",
+  "card_image": "/media/electronic_cluster_bulding.jpg",
+  "has_tour": true,
+  "order": 6,
+  "panoramas": [
+   {
+    "hall_name": "EMI/EMC Anechoic Chamber",
+    "image": "/media/HallImage/MECF Anechoic Chamber.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Reliability Test And Certification",
+    "image": "/media/HallImage/MECF(7).jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Reliability Test And Certification",
+    "image": "/media/HallImage/MECF(4).jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Test and Measurement",
+    "image": "/media/HallImage/MECF Test and Measurement.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Shock And Vibration Lab",
+    "image": "/media/HallImage/MECF Shock & Vibration Lab.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Reliability Test And Certification",
+    "image": "/media/HallImage/MECF(1).jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Test and Measurement",
+    "image": "/media/HallImage/MECF Test and Measurement(1).jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Test and Measurement",
+    "image": "/media/HallImage/MECF Electrical Testing.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Test and Measurement",
+    "image": "/media/HallImage/MECF Electrical Testing(5).jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Electrical Safety",
+    "image": "/media/HallImage/MECF(5).jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Test and Measurement",
+    "image": "/media/HallImage/MECF Test and Measurement(4).jpg",
+    "book_url": ""
+   }
+  ]
+ },
+ {
+  "slug": "cewe",
+  "name": "Centre of Excellence for Women Entrepreneurs",
+  "address": "MCCIA Tilak Road Office,Pune,Maharashtra",
+  "card_image": "/media/HallImage/IMG_20240212_134537_00_008_PureShot.jpg",
+  "has_tour": true,
+  "order": 7,
+  "panoramas": [
+   {
+    "hall_name": "Centre of Excellence for Women Entrepreneurs",
+    "image": "/media/HallImage/IMG_20240212_134233_00_006_PureShot.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Centre of Excellence for Women Entrepreneurs",
+    "image": "/media/HallImage/IMG_20240212_135152_00_016_PureShot.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Centre of Excellence for Women Entrepreneurs",
+    "image": "/media/HallImage/IMG_20240212_135246_00_017_PureShot.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Centre of Excellence for Women Entrepreneurs",
+    "image": "/media/HallImage/IMG_20240212_135427_00_018_PureShot.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Centre of Excellence for Women Entrepreneurs",
+    "image": "/media/HallImage/IMG_20240212_134807_00_011_PureShot.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Centre of Excellence for Women Entrepreneurs",
+    "image": "/media/HallImage/IMG_20240212_134919_00_013_PureShot.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Centre of Excellence for Women Entrepreneurs",
+    "image": "/media/HallImage/IMG_20240212_135002_00_014_PureShot.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Centre of Excellence for Women Entrepreneurs",
+    "image": "/media/HallImage/IMG_20240212_134437_00_007_PureShot.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Centre of Excellence for Women Entrepreneurs",
+    "image": "/media/HallImage/IMG_20240212_134625_00_009_PureShot.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Centre of Excellence for Women Entrepreneurs",
+    "image": "/media/HallImage/IMG_20240212_134718_00_010_PureShot.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Centre of Excellence for Women Entrepreneurs",
+    "image": "/media/HallImage/IMG_20240212_135112_00_015_PureShot.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Centre of Excellence for Women Entrepreneurs",
+    "image": "/media/HallImage/IMG_20240212_134537_00_008_PureShot.jpg",
+    "book_url": ""
+   },
+   {
+    "hall_name": "Centre of Excellence for Women Entrepreneurs",
+    "image": "/media/HallImage/IMG_20240212_134840_00_012_PureShot.jpg",
+    "book_url": ""
+   }
+  ]
+ }
+]

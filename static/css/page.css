@@ -1,0 +1,37 @@
+/* Shared by inner pages: page width, title banner, round back button */
+.mb-wrap { width: min(1250px, calc(100% - 2 * var(--pad))); margin: 0 auto; }
+/* banner */
+.pg-banner { height: 229px; background: linear-gradient(rgba(38,70,124,.84), rgba(38,70,124,.84)), #2b4a82 url("../img/tour-bg.jpg") center / cover no-repeat; color: #fff; display: flex; align-items: center; }
+.pg-banner .mb-wrap { padding: 0 20px; }
+.pg-banner h1 { margin: 0; font-size: 41px; font-weight: 700; text-transform: uppercase; line-height: 1.15; }
+.pg-banner .accent { color: #3aa94b; }
+.crumbs { margin-top: 34px; font-size: 17px; text-transform: uppercase; font-weight: 500; }
+.crumbs a:hover { text-decoration: underline; }
+.mb-back { flex: none; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #1f8a6a, #0b5a7e); display: grid; place-items: center; margin-right: 18px; }
+.mb-back:hover { filter: brightness(1.12); }
+
+@media (max-width: 1100px) {
+  .pg-banner { height: 190px; }
+  .pg-banner h1 { font-size: 34px; }
+}
+@media (max-width: 768px) {
+  .pg-banner { height: 150px; }
+  .pg-banner .mb-wrap { padding: 0; }
+  .pg-banner h1 { font-size: 24px; }
+  .crumbs { margin-top: 16px; font-size: 15px; }
+}
+
+/* Banner titles: whole words only, ~80% white / ~20% green (static/js/main.js decides the split; a one-word title stays white) */
+.pg-banner h1.split { background: none !important; color: #fff; -webkit-text-fill-color: #fff; display: inline-block; }
+.pg-banner h1 .accent, .pg-banner h1 .tt-g { color: #3aa94b; -webkit-text-fill-color: #3aa94b; }
+
+/* intro line: back button + green rule + text */
+.mb-intro { display: flex; align-items: center; gap: 0; margin-top: 84px; padding-left: 18px; }
+.mb-intro p { margin: 0; border-left: 4px solid var(--green); padding: 32px 0 32px 39px; font-size: 18px; line-height: 1.4; max-width: 1120px; }
+.mb-intro.tight p { padding-top: 0; padding-bottom: 0; }
+@media (max-width: 768px) {
+  .mb-intro { margin-top: 40px; padding-left: 0; align-items: flex-start; flex-direction: column; gap: 18px; }
+  .mb-back { margin: 0; }
+  .mb-intro p { padding: 6px 0 6px 18px; font-size: 16px; }
+  .mb-intro.tight p { padding-top: 2px; padding-bottom: 2px; }
+}

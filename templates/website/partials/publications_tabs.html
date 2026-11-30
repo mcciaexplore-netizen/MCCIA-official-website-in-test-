@@ -1,0 +1,7 @@
+<nav class="pub-tabs" aria-label="Publications">
+  <a href="{% url 'website:mccia_blog' %}"{% if active == 'blog' %} aria-current="page"{% endif %}>MCCIA Blog</a>
+  <a href="{% url 'website:sampada' %}"{% if active == 'sampada' %} aria-current="page"{% endif %}>Sampada</a>
+  <a href="{% url 'website:annual_report' %}"{% if active == 'annual' %} aria-current="page"{% endif %}>Annual Report</a>
+  <a href="{% url 'website:publications' %}"{% if active == 'publications' %} aria-current="page"{% endif %}>Publications</a>
+  <a href="{% url 'website:government_updates' %}"{% if active == 'gov' %} aria-current="page"{% endif %}>Government Updates</a>
+</nav>

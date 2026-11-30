@@ -1,0 +1,25 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Advisory Services - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/advisory.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="adv">
+  {% include 'website/partials/services_sidebar.html' with active='advisory' %}
+
+  <div class="adv-main">
+    <h1 class="adv-title"><span>Advisory Services</span></h1>
+    <p class="adv-lead">Chamber gives advisory services through Domain Experts heading the committees. These committees are representatives of the Industrial Profile of the Pune Region.</p>
+    <ul class="adv-list">
+      {% for c in contacts %}
+      <li>
+        <p>{{ c.topic }}</p>
+        <p class="adv-who">({{ c.name }} &ndash; <a href="mailto:{{ c.email }}">{{ c.email }}</a>)</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+{% endblock %}

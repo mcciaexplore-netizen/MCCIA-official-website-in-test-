@@ -1,0 +1,27 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Virtual Tour - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/tour.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+<section class="vt">
+  <div class="vt-inner">
+    <h1 class="vt-title"><span>Virtual Tour</span></h1>
+    <div class="vt-actions"><a href="#" class="vt-map-btn">View In Map <span aria-hidden="true">&#128205;</span></a></div>
+
+    <div class="vt-grid">
+      {% for o in offices %}
+      <article class="vt-card{% if not o.has_tour %} is-disabled{% endif %}">
+        <img src="{{ o.card_image.url }}" alt="{{ o.name }}" loading="lazy">
+        <div class="vt-card-body">
+          <span class="vt-label">{{ o.name }}</span>
+          <h2>{{ o.address }}</h2>
+        </div>
+        {% if o.has_tour %}<a class="vt-link" href="{% url 'website:office_tour' o.slug %}" aria-label="Open the virtual tour of {{ o.name }}"></a>{% endif %}
+      </article>
+      {% empty %}
+      <p>No offices have been added yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}{{ committee.title }} - Committees - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/committee.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="cm-layout">
+  {% include 'website/partials/about_side.html' with active='committees' %}
+
+  <main class="cm-main">
+    <h1 class="cm-title"><span>{{ committee.title }}</span></h1>
+
+    {% if members %}
+    <div class="cm-people">
+      {% for m in members %}
+      <section class="cm-person">
+        <h2>{{ m.role }}</h2>
+        <p class="cm-name"><svg viewBox="0 0 24 24" width="17" height="17" fill="#1a1a1a" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3.5 22c0-5 3.8-8 8.5-8s8.5 3 8.5 8z"/></svg><span>{{ m.name }}{% if m.is_officer and m.extra %}, {{ m.extra }}{% endif %}</span></p>
+        {% if not m.is_officer and m.extra %}<p class="cm-co"><svg viewBox="0 0 24 24" width="17" height="17" fill="#1a1a1a" aria-hidden="true"><path d="M5 2h14v20h-5v-5h-4v5H5zM8 5v2h2V5zm4 0v2h2V5zM8 9v2h2V9zm4 0v2h2V9zM8 13v2h2v-2zm4 0v2h2v-2z"/></svg><span>{{ m.extra }}</span></p>{% endif %}
+        {% if m.email %}<p class="cm-mail"><svg viewBox="0 0 24 18" width="17" height="14" fill="#1a1a1a" aria-hidden="true"><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5v.4l-12 7.6L0 2.9zM0 5.3l12 7.6 12-7.6v10.2a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 0 15.5z"/></svg><a href="mailto:{{ m.email }}">{{ m.email }}</a></p>{% endif %}
+      </section>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% for para in committee.description.splitlines %}{% if para.strip %}<p class="cm-intro">{{ para }}</p>{% endif %}{% endfor %}
+
+    {% if committee.activity_list %}
+    <section class="cm-sec">
+      <h2>{{ committee.activities_title }}</h2>
+      <ul class="cm-list">{% for a in committee.activity_list %}<li>{{ a }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    {% if committee.achievement_list %}
+    <section class="cm-sec">
+      <h2>{{ committee.achievements_title }}</h2>
+      <ul class="cm-list">{% for a in committee.achievement_list %}<li>{{ a }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+  </main>
+</div>
+
+{% endblock %}

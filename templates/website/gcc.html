@@ -1,0 +1,84 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Pune GCC Summit 2027 - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/gcc.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="gc-hero">
+  <div class="gc-wrap gc-hero-in">
+    <img src="{% static 'img/gcc/gcc-2027.jpg' %}" alt="MCCIA GCC Summit 2027">
+    <div>
+      <p class="gc-eyebrow">Pune GCC Summit &middot; 13th January 2027</p>
+      <p class="gc-venue">Bajaj Gallery, MCCIA Trade Tower, Pune</p>
+      <h1>&ldquo;Beyond Capability: Building India&rsquo;s Global Impact Engines&rdquo;</h1>
+      <div class="gc-actions">
+        <a class="gc-btn" href="{% url 'website:events' %}">Register Now</a>
+        <a class="gc-btn gc-btn-alt" href="{{ report }}" target="_blank" rel="noopener">Report</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gc-wrap gc-main">
+  <section class="gc-sec">
+    <h2>The moment we are in</h2>
+    <p class="gc-big">A few years ago, the question was &ldquo;Why set up a GCC in India?&rdquo;<br>Today it is &ldquo;What can&rsquo;t a GCC in India do?&rdquo;</p>
+    <p>India&rsquo;s Global Capability Centres now own product roadmaps, run AI and engineering labs, lead cybersecurity and risk functions, and increasingly sit at the table where global strategy is decided.</p>
+    <p>Pune has been part of this story from the start. Few cities combine its engineering depth, its automotive, manufacturing and IT heritage, its universities and its quality of life.</p>
+    <p>Success has also brought sharper questions. How do we embed AI across the enterprise rather than run pilots? How do we find and keep deep-tech talent when every city is competing for it? How do we scale without losing culture, and prove value in the boardroom beyond cost savings? How do mature GCCs work with the startups, MSMEs and academia around them?</p>
+    <p>The <strong>Pune GCC Summit 2027</strong> is where these questions get honest answers, from the people actually building the answers.</p>
+  </section>
+
+  <section class="gc-sec gc-stand">
+    <h2>What this Summit stands for</h2>
+    <p>If last year&rsquo;s conversation was about GCCs evolving, this year&rsquo;s is about GCCs leading.</p>
+    <p class="gc-shift">The Summit moves from &ldquo;cost centre to innovation hub&rdquo; to <strong>&ldquo;innovation hub to global decision-maker.&rdquo;</strong></p>
+  </section>
+
+  <section class="gc-sec">
+    <h2>5 conversations that matter</h2>
+    <ol class="gc-cards">
+      {% for t, d in conversations %}<li><span>{{ forloop.counter }}</span><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}
+    </ol>
+  </section>
+
+  <div class="gc-two">
+    <section class="gc-sec">
+      <h2>Who will be in the room</h2>
+      <p>GCC heads and India leaders, global CXOs and HQ decision-makers, HR and talent leaders, technology and innovation heads, policymakers, academia, startup founders and ecosystem enablers.</p>
+    </section>
+    <section class="gc-sec">
+      <h2>Format</h2>
+      <p>Keynotes and fireside chats, leadership panels, CXO roundtables, spotlight sessions on real GCC success stories, a startup and innovation showcase and curated networking.</p>
+    </section>
+  </div>
+
+  <section class="gc-sec">
+    <h2>What you will take away</h2>
+    <ul class="gc-ticks">{% for t in takeaways %}<li>{{ t }}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="gc-sec">
+    <h2>Why MCCIA</h2>
+    <p>Every ecosystem needs a convener people trust. For over 92 years, MCCIA has brought Pune&rsquo;s industry, government and institutions into one conversation, and has built the relationships and credibility to make that conversation count. For GCCs, MCCIA offers:</p>
+    <ul class="gc-why">{% for t, d in why %}<li><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ul>
+    <p>Whether you are setting up, scaling up or stepping up, MCCIA is the one address in Pune where the GCC community comes together.</p>
+  </section>
+
+  <section class="gc-join" aria-labelledby="gc-j">
+    <p class="gc-eyebrow">Join us</p>
+    <h2 id="gc-j">Pune GCC Summit 2027: Beyond Capability</h2>
+    <p>13th January 2027<br>Bajaj Gallery, MCCIA Trade Tower, Pune</p>
+    <div class="gc-contact">
+      <p><strong>Contact</strong><br>Saahil V. Amritkar<br><a href="mailto:saahila@mcciapune.com">saahila@mcciapune.com</a><br><a href="tel:+919890177324">+91 98901 77324</a></p>
+    </div>
+    <div class="gc-actions">
+      <a class="gc-btn" href="{% url 'website:events' %}">Register Now</a>
+      <a class="gc-btn gc-btn-alt gc-on-dark" href="{{ report }}" target="_blank" rel="noopener">Report</a>
+    </div>
+    <p class="gc-tag">Come for the insights. Stay for the ecosystem.</p>
+  </section>
+</div>
+
+{% endblock %}

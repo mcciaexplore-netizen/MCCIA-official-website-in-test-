@@ -1,0 +1,26 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}MCCIA Youth Fellowship - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/fellowship.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="fl-wrap">
+  <figure class="fl-poster"><img src="{% static 'img/fellowship/fellowship-creative.png' %}" alt="{{ poster_alt }}" width="595" height="842"></figure>
+
+  <div class="fl-body">
+    <p class="fl-eyebrow">Initiatives &middot; Fellowship Program</p>
+    <h1>MCCIA YOUTH FELLOWSHIP</h1>
+    <div class="fl-actions">
+      <a class="fl-btn fl-btn-alt" href="{{ about_pdf }}" target="_blank" rel="noopener">About Fellowship</a>
+      <a class="fl-btn" href="{{ apply_url }}" target="_blank" rel="noopener">Click here to apply</a>
+    </div>
+    <section class="fl-query" aria-labelledby="fl-q">
+      <h2 id="fl-q">For Query</h2>
+      <p>MAHRATTA CHAMBER OF COMMERCE,<br>INDUSTRIES AND AGRICULTURE</p>
+      <p><a href="mailto:{{ query_email }}">{{ query_email }}</a></p>
+    </section>
+  </div>
+</div>
+
+{% endblock %}

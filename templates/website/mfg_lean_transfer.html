@@ -1,0 +1,49 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Lean Manufacturing Clusters - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/advisory.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/coo.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/msme.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1>Mfg. Lean <span class="accent">Transfer</span></h1>
+  </div>
+</section>
+
+<div class="adv">
+  {% include 'website/partials/initiatives_sidebar.html' with active='lean' %}
+
+  <div class="adv-main">
+    <h2 class="adv-title"><span>Lean Manufacturing Clusters</span></h2>
+
+    <h2 class="coo-h">Overview</h2>
+    <p class="coo-p">The Ministry of MSME, Government of India, runs a Lean Manufacturing Cluster scheme to help Indian SMEs. Participating companies have reported gains in productivity, cost reduction, inventory and financial management, quality (fewer internal and customer rejections), on-time delivery, production planning, TPM and shop-floor organisation.</p>
+    <p class="coo-p">MCCIA has extended the scheme to 130 SMEs through 14 mini-clusters. It has also formed clusters for vendors of OEMs such as Godrej, Piaggio, KOEL and Cummins.</p>
+
+    <h2 class="coo-h">Fees Structure</h2>
+    <ul class="coo-steps">
+      <li>The Ministry covers 80% of the fees paid to Lean Consultants.</li>
+      <li>Participating units pay the remaining 20%.</li>
+      <li>Financial assistance is released in phases, only after the lean activities are implemented at all participating companies according to the action plan set in the first phase of the cluster.</li>
+    </ul>
+
+    <h2 class="coo-h">Successful Clusters</h2>
+    <p class="coo-p">MCCIA has promoted 13 cluster schemes under the Ministry of MSME, benefiting {{ total }} companies.</p>
+    <table class="ms-table">
+      <caption class="sr-only">Clusters and beneficiary companies</caption>
+      <thead><tr><th scope="col">Cluster</th><th scope="col">Beneficiary companies</th></tr></thead>
+      <tbody>
+        {% for name, n in clusters %}<tr><td>{{ name }}</td><td>{{ n }}</td></tr>{% endfor %}
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><th>{{ total }}</th></tr></tfoot>
+    </table>
+
+    <h2 class="coo-h">6 Clusters for Advanced Lean Implementation</h2>
+    <p class="coo-p">These clusters apply advanced lean tools and techniques without Ministry of MSME funding. Participating units cover all expenses, and MCCIA provides full administrative support. The committee has helped form 6 such clusters.</p>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}{{ hall.name }} - Book a Hall - MCCIA{% endblock %}
+{% block extra_head %}{% if pano_url %}<link rel="preload" as="image" href="{{ pano_preview }}">
+<link rel="preload" as="image" href="{{ pano_url }}">{% endif %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css">
+<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/halls.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/hallpage.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="hp-wrap">
+  <nav class="hp-crumb" aria-label="Breadcrumb">
+    <a href="{% url 'website:home' %}">MCCIA</a><span aria-hidden="true">&rsaquo;</span>
+    <a href="{% url 'website:hall_landing' %}">Hall Booking</a><span aria-hidden="true">&rsaquo;</span>
+    <b>Booking</b>
+  </nav>
+
+  <section class="hp-card hp-top" aria-label="360 degree view of {{ hall.name }}">
+    <div class="hp-viewer">
+      {% if pano_url %}
+      <div id="hb-pano" class="hb-pano" data-src="{{ pano_url }}" data-preview="{{ pano_preview }}"></div>
+      {% else %}
+      <div class="hb-pano hb-flat">{% if hall.image %}<img src="{% static 'img/halls/' %}{{ hall.image }}" alt="{{ hall.name }}">{% endif %}</div>
+      {% endif %}
+      <span class="hp-tag">{{ hall.type }}</span>
+      <span class="hp-cap"><img src="{% static 'img/halls/icons/userhall.svg' %}" alt="" width="20" height="16"><b>{{ hall.capacity }}</b>Capacity</span>
+    </div>
+    {% if not pano_url %}<p class="hp-note">A 360&deg; view is not available for this hall yet.</p>{% endif %}
+  </section>
+
+  <section class="hp-card hp-info">
+    <h1>{{ hall.name }}</h1>
+    <p class="hp-loc"><img src="{% static 'img/halls/icons/place.svg' %}" alt="" width="16" height="20">{{ hall.location }}</p>
+    <h2 class="hl-sh">Included facilities</h2>
+    <ul class="hp-fac">{% for f in hall.included %}<li><img src="{% static 'img/halls/icons/' %}{{ f.icon }}.svg" alt=""><span>{{ f.name }}</span></li>{% empty %}<li class="none">None</li>{% endfor %}</ul>
+    <h2 class="hl-sh">Facilities on additional payment</h2>
+    <ul class="hp-fac">{% for f in hall.paid %}<li><img src="{% static 'img/halls/icons/' %}{{ f.icon }}.svg" alt=""><span>{{ f.name }}</span></li>{% endfor %}</ul>
+    <table class="hp-rates">
+      <thead><tr><th>Rental</th><th>2 Hrs.</th><th>4 Hrs.</th><th>8 Hrs.</th><th>Extra Hrs.</th></tr></thead>
+      <tbody>
+        <tr><th>Member</th>{% for v in hall.member %}<td>&#8377; {{ v }}</td>{% endfor %}</tr>
+        <tr><th>Non Member</th>{% for v in hall.non_member %}<td>&#8377; {{ v }}</td>{% endfor %}</tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="hp-slots" aria-label="Choose date and time">
+    <div id="hp-rows"></div>
+    <button type="button" class="hp-add" id="hp-add" aria-label="Add another date">+</button>
+    <p class="hb-msg" id="hb-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="hp-charges" aria-label="Booking charges">
+    <h2>Booking Charges</h2>
+    <table>
+      <thead><tr><th>Hall</th><th>For Member</th><th>For Non Member</th></tr></thead>
+      <tbody id="hb-rows"><tr><td>{{ hall.name }}</td><td>&#8377;</td><td>&#8377;</td></tr>
+        <tr class="hp-sub"><td>GST/IGST ( 18% )</td><td>&#8377;</td><td>&#8377;</td></tr>
+        <tr class="hp-sub"><td>Total payable amount</td><td>&#8377;</td><td>&#8377;</td></tr></tbody>
+    </table>
+  </section>
+  <div class="hp-foot">
+    <p>Kindly issue a separate cheque of Rs 5000 in the name of <b>MCCIA</b> towards security deposit.</p>
+    <button class="hp-continue" id="hb-continue" type="button" disabled>Continue</button>
+  </div>
+</div>
+
+{{ hall_json|json_script:"hall-data" }}
+{% endblock %}
+{% block extra_js %}<script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+<script src="{% static 'js/halls.js' %}?v={{ asset_v }}"></script>{% endblock %}

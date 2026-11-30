@@ -1,0 +1,14 @@
+/* About Us > Executive Committee (/about-us/executive-committee/). Design scale 1440px. */
+.ex-wrap { padding: 60px 0 120px; }
+.ex-wrap .mb-intro { margin-top: 0; padding-left: 0; align-items: stretch; }
+.ex-wrap .mb-intro p { font-size: 17px; line-height: 28px; padding-left: 38px; max-width: 1150px; }
+.ex-wrap .mb-back { align-self: center; margin-right: 26px; }
+.ex-panel { margin: 60px 0 0 17px; width: calc(100% - 17px); aspect-ratio: 1216 / 1631; background: #efefef; }
+
+@media (max-width: 1100px) { .ex-panel { aspect-ratio: auto; min-height: 700px; } }
+@media (max-width: 768px) {
+  .ex-wrap { padding: 36px 0 80px; }
+  .ex-wrap .mb-intro { align-items: flex-start; }
+  .ex-wrap .mb-intro p { font-size: 15px; line-height: 24px; padding-left: 16px; }
+  .ex-panel { margin: 32px 0 0; width: 100%; min-height: 480px; }
+}

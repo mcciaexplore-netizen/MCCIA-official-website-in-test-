@@ -1,0 +1,59 @@
+/* Vision and Mission (/about-us/vision-and-mission/). Fluid layout: no fixed positions, so nothing overflows at any width. */
+.vm-banner { height: 150px; }
+.vm-wrap { padding: 40px 0 110px; max-width: 100%; }
+.vm-wrap .mb-back { margin: 0; }
+
+/* outlined container: 2px border, navy at the top fading to green down the left side */
+.vm-frame { display: flex; flex-direction: column; gap: 32px; box-sizing: border-box; max-width: 100%; margin-top: 36px; padding: clamp(14px, 4vw, 56px); border: 2px solid transparent; border-radius: 4px;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, #1b4f8a 0%, #1b4f8a 8%, #22b14c 100%) border-box; }
+
+.vm-card { position: relative; box-sizing: border-box; max-width: 100%; padding: clamp(24px, 4.5vw, 64px) clamp(18px, 4.5vw, 70px) clamp(24px, 4.5vw, 64px) clamp(34px, 7vw, 104px); border-radius: 12px; background: #e6eef2; overflow: hidden; }
+/* vertical accent line inside the card: navy at the top, green at the bottom */
+.vm-card::before { content: ""; position: absolute; left: clamp(14px, 3.6vw, 56px); top: clamp(24px, 4.5vw, 64px); bottom: clamp(24px, 4.5vw, 64px); width: 3px; border-radius: 2px; background: linear-gradient(#1b4f8a, #22b14c); }
+
+.vm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.vm-title { min-width: 0; }
+.vm-card h2 { margin: 0; font-size: clamp(26px, 3.4vw, 43px); line-height: 1.2; font-weight: 700; text-transform: uppercase; color: #22b14c; overflow-wrap: anywhere; }
+.vm-icon { flex: none; width: clamp(52px, 7vw, 100px); height: auto; opacity: .8; }
+
+/* animated underline: two navy segments that slide and resize left to right, looping */
+.vm-bar { position: relative; display: block; width: clamp(110px, 16vw, 220px); height: 8px; margin-top: 10px; overflow: hidden; border-radius: 4px; }
+.vm-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 30%; border-radius: 4px; background: #1b4f8a; animation: vm-slide 2s ease-in-out infinite; }
+.vm-bar i + i { width: 16%; animation-delay: .35s; }
+@keyframes vm-slide {
+  0%   { left: -35%; width: 20%; }
+  50%  { left: 40%;  width: 40%; }
+  100% { left: 105%; width: 20%; }
+}
+
+.vm-body { margin: clamp(22px, 3vw, 40px) 0 0; padding: 0; max-width: 100%; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.5; color: #333; overflow-wrap: anywhere; }
+.vm-body p { margin: 0; }
+.vm-body p + p { margin-top: 1em; }
+ul.vm-body { list-style: none; }
+ul.vm-body li { position: relative; padding-left: 18px; }
+ul.vm-body li + li { margin-top: 10px; }
+ul.vm-body li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #22b14c; }
+
+/* round down-arrow between the cards */
+
+/* mission: same card, light green underline, heading fades in */
+.vm-mission { scroll-margin-top: 100px; }
+.vm-mission .vm-bar i { background: #9bd9ad; }
+.vm-mission h2 { opacity: 0; transform: translateY(8px); transition: opacity .8s ease, transform .8s ease; }
+.vm-mission.is-in h2 { opacity: 1; transform: none; }
+
+@media (max-width: 768px) {
+  .vm-banner { height: 110px; }
+  .vm-wrap { padding: 28px 0 70px; }
+  .vm-frame { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .vm-bar i { animation: none; left: 0; width: 45%; }
+  .vm-bar i + i { display: none; }
+  .vm-mission h2 { opacity: 1; transform: none; transition: none; }
+}
+
+/* normal page scroll: nothing fixed, sticky or snapped */
+html, body { scroll-snap-type: none; }
+.vm-frame, .vm-wrap { position: static; height: auto; overflow: visible; }

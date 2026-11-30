@@ -1,0 +1,47 @@
+/* About Us > Our Past Presidents (/about-us/past-presidents/). Design scale 1440px. */
+.pp-wrap { width: min(1167px, calc(100% - 2 * var(--pad))); margin: 0 auto; padding: 48px 0 110px; }
+.pp-wrap .mb-back { margin: 0; }
+.presidents { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 64px 0 0; padding: 0; }
+.pres { position: relative; aspect-ratio: 300 / 380; overflow: hidden; background: linear-gradient(#fff 40%, #3f6f9d 70%, #0c437a); color: #fff; }
+.pres img { position: absolute; left: 0; top: 0; width: 100%; height: 84%; object-fit: cover; object-position: top; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+.pres::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(12,67,122,0) 55%, rgba(12,67,122,.5) 76%, #0c437a 100%); }
+.pres-txt { position: absolute; z-index: 1; left: 0; right: 0; bottom: 14px; text-align: center; padding: 0 12px; }
+.pres-txt h2 { margin: 0; font-size: 22px; line-height: 32px; font-weight: 500; }
+.pres-txt p { margin: 4px 0 0; font-size: 17px; line-height: 26px; font-weight: 500; }
+
+@media (max-width: 1100px) { .presidents { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 768px) {
+  .pp-wrap { padding: 36px 0 70px; }
+  .presidents { grid-template-columns: minmax(0, 1fr); margin-top: 32px; gap: 18px; }
+  .pres-txt h2 { font-size: 20px; }
+}
+
+.pres[hidden] { display: none; }
+.pp-filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 8px; }
+.pp-filters input, .pp-filters select { height: 46px; padding: 0 14px; border: 1.5px solid #c9d6e0; border-radius: 8px; font: inherit; font-size: 15px; background: #fff; }
+.pp-filters input { flex: 1 1 260px; min-width: 0; }
+.pp-filters button { height: 46px; padding: 0 22px; border: 0; border-radius: 8px; background: #e6eef2; color: var(--navy); font-weight: 600; cursor: pointer; }
+.pp-count { margin: 0; color: #666; font-size: 15px; }
+.presidents { margin-top: 24px; }
+
+/* Past Presidents, laid out like the live page: About Us side menu + name / year table */
+.ppt-main { min-width: 0; max-width: 700px; }
+.ppt-title { margin: 0 0 22px; text-align: center; font-size: clamp(24px, 3vw, 30px); font-weight: 700; color: #166bad; letter-spacing: .02em; }
+.ppt-title span { display: inline-block; padding-bottom: 8px; border-bottom: 3px solid #166bad; }
+.ppt-main .pp-filters { margin: 0 0 8px; }
+.ppt-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 16px; }
+.ppt-table th { padding: 14px 13px; background: #e4eff8; border-bottom: 2px solid #8db7dc; color: #166bad; font-size: 15px; text-align: left; }
+.ppt-table th:last-child, .ppt-table td:last-child { text-align: right; white-space: nowrap; }
+.ppt-table td { padding: 13px; color: #166bad; font-weight: 600; }
+.ppt-table td:last-child { color: #555; font-weight: 400; }
+.ppt-table tbody tr:nth-child(even) td { background: #e4eff8; }
+.ppt-table tr[hidden] { display: none; }
+@media (max-width: 420px) { .ppt-table { font-size: 14px; } .ppt-table td, .ppt-table th { padding: 11px 8px; } }
+
+.ppt-wrap { width: min(1180px, calc(100% - 2 * clamp(14px, 3vw, 48px))); margin: 28px auto 0; padding-bottom: 110px; display: grid; grid-template-columns: 278px minmax(0, 1fr); gap: clamp(24px, 4vw, 70px); align-items: start; }
+.ppt-side { position: sticky; top: 16px; padding: 14px 30px; border-radius: 20px; background: #166bad; }
+.ppt-side ul { list-style: none; margin: 0; padding: 0; }
+.ppt-side li + li { border-top: 1px solid rgba(255,255,255,.55); }
+.ppt-side a { display: block; padding: 12px 0; text-align: center; color: #fff; font-size: 15px; text-decoration: none; }
+.ppt-side a:hover, .ppt-side a.is-on { font-weight: 700; }
+@media (max-width: 860px) { .ppt-wrap { grid-template-columns: 1fr; } .ppt-side { position: static; padding: 6px 18px; border-radius: 14px; } .ppt-side ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; } .ppt-side li + li { border-top: 0; } .ppt-side li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.4); } .ppt-main { max-width: none; } }

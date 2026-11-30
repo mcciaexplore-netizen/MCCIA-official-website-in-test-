@@ -1,0 +1,22 @@
+/* Media > Past Events - PIBS (/media/past-events/pibs/). Design scale 1440px. */
+.past { padding: 62px 0 140px; }
+.past .mb-intro { margin-top: 0; padding-left: 0; align-items: stretch; }
+.past .mb-intro p { font-size: 17px; line-height: 28px; padding-left: 38px; max-width: 1120px; }
+.past .mb-back { align-self: center; margin-right: 26px; }
+
+.reports { list-style: none; display: grid; grid-template-columns: repeat(3, 350px); gap: 48px; margin: 64px 0 0; padding: 0; }
+.report { display: flex; flex-direction: column; align-items: center; padding: 27px 26px 23px; background: #f7f7f7; border: 1px solid #c4c4c4; border-radius: 12px; }
+.report img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.report h2 { margin: 12px 0 0; font-size: 20px; line-height: 30px; font-weight: 700; text-transform: uppercase; color: #00487c; text-align: center; }
+.dl { display: inline-block; margin-top: 8px; padding: 5px 18px; border-radius: 6px; background: linear-gradient(135deg, #2f9b53, #0f5f78); color: #fff; font-size: 15px; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; }
+a.dl:hover { filter: brightness(1.12); }
+.dl.off { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 1250px) { .reports { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; } }
+@media (max-width: 768px) {
+  .past { padding: 36px 0 80px; }
+  .past .mb-intro { align-items: flex-start; }
+  .past .mb-intro p { font-size: 15px; line-height: 24px; padding-left: 16px; }
+  .reports { margin-top: 36px; grid-template-columns: minmax(0, 1fr); }
+  .report h2 { font-size: 17px; }
+}

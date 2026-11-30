@@ -1,0 +1,76 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Electronic Cluster - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/advisory.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/coo.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/msme.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1>Electronics <span class="accent">Cluster</span></h1>
+  </div>
+</section>
+
+<div class="adv">
+  {% include 'website/partials/initiatives_sidebar.html' with active='ecf' %}
+
+  <div class="adv-main">
+    <h2 class="adv-title"><span>Electronic Cluster</span></h2>
+    <p class="coo-sub">MCCIA Electronic Cluster Foundation (MECF)<br>Electronic Manufacturing Clusters (EMC) Scheme, Ministry of Electronics and Information Technology, Government of India</p>
+
+    <h2 class="coo-h">Overview</h2>
+    <ul class="coo-steps">
+      <li>MeitY offers financial assistance for Electronic Manufacturing Clusters to promote Electronics System Design &amp; Manufacturing (ESDM).</li>
+      <li>Pune has been a notified Brownfield cluster in Maharashtra since December 2013. Brownfield support covers upgrading common infrastructure so existing units become more competitive.</li>
+      <li>MCCIA formed MECF, a Section 8 (not-for-profit) company under the Companies Act 2013, to set up a Common Facility Centre (CFC) in the Pimpri Industrial Area, Pune.</li>
+    </ul>
+
+    <h2 class="coo-h">Planned CFC Facilities</h2>
+    <ul class="coo-steps">
+      <li>Designing Centre &amp; Prototype</li>
+      <li>Test &amp; Measurement Laboratory</li>
+      <li>SMT Line</li>
+      <li>EMC/EMI and Environment Laboratory</li>
+      <li>Test &amp; Certification Laboratory and Accreditation</li>
+    </ul>
+
+    <h2 class="coo-h">Operating Partners</h2>
+    <p class="coo-p">Industry experts will be invited as operating partners in specialised areas. They will co-run MECF and provide international accreditation for products tested at the CFC.</p>
+
+    <h2 class="coo-h">Membership and Benefits</h2>
+    <ul class="coo-steps">
+      <li>Members get CFC services at low cost on a pay-per-use basis.</li>
+      <li>Non-members can also use the facilities, without member discounts.</li>
+      <li>Promoter companies receive discounts and priority access.</li>
+    </ul>
+
+    <h2 class="coo-h">Project Cost</h2>
+    <p class="coo-p">Total approved cost (MeitY, December 2017): Rs 67 crore, including pre-operative expenses and building infrastructure. Target completion: 30 March 2020.</p>
+    <table class="ms-table">
+      <caption class="sr-only">Funding sources</caption>
+      <thead><tr><th scope="col">Source</th><th scope="col">Amount</th></tr></thead>
+      <tbody>
+        <tr><td>Industry members</td><td>about Rs 10.30 crore</td></tr>
+        <tr><td>MeitY grant-in-aid</td><td>about Rs 50 crore</td></tr>
+        <tr><td>Government of Maharashtra</td><td>about Rs 6.7 crore</td></tr>
+        <tr><td>MCCIA</td><td>2,500 sq. m. of land as grant-in-aid</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="coo-h">Contact Details</h2>
+    <ul class="coo-contacts">
+      <li>
+        <h3>MECF</h3>
+        <p>Mr. Nikhil Jain, CEO<br><a href="mailto:ceo@mecf.in">ceo@mecf.in</a><br><a href="http://www.mecfpune.com" target="_blank" rel="noopener">www.mecfpune.com</a></p>
+      </li>
+      <li>
+        <h3>MCCIA</h3>
+        <p>5th Floor, 505/506 A/B Wing, MCCIA Trade Tower, 403-A, Senapati Bapat Road, Pune, Maharashtra 411016<br>+91 20 2570 9000<br><a href="mailto:info@mcciapune.com">info@mcciapune.com</a></p>
+      </li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %}

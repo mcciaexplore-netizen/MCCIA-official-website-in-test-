@@ -1,0 +1,132 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}{{ expo.title }} - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/expo.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="ex-hero">
+  <div class="ex-wrap">
+    <div class="ex-logos ex-logos-{{ expo.key }}">
+      {% for src, alt in expo.hero_images %}<img src="{% static src %}" alt="{{ alt }}">{% endfor %}
+    </div>
+  </div>
+  <div class="ex-band">
+    <div class="ex-wrap ex-band-in">
+      <div>
+        <p class="ex-date">{{ expo.dates }}</p>
+        <p class="ex-venue">{{ expo.venue }}</p>
+      </div>
+      <div class="ex-actions">
+        <a class="ex-btn" href="#contact">Book a stall</a>
+        {% if expo.visitor_reg %}<a class="ex-btn ex-btn-alt" href="{% url 'website:events' %}">Visitor Registrations</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ex-wrap ex-main">
+  {% for title, logos in expo.partner_groups %}
+  <section class="ex-partners" aria-label="{{ title }}">
+    <h2>{{ title }}</h2>
+    <ul>{% for l in logos %}<li><img src="{% static l %}" alt="" loading="lazy"></li>{% endfor %}</ul>
+  </section>
+  {% endfor %}
+
+  <section class="ex-sec">
+    <h2 class="ex-h">{{ expo.focus }}</h2>
+    <h3 class="ex-h3">Industrial Zones</h3>
+    <ul class="ex-chips">{% for z in expo.zones %}<li>{{ z }}</li>{% endfor %}</ul>
+    {% for p in expo.intro %}<p class="ex-p">{{ p }}</p>{% endfor %}
+  </section>
+
+  <section class="ex-sec">
+    <h2 class="ex-h">{{ expo.why_title }}</h2>
+    {% for p in expo.why %}<p class="ex-p">{{ p }}</p>{% endfor %}
+  </section>
+
+  <section class="ex-sec">
+    <h2 class="ex-h">{{ expo.sectors_title }}</h2>
+    {% if expo.sectors %}
+    <h3 class="ex-h3">Prominent Sectors on Display:</h3>
+    <ul class="ex-cards">
+      {% for t, img, items in expo.sectors %}
+      <li><img src="{% static img %}" alt="" loading="lazy"><h4>{{ t }}</h4>
+        <ul>{% for i in items %}<li>{{ i }}</li>{% endfor %}</ul></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <h3 class="ex-h3">{{ expo.sector_list_title }}</h3>
+    <ul class="ex-chips ex-chips-wide">{% for s in expo.sector_list %}<li>{{ s }}</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+
+  <section class="ex-sec ex-visitors">
+    <h3 class="ex-h3">Visitor Profile</h3>
+    <p class="ex-p"><strong>{{ expo.visitors_head }}</strong></p>
+    <ul class="ex-ticks">{% for v in expo.visitors %}<li>{{ v }}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="ex-sec">
+    <h2 class="ex-h">{{ expo.opp_title }}</h2>
+    {% if expo.opp_big %}<p class="ex-big">{{ expo.opp_big }}</p>{% endif %}
+    {% if expo.opps %}<ul class="ex-opps">{% for o in expo.opps %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
+    {% if expo.opps_img %}
+    <ul class="ex-goals">{% for img, t in expo.opps_img %}<li><img src="{% static img %}" alt="" loading="lazy"><p>{{ t }}</p></li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+
+  <section class="ex-sec ex-tariffsec">
+    <h2 class="ex-h">{{ expo.future }}</h2>
+    <h3 class="ex-h3">Tariff for Participation</h3>
+    <div class="ex-tablewrap">
+      <table class="ex-table">
+        <thead><tr><th scope="col">Area</th><th scope="col">Applicable to</th><th scope="col">For MCCIA Members (Per Sq.Mtrs)</th><th scope="col">For MCCIA Non-Members (Per Sq.Mtrs)</th></tr></thead>
+        <tbody>
+          {% for area, who, m, n, flag in expo.tariff %}
+          <tr{% if flag == 'full' %} class="full"{% endif %}><td>{{ area }}</td><td>{{ who }}</td><td>&#8377; {{ m }}</td><td>&#8377; {{ n }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="ex-note">{{ expo.tariff_note }}</p>
+    <p class="ex-tagline">{{ expo.tagline }}</p>
+    <div class="ex-actions ex-actions-l">
+      <a class="ex-btn ex-btn-alt" href="{{ expo.pdfs.0.1 }}" target="_blank" rel="noopener">{{ expo.pdfs.0.0 }}</a>
+      <a class="ex-btn" href="#contact">Book a stall</a>
+      <a class="ex-btn ex-btn-alt" href="{{ expo.pdfs.1.1 }}" target="_blank" rel="noopener">{{ expo.pdfs.1.0 }}</a>
+    </div>
+    <p class="ex-closing">{{ expo.closing }}</p>
+  </section>
+
+  {% if expo.testimonials %}
+  <section class="ex-sec" aria-labelledby="ex-t-h">
+    <h2 class="ex-h" id="ex-t-h">Testimonials</h2>
+    <p class="ex-p">Hear from exhibitors who have experienced Pune Expo firsthand</p>
+    <div class="ex-tslider" id="ex-ts" role="region" aria-roledescription="carousel" aria-label="Testimonials">
+      <div class="ex-ttrack">
+        {% for name, role, quote in expo.testimonials %}
+        <figure class="ex-quote"><blockquote>{{ quote }}</blockquote><figcaption><span class="ex-av" aria-hidden="true">{{ name|cut:"Mr. "|cut:"Ms. "|slice:":1" }}</span><span><strong>{{ name }}</strong><br>{{ role }}</span></figcaption></figure>
+        {% endfor %}
+      </div>
+      <div class="ex-tctl">
+        <button type="button" class="ex-tprev" aria-label="Previous testimonial">&lsaquo;</button>
+        <span class="ex-tcount" aria-live="polite"></span>
+        <button type="button" class="ex-tnext" aria-label="Next testimonial">&rsaquo;</button>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="ex-sec" id="contact" aria-labelledby="ex-c-h">
+    <h2 class="ex-h" id="ex-c-h">{{ expo.contacts_title }}</h2>
+    <ul class="ex-contacts">
+      {% for c in expo.contacts %}
+      <li><h3>{{ c.name }}</h3>{% if c.role %}<p class="ex-role">{{ c.role }}</p>{% endif %}<p>Call: {{ c.phone }}</p>{% if c.email %}<p>Email: <a href="mailto:{{ c.email }}">{{ c.email }}</a></p>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+<script src="{% static 'js/expo.js' %}?v={{ asset_v }}"></script>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Career - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/career.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1 class="split" style="--split: 100%">Career</h1>
+  </div>
+</section>
+
+
+<div class="cr-wrap">
+  <a class="mb-back" href="{% url 'website:home' %}" aria-label="Back to home"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+
+  <section class="cr-intro">
+    <h2>Life at <span>MCCIA</span></h2>
+    <p class="cr-tag">Join our team and make a difference!</p>
+    <p>MCCIA is an industry association with a heritage of over 90 years, rooted in Pune and Maharashtra. Our team is forward-thinking and focused on innovation and member value. We offer a workplace that supports growth, learning and shared purpose, and we welcome both experienced professionals and fresh graduates.</p>
+  </section>
+
+  <section class="cr-open" aria-labelledby="op-h">
+    <h2 id="op-h">Open Positions</h2>
+    <form class="cr-filters" id="cr-filters" onsubmit="return false">
+      <label class="sr-only" for="cr-q">Search</label>
+      <input id="cr-q" type="search" placeholder="Search by title or code">
+      <select id="cr-loc" aria-label="Location"><option value="">All locations</option>{% for l in locations %}<option>{{ l }}</option>{% endfor %}</select>
+      <select id="cr-type" aria-label="Employment type"><option value="">All types</option>{% for t in job_types %}<option>{{ t }}</option>{% endfor %}</select>
+      <select id="cr-exp" aria-label="Experience"><option value="">Any experience</option><option value="0-2">0 - 2 years</option><option value="3-5">3 - 5 years</option><option value="6-10">6 - 10 years</option><option value="11-99">10+ years</option></select>
+      <button type="reset" id="cr-reset">Reset</button>
+    </form>
+    <p class="cr-count" id="cr-count" aria-live="polite"></p>
+
+    <ul class="cr-list" id="cr-list">
+      {% for o in openings %}
+      <li class="cr-job" data-id="{{ o.id }}" data-loc="{{ o.location }}" data-type="{{ o.job_type }}" data-min="{{ o.experience_min }}" data-max="{{ o.experience_max }}" data-text="{{ o.title|lower }} {{ o.code }}">
+        <div class="cr-top"><h3>{% if o.code %}[{{ o.code }}] {% endif %}{{ o.title }}</h3></div>
+        <ul class="cr-meta"><li>{{ o.location }}</li><li>{{ o.job_type }}</li><li>{{ o.experience_label }}</li></ul>
+        <p class="cr-desc">{{ o.description }}</p>
+        <div class="cr-actions"><button type="button" class="cr-more" aria-expanded="false">More Details</button><button type="button" class="cr-apply">Apply Now</button></div>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="cr-empty" id="cr-empty" hidden>No positions match your filters.</p>
+  </section>
+</div>
+
+<dialog id="cr-dlg" class="cr-dlg">
+  <form id="cr-form" method="dialog" enctype="multipart/form-data" novalidate data-url="{% url 'website:career_apply' %}">
+    {% csrf_token %}
+    <h3>Apply Now</h3><p id="cr-for" class="cr-for"></p>
+    <input type="hidden" name="opening">
+    <label>Full name *<input name="name" required></label>
+    <label>Email *<input name="email" type="email" required></label>
+    <label>Phone *<input name="phone" type="tel" required></label>
+    <label>Resume (PDF / Word, max 5 MB)<input name="resume" type="file" accept=".pdf,.doc,.docx"></label>
+    <label>Message<textarea name="message" rows="3"></textarea></label>
+    <p class="cr-msg" id="cr-msg" role="status"></p>
+    <div class="cr-actions"><button type="button" class="cr-more" id="cr-cancel">Cancel</button><button type="submit" class="cr-apply">Submit</button></div>
+  </form>
+</dialog>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/career.js' %}?v={{ asset_v }}"></script>{% endblock %}

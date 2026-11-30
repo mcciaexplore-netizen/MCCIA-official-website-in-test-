@@ -1,0 +1,30 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Sampada - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/publications.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1 class="split" style="--split: 42%">Sampada</h1>
+  </div>
+</section>
+
+<div class="pub-wrap">
+  {% include 'website/partials/publications_tabs.html' with active='sampada' %}
+  <h2 class="pub-title"><span>Sampada</span></h2>
+
+  <ul class="pub-covers">
+    {% for i in issues %}
+    <li>
+      <a href="{{ i.url }}" target="_blank" rel="noopener" aria-label="Sampada {{ i.label }}">
+        <span class="pub-cover">{% if i.image %}<img src="{% static 'img/sampada/' %}{{ i.image }}" alt="Sampada cover, {{ i.label }}" loading="lazy">{% endif %}</span>
+        <span class="pub-issue">{{ i.label }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% endblock %}

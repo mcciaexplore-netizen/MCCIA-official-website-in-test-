@@ -1,0 +1,63 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Book a Hall - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/halls.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="hl-wrap">
+  <aside class="hl-filter" aria-label="Filter halls">
+    <h2 class="hl-fh">Filter By</h2>
+    <fieldset class="hl-grp">
+      <legend>Location</legend>
+      <ul id="hl-loc">
+        {% for l in locations %}<li><label><input type="radio" name="loc" value="{{ l }}"{% if l == sel_loc %} checked{% endif %}><span>{{ l }}</span></label></li>{% endfor %}
+      </ul>
+    </fieldset>
+    <fieldset class="hl-grp">
+      <legend>Room Type</legend>
+      <ul id="hl-type">
+        <li><label><input type="radio" name="type" value=""{% if not sel_type %} checked{% endif %}><span>All</span></label></li>
+        {% for t in types %}<li><label><input type="radio" name="type" value="{{ t }}"{% if t == sel_type %} checked{% endif %}><span>{{ t }}</span></label></li>{% endfor %}
+      </ul>
+    </fieldset>
+    <p class="hl-wk">Hall charges are more by 25% on all Saturdays and Sundays in a year (GST @ 18% extra)</p>
+  </aside>
+
+  <div class="hl-main">
+    <h1 class="hl-title"><span>Hall Booking</span></h1>
+    <div class="hl-notice" role="note"><p>Online Hall bookings will be available 24/7, except when the event is scheduled within the next 24 hours&mdash;in such cases, bookings can only be made between 10:00 AM and 5:00 PM. (On working days)</p></div>
+<section class="hl-grid" id="hl-grid" aria-live="polite">
+    {% for h in halls %}
+    <article class="hl-card" data-loc="{{ h.loc }}" data-type="{{ h.type }}">
+      <div class="hl-photo">
+        {% if h.image %}<img src="{% static 'img/halls/' %}{{ h.image }}" alt="{{ h.name }}" loading="lazy">{% endif %}
+        <span class="hl-tag">{{ h.type }}</span>
+        <span class="hl-cap"><img src="{% static 'img/halls/icons/userhall.svg' %}" alt="" width="22" height="18"><b>{{ h.capacity }}</b>Capacity</span>
+      </div>
+      <div class="hl-info">
+        <h3>{{ h.name }}</h3>
+        <p class="hl-loc"><img src="{% static 'img/halls/icons/place.svg' %}" alt="" width="18" height="22">{{ h.location }}</p>
+        <h4 class="hl-sh">Included facilities</h4>
+        <ul class="hl-fac">{% for f in h.included %}<li>{% if f.icon %}<img src="{% static 'img/halls/icons/' %}{{ f.icon }}.svg" alt="">{% endif %}<span>{{ f.name }}</span></li>{% empty %}<li class="none">None</li>{% endfor %}</ul>
+        {% if h.paid %}<h4 class="hl-sh">Facilities on additional payment</h4>
+        <ul class="hl-fac">{% for f in h.paid %}<li>{% if f.icon %}<img src="{% static 'img/halls/icons/' %}{{ f.icon }}.svg" alt="">{% endif %}<span>{{ f.name }}</span></li>{% endfor %}</ul>{% endif %}
+        <table class="hl-rates">
+          <thead><tr><th>Rental</th><th>2 Hrs.</th><th>4 Hrs.</th><th>8 Hrs.</th><th>Extra Hrs.</th></tr></thead>
+          <tbody>
+            <tr><th>Member</th>{% for v in h.member %}<td>&#8377; {{ v }}</td>{% endfor %}</tr>
+            <tr><th>Non Member</th>{% for v in h.non_member %}<td>&#8377; {{ v }}</td>{% endfor %}</tr>
+          </tbody>
+        </table>
+        <p class="hl-who"><span>{{ h.contact }}</span>{% if h.phone %}<a href="tel:{{ h.phone }}"><img src="{% static 'img/halls/icons/call.svg' %}" alt="" width="20" height="20">{{ h.phone }}</a>{% endif %}{% if h.email %}<a href="mailto:{{ h.email }}"><img src="{% static 'img/halls/icons/email.svg' %}" alt="" width="22" height="16">{{ h.email }}</a>{% endif %}</p>
+        <a class="hl-book" href="{% url 'website:hall_booking' %}?hall_id={{ h.id }}">Book</a>
+      </div>
+    </article>
+    {% endfor %}
+    <p class="hl-empty" id="hl-empty" hidden>No halls match this filter.</p>
+  </section>
+  </div>
+</div>
+
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/halls.js' %}?v={{ asset_v }}"></script>{% endblock %}

@@ -1,0 +1,92 @@
+{% load static %}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="{% url 'website:home' %}" aria-label="MCCIA home">
+      <img src="{% static 'img/logo-header.png' %}" alt="MCCIA">
+    </a>
+
+    <nav id="main-nav" class="main-nav" aria-label="Main">
+      <a href="{% url 'website:membership' %}">Membership</a>
+      <a href="{% url 'website:events' %}">Events</a>
+      <div class="nav-item has-sub">
+        <a href="#" class="has-caret" aria-haspopup="true" aria-expanded="false">Services <span class="caret"></span></a>
+        <ul class="sub sub-dark">
+          <li><a href="{% url 'website:advisory' %}">Advisory</a></li>
+          <li><a href="{% url 'website:hall_landing' %}">Book a Hall</a></li>
+          <li><a href="{% url 'website:lounge_booking' %}">Members Lounge Booking</a></li>
+          <li><a href="{% url 'website:studio_booking' %}">Studio Booking</a></li>
+          <li><a href="{% url 'website:certificate_of_origin' %}">Certificate of Origin</a></li>
+          <li><a href="{% url 'website:visa_recommendation' %}">Visa Recommendation</a></li>
+          <li><a href="{% url 'website:library' %}">Library</a></li>
+          <li><a href="{% url 'website:aefc' %}">Agri Export Facilitation Center</a></li>
+          <li><a href="{% url 'website:sustainability_desk' %}">Sustainability Desk</a></li>
+          <li><a href="{% url 'website:visitor' %}">Visitor</a></li>
+        </ul>
+      </div>
+      <div class="nav-item has-sub">
+        <a href="#" class="has-caret" aria-haspopup="true" aria-expanded="false">Initiatives <span class="caret"></span></a>
+        <ul class="sub sub-dark sub-cols">
+          <li><a href="{% url 'website:auto_cluster' %}">Auto Cluster</a></li>
+          <li><a href="{% url 'website:electronic_cluster' %}">Electronics Cluster</a></li>
+          <li><a href="{% url 'website:mfg_lean_transfer' %}">Mfg. Lean Transfer</a></li>
+          <li><a href="{% url 'website:technology_transfer' %}">Technology Transfer</a></li>
+          <li><a href="{% url 'website:awards' %}">Awards</a></li>
+          <li><a href="{% url 'website:ppcr' %}">PPCR</a></li>
+          <li><a href="#">Urban Data Observatory</a></li>
+          <li><a href="{% url 'website:pune_afc' %}">Pune AFC</a></li>
+          <li><a href="{% url 'website:msme_helpline' %}">MSME Helpline</a></li>
+          <li><a href="{% url 'website:digital_directory' %}">Digital Directory</a></li>
+          <li><a href="{% url 'website:cewe' %}">CEWE</a></li>
+          <li><a href="{% url 'website:pibs' %}">PIBS 2027</a></li>
+          <li class="sub-item">
+            <a href="#" class="has-caret" aria-haspopup="true" aria-expanded="false">Expo <span class="caret"></span></a>
+            <ul class="sub2">
+              <li><a href="{% url 'website:pune_expo' %}">Pune Expo 2026</a></li>
+              <li><a href="{% url 'website:defence_expo' %}">Defence Expo 2026</a></li>
+            </ul>
+          </li>
+          <li><a href="{% url 'website:gcc' %}">GCC</a></li>
+          <li><a href="{% url 'website:fellowship' %}">Fellowship Program</a></li>
+          <li><a href="{% url 'website:ai_studio' %}">AI Studio</a></li>
+        </ul>
+      </div>
+      <div class="nav-item has-sub">
+        <a href="#" class="has-caret" aria-haspopup="true" aria-expanded="false">Media <span class="caret"></span></a>
+        <ul class="sub sub-dark">
+          <li><a href="{% url 'website:mccia_blog' %}">MCCIA Blog</a></li>
+          <li><a href="{% url 'website:sampada' %}">Sampada</a></li>
+          <li><a href="{% url 'website:annual_report' %}">Annual Report</a></li>
+          <li><a href="{% url 'website:publications' %}">Publications</a></li>
+          <li><a href="{% url 'website:government_updates' %}">Government Updates</a></li>
+        </ul>
+      </div>
+      <div class="nav-item has-sub">
+        <a href="#" class="has-caret" aria-haspopup="true" aria-expanded="false">About Us <span class="caret"></span></a>
+        <ul class="sub sub-dark">
+          <li><a href="{% url 'website:about' %}">About MCCIA</a></li>
+          <li><a href="{% url 'website:vision_mission' %}">Vision and Mission</a></li>
+          <li><a href="{% url 'website:executive_board' %}">Executive Board</a></li>
+          <li><a href="{% url 'website:executive_committee' %}">Executive Committee</a></li>
+          <li class="sub-item">
+            <a href="{% url 'website:committees' %}" class="has-caret" aria-haspopup="true" aria-expanded="false">Committees <span class="caret"></span></a>
+            <ul class="sub2">
+              {% for c in nav_committees %}<li><a href="{% url 'website:committee_detail' c.slug %}">{{ c.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </li>
+          <li><a href="{% url 'website:our_team' %}">Our Team</a></li>
+          <li><a href="{% url 'website:past_presidents' %}">Past Presidents</a></li>
+          <li><a href="{% url 'website:contact_us' %}">Contact Us</a></li>
+          <li><a href="{% url 'website:career' %}">Career</a></li>
+        </ul>
+      </div>
+      <span class="nav-sep" aria-hidden="true"></span>
+    </nav>
+
+    <a class="btn-login" href="#">Login</a>
+
+    <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>

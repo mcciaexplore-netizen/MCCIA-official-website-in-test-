@@ -1,0 +1,23 @@
+/* Initiatives > Pune AFC (Initiatives sidebar layout). MCCIA palette. */
+.af-art { min-width: 0; }
+.af-art .adv-title { white-space: normal; text-align: center; }
+.af-art .coo-p, .af-art .af-part p { text-align: justify; }
+.af-logos { display: block; width: min(560px, 100%); height: auto; margin: 22px auto 0; border-radius: 12px; }
+.af-parts { display: grid; gap: 22px; margin-top: 18px; }
+.af-part { padding: 26px 28px; border-radius: 16px; background: #fff; border: 1px solid #d3dfe8; border-top: 4px solid #3aa94b; box-shadow: 0 1px 2px rgba(16,40,64,.06), 0 8px 22px -10px rgba(16,40,64,.2); }
+.af-part h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 22px; color: #00487c; }
+.af-part h3 span { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #00487c, #012d50); color: #fff; font-size: 16px; }
+.af-part p { margin: 0 0 12px; font-size: 17px; line-height: 28px; color: #222; }
+.af-part .coo-steps { font-size: 17px; }
+.af-rows { display: grid; gap: 10px; margin: 18px 0; padding: 16px 20px; border-radius: 12px; background: #e6edf2; border: 1px solid #a3b8cc; }
+.af-rows div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 14px; }
+.af-rows dt { font-weight: 700; color: #00487c; }
+.af-rows dd { margin: 0; color: #222; }
+.af-contacts { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.af-contacts li { padding: 22px 24px; border-radius: 14px; background: #e6edf2; border: 1px solid #a3b8cc; border-top: 4px solid #3aa94b; box-shadow: 0 1px 2px rgba(16,40,64,.06), 0 6px 18px -8px rgba(16,40,64,.16); }
+.af-q { margin: 0 0 10px; font-size: 14px; line-height: 22px; color: #555; }
+.af-contacts h3 { margin: 0 0 8px; font-size: 16px; color: #00487c; }
+.af-contacts p { margin: 0; font-size: 15px; line-height: 24px; color: #222; overflow-wrap: anywhere; }
+.af-contacts a { color: #00487c; text-decoration: underline; }
+@media (max-width: 1100px) { .af-contacts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 768px) { .af-part { padding: 20px 18px; } .af-part h3 { font-size: 18px; } .af-part p, .af-part .coo-steps { font-size: 16px; line-height: 26px; } .af-rows div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }

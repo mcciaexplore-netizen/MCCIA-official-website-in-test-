@@ -1,0 +1,68 @@
+/* Membership page (/membership/). Design scale 1440px. */
+.mb-narrow { max-width: 1206px; }
+
+
+/* intro */
+
+/* call-to-action buttons */
+.mb-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; margin-top: 40px; }
+.btn-apply { display: inline-flex; align-items: center; justify-content: center; min-width: 300px; height: 59px; padding: 0 28px; border-radius: 9px; background: linear-gradient(135deg, #43a047, #0b4f7a); color: #fff; font-size: 16px; font-weight: 600; text-transform: uppercase; box-shadow: 0 2px 5px rgba(0,0,0,.25); }
+.btn-apply.alt { background: #fff; color: #00487c; border: 2px solid #00487c; box-shadow: none; }
+.btn-apply:hover { filter: brightness(1.1); }
+
+/* section headings */
+.mb-h { margin: 0; display: flex; align-items: center; justify-content: center; gap: 29px; color: var(--green); font-size: 25px; font-weight: 600; text-transform: uppercase; text-align: center; }
+.mb-h::before, .mb-h::after { content: ""; flex: 0 1 186px; height: 2px; background: #2f73ad; }
+
+/* benefits */
+.mb-benefits { margin-top: 80px; }
+.mb-ben-grid { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.mb-ben { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-height: 230px; padding: 28px 24px; background: #e6edf2; border: 1px solid #a3b8cc; border-radius: 14px; text-align: center; font-size: 16px; font-weight: 600; line-height: 26px; color: #00487c; }
+.mb-ben img { width: 72px; height: 72px; object-fit: contain; }
+
+/* steps */
+.mb-steps { margin-top: 90px; }
+.mb-steps-lead { margin: 28px 0 0; text-align: center; font-size: 18px; font-weight: 500; color: #222; }
+.mb-step-grid { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.mb-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 26px 20px 28px; background: #f7f7f7; border: 1px solid #b9b9b9; border-radius: 14px; text-align: center; font-size: 17px; font-weight: 600; line-height: 24px; color: #222; }
+.mb-step img { width: 110px; height: 110px; object-fit: contain; }
+.mb-num { align-self: flex-start; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #3aa94b, #0f5a78); color: #fff; font-size: 16px; font-weight: 700; }
+
+/* testimonials */
+.mb-testi-h { margin-top: 90px; }
+.mb-testi { display: grid; grid-template-columns: repeat(3, 349px); gap: 36px; justify-content: center; margin: 63px 0 137px; padding-right: 44px; }
+.t-card { margin: 0; min-height: 366px; background: #f7f7f7; border: 1px solid #b9b9b9; border-radius: 14px; padding: 24px 25px 27px; display: flex; flex-direction: column; }
+.t-quote { flex: none; margin-bottom: 20px; }
+.t-card blockquote { margin: 0; font-size: 16px; font-weight: 500; line-height: 20px; color: #222; }
+.t-card figcaption { margin-top: auto; padding-top: 28px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 500; line-height: 15px; color: #222; }
+.t-who strong { display: block; font-weight: 700; }
+.t-photo { flex: none; width: 63px; height: 63px; border-radius: 50%; background: #d9d9d9; object-fit: cover; }
+
+@media (max-width: 1360px) {
+  .mb-testi { padding-right: 0; grid-template-columns: repeat(3, minmax(0, 349px)); }
+}
+@media (max-width: 1100px) {
+  .mb-testi { grid-template-columns: repeat(2, minmax(0, 349px)); margin-bottom: 90px; }
+  .mb-step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .mb-cta { margin-top: 28px; gap: 14px; }
+  .btn-apply { min-width: 0; width: 100%; max-width: 340px; height: 50px; font-size: 15px; }
+  .mb-h { font-size: 19px; gap: 14px; }
+  .mb-h::before, .mb-h::after { flex-basis: 24px; }
+  .mb-benefits { margin-top: 52px; }
+  .mb-ben-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+  .mb-ben { min-height: 180px; padding: 20px 12px; font-size: 14px; line-height: 20px; gap: 14px; }
+  .mb-ben img { width: 56px; height: 56px; }
+  .mb-steps { margin-top: 56px; }
+  .mb-steps-lead { font-size: 16px; }
+  .mb-step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+  .mb-step { padding: 18px 12px 20px; font-size: 14px; line-height: 20px; gap: 12px; }
+  .mb-step img { width: 80px; height: 80px; }
+  .mb-testi-h { margin-top: 56px; }
+  .mb-testi { grid-template-columns: minmax(0, 480px); gap: 24px; margin: 32px 0 60px; }
+  .t-card { min-height: 0; }
+}
+@media (max-width: 480px) {
+  .mb-ben-grid, .mb-step-grid { grid-template-columns: minmax(0, 1fr); }
+}

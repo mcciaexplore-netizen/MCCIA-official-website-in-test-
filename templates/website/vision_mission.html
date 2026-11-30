@@ -1,0 +1,58 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Vision and Mission - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/vision.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+<section class="pg-banner vm-banner">
+  <div class="mb-wrap">
+    <h1 class="split" style="--split: 83%">Vision and Mission</h1>
+  </div>
+</section>
+
+
+
+<div class="mb-wrap vm-wrap">
+  <a class="mb-back" href="{% url 'website:home' %}" aria-label="Back to home">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+  </a>
+
+  <div class="vm-frame">
+    <section class="vm-card vm-vision" aria-labelledby="vis-h">
+      <div class="vm-head">
+        <div class="vm-title">
+          <h2 id="vis-h">Vision</h2>
+          <span class="vm-bar" aria-hidden="true"><i></i><i></i></span>
+        </div>
+        <img class="vm-icon" src="{% static 'img/vm-vision.png' %}" alt="" width="100" height="92">
+      </div>
+      <div class="vm-body">
+        {% for p in vm.vision_paragraphs %}<p>{{ p }}</p>{% endfor %}
+      </div>
+    </section>
+
+<section class="vm-card vm-mission" id="mission" aria-labelledby="mis-h">
+      <div class="vm-head">
+        <div class="vm-title">
+          <h2 id="mis-h">Mission</h2>
+          <span class="vm-bar" aria-hidden="true"><i></i><i></i></span>
+        </div>
+        <img class="vm-icon" src="{% static 'img/vm-mission.png' %}" alt="" width="92" height="92">
+      </div>
+      <ul class="vm-body">
+        {% for item in vm.mission_items %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+
+{% endblock %}
+{% block extra_js %}<script>
+// Mission heading fades in when it scrolls into view
+(function () {
+  var m = document.getElementById('mission');
+  if (!m) return;
+  if (!('IntersectionObserver' in window)) { m.classList.add('is-in'); return; }
+  new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { m.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.25 }).observe(m);
+})();
+</script>{% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Contact Us - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/contact.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1 class="split" style="--split: 73%">Contact Us</h1>
+  </div>
+</section>
+
+
+<div class="ct-wrap">
+  <a class="mb-back" href="{% url 'website:home' %}" aria-label="Back to home"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+
+  <h2 class="ct-h">Our <span>Offices</span></h2>
+  <div class="ct-tabs" role="group" aria-label="Filter offices">
+    <button type="button" class="is-on" data-f="">All</button>
+    <button type="button" data-f="head">Head Office</button>
+    <button type="button" data-f="branch">Branch Offices</button>
+    <input id="ct-q" type="search" placeholder="Search office or area" aria-label="Search offices">
+  </div>
+
+  <ul class="ct-grid" id="ct-grid">
+    {% for o in offices %}
+    <li class="ct-card{% if o.key == 'head' %} is-head{% endif %}" data-k="{{ o.key }}" data-text="{{ o.name|lower }} {{ o.area|lower }} {{ o.address|lower }}">
+      <p class="ct-area">{{ o.area }}</p>
+      <h3>{{ o.name }}</h3>
+      <p class="ct-addr">{{ o.address }}</p>
+      <ul class="ct-lines">
+        {% for ph in o.phones %}<li><a href="tel:{{ ph|cut:' ' }}">{{ ph }}</a></li>{% endfor %}
+        {% if o.email %}<li><a href="mailto:{{ o.email }}">{{ o.email }}</a></li>{% endif %}
+      </ul>
+      <a class="ct-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={{ o.address|urlencode }}">View on map</a>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="ct-empty" id="ct-empty" hidden>No offices match your search.</p>
+
+  <section class="ct-form-wrap" aria-labelledby="cf-h">
+    <h2 class="ct-h" id="cf-h">Connect <span>with Us</span></h2>
+    <form id="ct-form" data-url="{% url 'website:msme_connect' %}" novalidate>
+      {% csrf_token %}
+      <label>Name *<input name="name" required></label>
+      <label>Company<input name="company"></label>
+      <label>Phone *<input name="phone" type="tel" required></label>
+      <label>Domain<select name="domain"><option value="">Select a domain</option>{% for d in domain_choices %}<option>{{ d }}</option>{% endfor %}</select></label>
+      <label>Preferred date<input name="preferred_date" type="date"></label>
+      <label>Preferred time<input name="preferred_time" type="time"></label>
+      <label class="wide">Concern<textarea name="concern" rows="3"></textarea></label>
+      <p class="ct-msg wide" id="ct-msg" role="status"></p>
+      <button type="submit" class="ct-send">Send</button>
+      <p class="ct-note wide">Your details will be used by MCCIA to respond to your enquiry. Sundays are not available for appointments.</p>
+    </form>
+  </section>
+</div>
+{% endblock %}
+{% block extra_js %}<script>
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.ct-card')), f = '', q = document.getElementById('ct-q');
+  function run() {
+    var t = q.value.trim().toLowerCase(), n = 0;
+    cards.forEach(function (c) { var ok = (!f || c.dataset.k === f) && (!t || c.dataset.text.indexOf(t) > -1); c.hidden = !ok; if (ok) n++; });
+    document.getElementById('ct-empty').hidden = n > 0;
+  }
+  document.querySelector('.ct-tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('.ct-tabs button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+    f = b.dataset.f; run();
+  });
+  q.addEventListener('input', run);
+  var form = document.getElementById('ct-form'), msg = document.getElementById('ct-msg');
+  var d = form.preferred_date, today = new Date(); d.min = today.toISOString().slice(0, 10);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); msg.className = 'ct-msg wide'; msg.textContent = '';
+    fetch(form.dataset.url, { method: 'POST', body: new FormData(form) }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.ok) { msg.className += ' ok'; msg.textContent = j.message; form.reset(); }
+      else { msg.className += ' err'; msg.textContent = Object.keys(j.errors).map(function (k) { return j.errors[k]; }).join(' '); }
+    }).catch(function () { msg.className += ' err'; msg.textContent = 'Something went wrong. Please try again.'; });
+  });
+})();
+</script>{% endblock %}

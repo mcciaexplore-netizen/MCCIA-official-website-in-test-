@@ -1,0 +1,53 @@
+/* Site-wide polish layer. Loaded last, so it only adds depth and motion.
+   No layout, colour or content changes: every page keeps its Figma / live-site layout. */
+:root { --sh-1: 0 1px 2px rgba(16,40,64,.06), 0 6px 18px -8px rgba(16,40,64,.16); --sh-2: 0 2px 4px rgba(16,40,64,.07), 0 16px 32px -10px rgba(16,40,64,.24); --ease: cubic-bezier(.22,.61,.36,1); }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid #1569a8; outline-offset: 3px; }
+
+/* page entrance */
+main { animation: pl-rise .5s var(--ease) both; }
+@keyframes pl-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* header: lighter, cleaner edge */
+.site-header { box-shadow: 0 1px 0 rgba(16,40,64,.06), 0 8px 24px -14px rgba(16,40,64,.25); }
+.main-nav a { transition: color .2s var(--ease); }
+.sub, .sub2 { animation: pl-drop .18s var(--ease) both; }
+@keyframes pl-drop { from { opacity: 0; margin-top: 6px; } to { opacity: 1; margin-top: 0; } }
+
+/* one card style: same soft shadow everywhere, small float on hover */
+.ic-card, .coo-contacts li, .ms-hero, .ms-stats li, .ms-steps li, .ms-pubs li, .lg-card, .vt-card, .vc,
+.ev-item, .blog, .pres, .report, .pl-card, .mb-ben, .lib-cats li, .ls-cats li, .sd-faq, .ms-table, .visa-note {
+  box-shadow: var(--sh-1);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.ic-card:hover, .coo-contacts li:hover, .ms-stats li:hover, .ms-steps li:hover, .ms-pubs li:hover, .lg-card:hover,
+.vt-card:not(.is-disabled):hover, .vc:hover, .ev-item:hover, .blog:hover, .pres:hover, .report:hover, .pl-card:hover,
+.mb-ben:hover, .lib-cats li:hover, .ls-cats li:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sh-2);
+}
+.ms-dom details { transition: background .2s; }
+.ms-dom details[open] { background: #f6f9fb; }
+
+/* buttons */
+.btn-login, .btn-green, .coo-btn, .btn-apply, .arrow-btn, .ms-arrow {
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s, background .2s;
+}
+.btn-login:hover, .btn-green:hover, .coo-btn:hover, .btn-apply:hover { transform: translateY(-2px); box-shadow: var(--sh-2); }
+.btn-login:active, .btn-green:active, .coo-btn:active, .btn-apply:active { transform: translateY(0); }
+
+/* form fields */
+input, select, textarea { transition: border-color .2s, box-shadow .2s; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: #1569a8; box-shadow: 0 0 0 3px rgba(21,105,168,.15); }
+
+/* sidebar links */
+.adv-side a { transition: padding-left .2s var(--ease), color .2s; }
+.adv-side a:hover { padding-left: 6px; }
+
+img { image-rendering: auto; }
+@media (prefers-reduced-motion: reduce) {
+  main, .sub, .sub2 { animation: none; }
+  * { transition-duration: .01ms !important; }
+  .ic-card:hover, .coo-contacts li:hover, .ms-stats li:hover, .ms-steps li:hover, .ms-pubs li:hover, .lg-card:hover,
+  .vc:hover, .ev-item:hover, .blog:hover, .pres:hover, .report:hover, .pl-card:hover, .mb-ben:hover { transform: none; }
+}

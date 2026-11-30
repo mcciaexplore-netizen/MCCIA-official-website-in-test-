@@ -1,0 +1,162 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}AI Studio - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/aistudio.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="ai-page">
+
+<section class="ai-hero">
+  <div class="ai-wrap">
+    <h1>Where Pune&rsquo;s Businesses Meet the <span class="b">Future</span> of <span class="g">AI</span></h1>
+    <p>The MCCIA AI Experience Studio is Pune&rsquo;s dedicated resource for MSMEs ready to go beyond AI buzzwords and actually put AI to work.</p>
+    <a class="ai-btn" href="{{ book_url }}" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+      Book Consultation</a>
+    <ul class="ai-stats">
+      {% for n, label in stats %}<li><b data-count="{{ n }}" data-suffix="+">{{ n }}+</b><span>{{ label }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="ai-sec" aria-labelledby="ab-h">
+  <div class="ai-wrap ai-two">
+    <div>
+      <p class="ai-eyebrow">About The Initiative</p>
+      <h2 id="ab-h">Inclusive Digital Growth for <span class="g">MSMEs</span></h2>
+      <p>Launched by MCCIA in 2024, the studio is built on a simple idea: most MSMEs don&rsquo;t need a lecture on AI, they need a trusted partner to help them apply it.</p>
+      <p>When off-the-shelf tools fell short, our work moved from giving advice to building custom tools for the businesses we serve.</p>
+      <p>Today the studio covers the full cycle, from understanding AI to building and deploying apps.</p>
+      <p class="ai-quote">We don&rsquo;t just advise. We build, test, and deploy &mdash; alongside you.</p>
+    </div>
+    <ol class="ai-timeline">
+      {% for when, title, text in timeline %}<li><span>{{ when }}</span><h3>{{ title }}</h3><p>{{ text }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="ai-sec ai-alt" aria-labelledby="pr-h">
+  <div class="ai-wrap">
+    <p class="ai-eyebrow ctr">Our Process</p>
+    <h2 id="pr-h" class="ctr">Your AI Journey in <span class="g">3 Steps</span></h2>
+    <ol class="ai-steps">
+      {% for n, title, text in steps %}<li><b>{{ n }}</b><h3>{{ title }}</h3><p>{{ text }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="ai-sec" aria-labelledby="of-h">
+  <div class="ai-wrap">
+    <p class="ai-eyebrow ctr">Studio Offerings</p>
+    <h2 id="of-h" class="ctr">How We Enable <span class="g">Builders</span></h2>
+    <p class="ai-lead ctr">The studio delivers impact through three structured pillars, not abstract courses.</p>
+    <div class="ai-cards ai-c3">
+      {% for o in offerings %}
+      <article class="ai-card">
+        <img src="{% static o.img %}" alt="{{ o.alt }}" loading="lazy">
+        <div class="ai-cb">
+          <h3>{{ o.title }}</h3>
+          <p class="ai-tag">{{ o.tag }}</p>
+          <p>{{ o.text }}</p>
+          {% if o.tools %}<ul class="ai-list">{% for t in o.tools %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="ai-sec ai-alt" aria-labelledby="mp-h">
+  <div class="ai-wrap">
+    <p class="ai-eyebrow ctr">Monthly Programs</p>
+    <h2 id="mp-h" class="ctr">Keeping MSMEs <span class="g">Engaged</span> Every Month</h2>
+    <p class="ai-lead ctr">Recurring community events that keep MSMEs connected with AI, month after month.</p>
+    <div class="ai-cards ai-c2">
+      {% for o in programs %}
+      <article class="ai-card">
+        <img src="{% static o.img %}" alt="{{ o.alt }}" loading="lazy">
+        <div class="ai-cb"><h3>{{ o.title }}</h3><p>{{ o.text }}</p></div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="ai-sec" aria-labelledby="im-h">
+  <div class="ai-wrap">
+    <p class="ai-eyebrow ctr">On-Ground Impact</p>
+    <h2 id="im-h" class="ctr">Studio Consultations &amp; <span class="g">Technical Workshops</span></h2>
+    <div class="ai-groups">
+      {% for group, items in impact %}
+      <div class="ai-group">
+        <h3>{{ group }}</h3>
+        <div class="ai-mini">
+          {% for n, suf, label, note in items %}<div><b data-count="{{ n }}" data-suffix="{{ suf }}">{{ n }}{{ suf }}</b><strong>{{ label }}</strong><span>{{ note }}</span></div>{% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="ai-sec ai-alt" aria-labelledby="st-h">
+  <div class="ai-wrap">
+    <p class="ai-eyebrow ctr">Featured Stories</p>
+    <h2 id="st-h" class="ctr">MSME AI Champions <span class="g">in Action</span></h2>
+    <p class="ai-lead ctr">Real businesses, real tools, and the time and money they saved.</p>
+    <div class="ai-cards ai-c3 ai-stories">
+      {% for where, biz, founder, tools, quote in stories %}
+      <article class="ai-story">
+        <p class="ai-where">{{ where }}</p>
+        <h3>{{ biz }}</h3>
+        <p class="ai-by">Founder: {{ founder }}</p>
+        <blockquote>{{ quote }}</blockquote>
+        <ul class="ai-chips">{% for t in tools %}<li>{{ t }}</li>{% endfor %}</ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="ai-sec" aria-labelledby="ei-h">
+  <div class="ai-wrap">
+    <p class="ai-eyebrow ctr">Ecosystem Impact</p>
+    <h2 id="ei-h" class="ctr">Key Operational <span class="g">Insights</span></h2>
+    <p class="ai-lead ctr">Feedback from 600+ builders across Maharashtra&rsquo;s MSME ecosystem.</p>
+    <ul class="ai-ins">
+      {% for n, label, note in insights %}<li><b>{{ n }}%</b><strong>{{ label }}</strong><span>{{ note }}</span></li>{% endfor %}
+    </ul>
+    <div class="ai-ba">
+      <div class="ai-bx"><h3>{{ before.0 }}</h3><ul class="ai-chips">{% for c in before.1 %}<li>{{ c }}</li>{% endfor %}</ul><p>{{ before.2 }}</p></div>
+      <div class="ai-bx is-after"><h3>{{ after.0 }}</h3><ul class="ai-chips">{% for c in after.1 %}<li>{{ c }}</li>{% endfor %}</ul><p>{{ after.2 }}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ai-sec ai-alt" aria-labelledby="fq-h">
+  <div class="ai-wrap ai-narrow">
+    <p class="ai-eyebrow ctr">Got Questions?</p>
+    <h2 id="fq-h" class="ctr">Frequently Asked <span class="g">Questions</span></h2>
+    <p class="ai-lead ctr">Everything you need to know about AI and how the MCCIA Applied AI Studio can help your business.</p>
+    <div class="ai-faq">
+      {% for q, a in faqs %}<details{% if forloop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="ai-cta">
+  <div class="ai-wrap">
+    <h2>Ready to Put AI to Work for Your Business?</h2>
+    <p>Over 1700+ Pune businesses have already taken the first step.</p>
+    <div class="ai-actions">
+      <a class="ai-btn ai-btn-w" href="{{ book_url }}" target="_blank" rel="noopener">Book Your Free Consultation</a>
+      <a class="ai-btn ai-btn-o" href="mailto:{{ contact }}?cc=aistudio@mcciapune.com">Speak to Our Team</a>
+    </div>
+    <p class="ai-more">For more details contact: <a href="mailto:{{ contact }}">{{ contact }}</a></p>
+  </div>
+</section>
+
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/aistudio.js' %}?v={{ asset_v }}"></script>{% endblock %}

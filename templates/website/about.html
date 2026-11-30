@@ -1,0 +1,74 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}About MCCIA - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/about.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1>About <span class="accent">MCCIA</span></h1>
+  </div>
+</section>
+
+<div class="mb-wrap">
+  <div class="mb-intro tight">
+    <a class="mb-back" href="{% url 'website:home' %}" aria-label="Back to home">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <p>MCCIA is among the few Chambers of Commerce established before India became independent and at a time when the country’s industrial activity was yet to flourish. Here is a glimpse of the organisation that was instrumental in honing Pune's potential for enterprise and innovation.</p>
+  </div>
+</div>
+
+<!-- Inception -->
+<section class="ab-inception" aria-labelledby="inc-h">
+  <div class="mb-wrap ab-inc-grid">
+    <h2 id="inc-h"><span>Inception</span></h2>
+    <p>The driving spirit of this initiative was the Late Shri A.R. Bhat, who was propelled by the desire to see many more Maharashtrians take up entrepreneurship. His foresight and unwavering commitment to Pune's industrial growthbecame the hallmark of MCCIA throughout the 86 years of its existence. MCCIA prides itself in being a Chamber for Entrepreneurs, by Entrepreneurs.</p>
+  </div>
+</section>
+
+<!-- 90 years strong -->
+<section class="yrs" aria-labelledby="yrs-h">
+  <img class="yrs-logo" src="{% static 'img/years-logo.jpg' %}" alt="">
+  <h2 id="yrs-h" class="yrs-h"><span class="sr-only">90 </span>Years Strong</h2>
+  <span class="yrs-line" aria-hidden="true"></span>
+  <svg class="yrs-q" viewBox="0 0 26 24" aria-hidden="true"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fa34d"/><stop offset="1" stop-color="#0f6270"/></linearGradient></defs><path fill="url(#qg)" d="M26 12V0H15v12h5.500c0 4-1.500 6-5.500 7v5c7-1 11-5 11-12zM11 12V0H0v12h5.500C5.500 16 4 18 0 19v5c7-1 11-5 11-12z"/></svg>
+  <p class="yrs-tag">Empowering Businesses,<br>Enriching Communities</p>
+</section>
+
+<!-- Milestones -->
+<section class="ms" aria-labelledby="ms-h">
+  <h2 id="ms-h" class="ms-h"><span>Milestones Of MCCIA</span></h2>
+  <div class="ms-track" data-ms-track>
+    {% for m in milestones %}
+    <div class="ms-tile{% if forloop.first %} on{% endif %}" data-i="{{ forloop.counter0 }}">
+      {% if m.photo %}<img src="{{ m.photo.url }}" alt="">{% endif %}
+      <span class="ms-year">{{ m.year }}</span><i class="ms-dash" aria-hidden="true"></i>
+      {% if m.title %}<strong class="ms-title">{{ m.title }}</strong>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="ms-ctrl">
+    <button class="ms-arrow" type="button" data-prev aria-label="Previous milestone" disabled>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <button class="ms-arrow" type="button" data-next aria-label="Next milestone">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="ms-years" role="tablist" aria-label="Milestone years">
+    {% for m in milestones %}<button type="button" role="tab" class="ms-yr{% if forloop.first %} on{% endif %}" data-i="{{ forloop.counter0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ m.year }}</button>{% endfor %}
+  </div>
+</section>
+
+<!-- Guiding pillars -->
+<div class="mb-wrap">
+  <section class="ab-pillars" aria-labelledby="gp-h">
+    <p>Broadly, the Chamber has always functioned under three main pillars - Advocacy, Skill Building and Networking. Firstly, MCCIA has been championing the needs of the industry, on behalf of the industry. Secondly, owing to the intensified need for a skilled workforce, especially in the MSME segment, MCCIA has been conducting and promoting various capacity building initiatives to accelerate organisations towards a higher growth trajectory. Thirdly, MCCIA has always promoted an environment of collaboration by helping local MSMEs with key business networking, thereby enabling them to develop long-term mutually beneficial relationships.</p>
+    <h2 id="gp-h">Guiding<br>Pillars</h2>
+  </section>
+</div>
+
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/about.js' %}?v={{ asset_v }}"></script>{% endblock %}

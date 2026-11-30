@@ -1,0 +1,20 @@
+/* Media > Blogs (/media/blogs/). Design scale 1440px. */
+.blogs-wrap { padding: 100px 0 150px; }
+.blogs { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 25px; margin: 0; padding: 0; }
+.blog { display: flex; }
+.blog-in { display: flex; flex-direction: column; flex: 1; padding: 28px 35px 24px; background: #f7f7f7; border: 1px solid #c4c4c4; border-radius: 12px; color: #111; }
+.blog-in img { width: 100%; height: auto; aspect-ratio: 653 / 494; object-fit: cover; border: 1px solid #b5b5b5; }
+.blog-in h2 { margin: 14px 0 0; font-size: 17.5px; line-height: 22px; font-weight: 500; text-align: center; }
+.blog-foot { display: flex; flex: 1; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 18px; }
+.tags { align-self: flex-start; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0; padding: 0; max-width: 235px; }
+.tags li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 7px; background: #00487c; color: #fff; font-size: 13.5px; line-height: 18px; }
+.blog-foot time { flex: none; align-self: flex-end; font-size: 16px; color: #7d7d7d; }
+a.blog-in:hover { border-color: #00487c; }
+
+@media (max-width: 1100px) { .blogs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 768px) {
+  .blogs-wrap { padding: 40px 0 80px; }
+  .blogs { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .blog-in { padding: 20px 20px 18px; }
+  .tags { max-width: none; }
+}

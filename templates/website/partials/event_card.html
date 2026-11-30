@@ -1,0 +1,14 @@
+<article class="ev-card">
+  <div class="ev-poster">{% if e.poster %}<img src="{{ e.poster.url }}" alt="{{ e.title }}">{% endif %}</div>
+  <h3>{{ e.title }}</h3>
+  <ul class="ev-tags">{% for i in e.interests.all %}<li>{{ i.name }}</li>{% endfor %}</ul>
+  <p class="ev-row">
+    <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="#1b5f94" stroke-width="1.6" aria-hidden="true"><path d="M3 7h19v12M3 7v17h13M3 12h19M8 4v5M17 4v5"/><circle cx="21" cy="21" r="5" fill="#f7f7f7"/><path d="M21 18v3.500h2.500"/><path d="M7 16h2M11 16h2M15 16h2M7 20h2M11 20h2" stroke-width="2"/></svg>
+    <span>{{ e.date_label }}<br>{{ e.time_label }}</span>
+  </p>
+  <p class="ev-row">
+    <svg viewBox="0 0 24 32" width="26" height="34" fill="#175a8c" aria-hidden="true"><path d="M12 0C5.400 0 0 5.300 0 11.800 0 20.400 12 32 12 32s12-11.600 12-20.200C24 5.300 18.600 0 12 0z"/><circle cx="12" cy="11.500" r="4.500" fill="#f7f7f7"/></svg>
+    <span>{{ e.venue }}</span>
+  </p>
+  <a class="ev-register" href="{% if e.register_url %}{{ e.register_url }}{% else %}#{% endif %}">Register</a>
+</article>

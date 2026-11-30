@@ -1,0 +1,9 @@
+/* Services > Sustainability Desk (/services/sustainability-desk/). Builds on advisory.css + coo.css. */
+.sd-faq { margin-top: 16px; border-top: 1px solid #c7d2dc; }
+.sd-faq details { border-bottom: 1px solid #c7d2dc; }
+.sd-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 4px; font-size: 16px; font-weight: 600; color: #00487c; }
+.sd-faq summary::-webkit-details-marker { display: none; }
+.sd-faq summary::after { content: "+"; flex: none; font-size: 23px; line-height: 1; font-weight: 400; color: #7d7d7d; }
+.sd-faq details[open] summary::after { content: "\2212"; }
+.sd-faq p { margin: 0; padding: 0 4px 18px; font-size: 17px; line-height: 27px; color: #222; }
+@media (max-width: 768px) { .sd-faq summary { font-size: 16px; } .sd-faq p { font-size: 15px; line-height: 24px; } }

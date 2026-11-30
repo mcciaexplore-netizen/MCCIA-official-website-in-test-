@@ -1,0 +1,61 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Agriculture Export Facilitation Centre - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/advisory.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/coo.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/aefc.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="adv">
+  {% include 'website/partials/services_sidebar.html' with active='aefc' %}
+
+  <div class="adv-main">
+    <h1 class="adv-title"><span>Agriculture Export Facilitation Centre</span></h1>
+
+    <h2 class="coo-h">Who Are We?</h2>
+    <p class="coo-p">MCCIA is a leading chamber in Western Maharashtra, headquartered in Pune. It focuses on promoting agro-processing and agro-exports. The chamber is launching the AEFC as a &ldquo;one-stop-shop&rdquo; for exporters, providing guidance and information on exporting agri-food products from the state.</p>
+
+    <div class="ae-slider" data-slider aria-roledescription="carousel" aria-label="Agri export products">
+      <div class="ae-track" data-track>
+        {% for s in slides %}<figure><img src="{% static s.img %}" alt="{{ s.alt }}" loading="lazy"></figure>{% endfor %}
+      </div>
+      <button class="ae-btn prev" type="button" data-prev aria-label="Previous slide">&#8249;</button>
+      <button class="ae-btn next" type="button" data-next aria-label="Next slide">&#8250;</button>
+    </div>
+
+    <h2 class="coo-h">Our Mission</h2>
+    <ol class="coo-steps">
+      {% for m in mission %}<li>{{ m }}</li>{% endfor %}
+    </ol>
+
+    <h2 class="coo-h">Functioning of AEFC</h2>
+    <img class="ae-info" src="{% static 'img/aefc/functioning.png' %}" alt="Infographic: how the Agriculture Export Facilitation Centre functions" loading="lazy">
+
+    <h2 class="coo-h">How Will It Help MCCIA Members and Non-Members?</h2>
+    <img class="ae-info" src="{% static 'img/aefc/audience.png' %}" alt="Infographic: target audience of the Agriculture Export Facilitation Centre" loading="lazy">
+
+    <h2 class="coo-h">Advisory and Expert Guidance Topics</h2>
+    <ol class="coo-steps ae-topics">
+      {% for t in topics %}<li>{{ t }}</li>{% endfor %}
+    </ol>
+
+    <h2 class="coo-h">Cost and Contact</h2>
+    <p class="coo-p">This service is offered free of cost.</p>
+    <ul class="coo-contacts">
+      <li><h3>Contact</h3><p>Phone: 02025709278<br><a href="mailto:aefc@mcciapune.com">aefc@mcciapune.com</a><br><a href="mailto:shantanuj@mcciapune.com">shantanuj@mcciapune.com</a></p></li>
+    </ul>
+    <div class="coo-docs"><a class="coo-btn" href="https://forms.gle/uPHYdsx8haJAW1xm9" target="_blank" rel="noopener">Register <span>(Google Form)</span></a></div>
+  </div>
+</div>
+
+{% endblock %}
+{% block extra_js %}<script>
+(function () {
+  var s = document.querySelector('[data-slider]'); if (!s) return;
+  var t = s.querySelector('[data-track]');
+  function go(d) { t.scrollBy({ left: d * t.clientWidth, behavior: 'smooth' }); }
+  s.querySelector('[data-prev]').addEventListener('click', function () { go(-1); });
+  s.querySelector('[data-next]').addEventListener('click', function () { go(1); });
+})();
+</script>{% endblock %}

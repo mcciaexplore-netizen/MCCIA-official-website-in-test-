@@ -1,0 +1,46 @@
+/* Library (/library/). Design scale 1440px. */
+.lib { padding: 62px 0 130px; }
+.lib .mb-intro { margin-top: 0; padding-left: 0; align-items: stretch; }
+.lib .mb-intro p { font-size: 17px; line-height: 28px; padding-left: 36px; max-width: 1230px; }
+.lib .mb-back { align-self: center; margin-right: 26px; }
+
+.lib-stats { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 20px 56px; margin: 56px 0 0; padding: 0; }
+.lib-stats li { display: flex; align-items: center; gap: 14px; font-size: 29px; line-height: 40px; color: #111; }
+.lib-stats img { flex: none; height: 44px; width: auto; }
+
+.lib-h { display: flex; align-items: center; justify-content: center; gap: 30px; margin: 96px 0 0; color: #3fa34d; font-size: 29px; line-height: 40px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.lib-h::before, .lib-h::after { content: ""; width: 185px; height: 1px; background: #2f73ad; }
+
+.lib-cats { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 36px 31px; margin: 74px 0 0; padding: 0; }
+.lib-cats li { display: flex; align-items: center; justify-content: center; width: 276px; min-height: 79px; padding: 10px 44px; text-align: center; font-size: 19px; line-height: 26px; font-weight: 600; color: #00487c; background: #e6edf2; border: 1px solid #a3b8cc; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+.lib-visit { margin: 76px 0 0; max-width: 1100px; font-size: 22px; line-height: 30px; color: #111; }
+
+.lib-contact { display: flex; align-items: flex-start; gap: 36px; margin-top: 62px; }
+.lib-contact .vc { flex: none; width: 350px; min-height: 215px; }
+.lib-contact .vc h2 { text-transform: none; font-size: 16px; font-weight: 500; }
+.lib-contact .vc .vc-mail { margin: 21px 0 0; padding: 0; border: 0; display: flex; align-items: center; gap: 14px; font-size: 15.5px; line-height: 20px; font-weight: 500; color: #00487c; flex: none; }
+.lib-contact address { margin-top: 48px; font-style: normal; font-size: 16px; line-height: 24px; color: #00487c; max-width: 360px; }
+.lib-contact address strong { display: block; margin-bottom: 2px; font-size: 20px; line-height: 28px; font-weight: 600; text-transform: uppercase; }
+
+@media (max-width: 1100px) {
+  .lib-stats li { font-size: 23px; }
+  .lib-cats li { width: calc((100% - 62px) / 3); }
+}
+@media (max-width: 768px) {
+  .lib { padding: 36px 0 80px; }
+  .lib .mb-intro { align-items: flex-start; }
+  .lib .mb-intro p { font-size: 15px; line-height: 24px; padding-left: 16px; }
+  .lib-stats { flex-direction: column; align-items: flex-start; margin-top: 36px; gap: 14px; }
+  .lib-stats li { font-size: 20px; }
+  .lib-stats img { height: 34px; }
+  .lib-h { margin-top: 56px; font-size: 20px; gap: 14px; }
+  .lib-h::before, .lib-h::after { width: 28px; }
+  .lib-cats { margin-top: 36px; gap: 14px; }
+  .lib-cats li { width: calc(50% - 7px); min-height: 64px; font-size: 15px; padding: 8px 10px; }
+  .lib-visit { margin-top: 44px; font-size: 17px; line-height: 26px; }
+  .lib-contact { flex-direction: column; gap: 22px; margin-top: 36px; }
+  .lib-contact .vc { width: 100%; }
+  .lib-contact address { margin-top: 0; }
+}
+@media (max-width: 480px) { .lib-cats li { width: 100%; } }

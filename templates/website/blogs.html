@@ -1,0 +1,31 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Blogs - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/blogs.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1 class="split" style="background-image: linear-gradient(90deg, #fff 0 20%, #3aa94b 20% 52%, #fff 52% 100%)">Media - Blogs</h1>
+  </div>
+</section>
+
+<div class="mb-wrap blogs-wrap">
+  <ul class="blogs">
+    {% for b in blogs %}
+    <li class="blog">
+      <{% if b.link %}a href="{{ b.link }}"{% else %}div{% endif %} class="blog-in">
+        <img src="{{ b.image.url }}" alt="" width="600" height="460" loading="lazy">
+        <h2>{{ b.title }}</h2>
+        <div class="blog-foot">
+          <ul class="tags">{% for t in b.tag_list %}<li><svg viewBox="0 0 14 12" width="13" height="11" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><path d="M1 1h7.5L13 6l-4.5 5H1z"/></svg>{{ t }}</li>{% endfor %}</ul>
+          <time datetime="{{ b.published_on|date:'Y-m-d' }}">{{ b.date_label }}</time>
+        </div>
+      </{% if b.link %}a{% else %}div{% endif %}>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% endblock %}

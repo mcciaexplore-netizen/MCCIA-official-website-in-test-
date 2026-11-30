@@ -1,0 +1,23 @@
+/* Services > Certificate of Origin (/services/certificate-of-origin/). Layout shared with advisory.css. */
+.coo-sub { margin: 6px 0 0; text-align: center; font-size: 18px; color: #444; }
+.adv-main .adv-lead { margin-top: 40px; }
+.coo-p { margin: 14px 0 0; font-size: 17px; line-height: 30px; color: #222; }
+.coo-h { margin: 44px 0 0; font-size: 23px; font-weight: 600; color: #0b5a9a; }
+.coo-steps { margin: 14px 0 0; padding-left: 26px; font-size: 16px; line-height: 30px; color: #222; }
+.coo-steps li { padding: 3px 0 3px 6px; }
+.coo-docs { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.coo-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 8px; background: linear-gradient(135deg, #43a047, #0b4f7a); color: #fff; font-size: 16px; font-weight: 600; line-height: 22px; }
+.coo-btn span { font-weight: 500; opacity: .85; }
+.coo-btn:hover { filter: brightness(1.1); }
+.coo-contacts { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.coo-contacts li { padding: 20px 24px; background: #e6edf2; border: 1px solid #a3b8cc; }
+.coo-contacts h3 { margin: 0 0 8px; font-size: 16px; font-weight: 600; text-transform: uppercase; color: #00487c; }
+.coo-contacts p { margin: 10px 0 0; font-size: 15px; line-height: 23px; color: #222; overflow-wrap: anywhere; }
+.coo-contacts a { color: #00487c; }
+@media (max-width: 768px) {
+  .coo-p, .coo-steps { font-size: 16px; line-height: 26px; }
+  .coo-h { font-size: 19px; margin-top: 32px; }
+  .coo-contacts { grid-template-columns: minmax(0, 1fr); }
+  .coo-btn { width: 100%; font-size: 15px; }
+}
+.visa-fee { color: var(--green); }

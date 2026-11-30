@@ -1,0 +1,13 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Committees - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/cards.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1 class="split" style="--split: 63%">Committees</h1>
+  </div>
+</section>
+<div class="ic-committees">{% include 'website/partials/info_cards.html' %}</div>
+{% endblock %}

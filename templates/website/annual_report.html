@@ -1,0 +1,31 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Annual Report - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/publications.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1>Annual <span class="accent">Report</span></h1>
+  </div>
+</section>
+
+<div class="pub-wrap">
+  {% include 'website/partials/publications_tabs.html' with active='annual' %}
+  <h2 class="pub-title"><span>Annual Report</span></h2>
+
+  <ul class="pub-covers pub-reports">
+    {% for r in reports %}
+    <li>
+      <a href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ r.label }} (PDF)">
+        <span class="pub-cover"><img src="{% static 'img/annual/' %}{{ r.image }}" alt="{{ r.label }} cover" loading="lazy"></span>
+        <span class="pub-issue">{{ r.label }}</span>
+        <span class="pub-open">Open PDF</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% endblock %}

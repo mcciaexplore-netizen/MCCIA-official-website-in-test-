@@ -1,0 +1,25 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Publications - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/publications.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="pub-wrap">
+  {% include 'website/partials/publications_tabs.html' with active='publications' %}
+  <h1 class="pub-title"><span>Publications</span></h1>
+
+  <ul class="pub-covers pub-items pub-pubs">
+    {% for r in items %}
+    <li>
+      <a href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ r.label }} (PDF)">
+        <span class="pub-cover">{% if r.image %}<img src="{% static 'img/publications/' %}{{ r.image }}" alt="{{ r.label }} cover" loading="lazy">{% endif %}</span>
+        <span class="pub-issue">{{ r.label }}</span>
+        <span class="pub-open">Open PDF</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% endblock %}

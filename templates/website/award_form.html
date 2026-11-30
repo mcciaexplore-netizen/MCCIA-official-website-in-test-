@@ -1,0 +1,74 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}{{ award.title }} - Nomination - MCCIA Awards{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/awards.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="aw-wrap aw-detail aw-form-page">
+  <a class="aw-back" href="{% url 'website:award_page' award.slug %}">&larr; Back to Award Details</a>
+
+  <header class="aw-fhead">
+    <p class="aw-kicker">MCCIA Awards 2026 &middot; Closes 15 December</p>
+    <h1>{{ award.title }}</h1>
+    <p class="aw-fsub">{{ form.subtitle }}</p>
+    <p class="aw-badge">{{ award.category }}</p>
+    <p><strong>Eligibility:</strong> {{ award.eligibility_detail }}</p>
+    <p><strong>{% for p in award.prize|slice:":1" %}{{ p }}{% endfor %}</strong></p>
+  </header>
+
+  <form id="aw-form" class="aw-form" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <p class="aw-req"><span>*</span> indicates a required field</p>
+
+    {% for sec in form.sections %}
+    <fieldset class="aw-fsec">
+      <legend><span class="aw-num">{{ forloop.counter }}</span><span><strong>{{ sec.title }}</strong>{% if sec.desc %}<small>{{ sec.desc }}</small>{% endif %}</span></legend>
+      <div class="aw-fgrid">
+        {% for f in sec.fields %}
+        <div class="aw-field{% if f.type == 'textarea' or f.type == 'radio' or f.type == 'checkbox' or f.type == 'file' or f.label|length > 70 %} wide{% endif %}">
+          {% if f.type == 'radio' or f.type == 'checkbox' %}
+            <span class="aw-lab">{{ f.label }}{% if f.required %} <i>*</i>{% endif %}</span>
+            <div class="aw-choices">
+              {% for c in f.choices %}<label><input type="{{ f.type }}" name="{{ f.name }}" value="{{ c.value }}"{% if award.slug == 'gs-parkhe-award' and c.value == 'parkhe' or award.slug == 'ramabai-joshi-award' and c.value == 'ramabai' %} checked{% endif %}> {{ c.label }}</label>{% endfor %}
+            </div>
+          {% else %}
+            <label class="aw-lab" for="f-{{ f.name }}">{{ f.label }}{% if f.required %} <i>*</i>{% endif %}</label>
+            {% if f.hint %}<span class="aw-hint">{{ f.hint }}</span>{% endif %}
+            {% if f.type == 'textarea' %}
+              <textarea id="f-{{ f.name }}" name="{{ f.name }}" rows="4"{% if f.required %} required{% endif %}></textarea>
+            {% elif f.type == 'select' %}
+              <select id="f-{{ f.name }}" name="{{ f.name }}"{% if f.required %} required{% endif %}>
+                {% for v, t in f.options %}<option value="{{ v }}">{{ t }}</option>{% endfor %}
+              </select>
+            {% elif f.type == 'file' %}
+              <input id="f-{{ f.name }}" type="file" name="{{ f.name }}" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"{% if f.required %} required{% endif %}>
+              <span class="aw-hint">PDF, Word, Excel, JPG or PNG, up to 5 MB.</span>
+            {% elif 'telephone_no' in f.name %}
+              <div class="aw-tel"><span>+91</span><input id="f-{{ f.name }}" type="tel" name="{{ f.name }}" inputmode="numeric" maxlength="10"{% if f.required %} required{% endif %}></div>
+            {% else %}
+              <input id="f-{{ f.name }}" type="{% if f.type == 'number' %}number{% elif f.type == 'date' %}date{% elif f.type == 'url' %}url{% else %}text{% endif %}" name="{{ f.name }}"{% if f.upper %} data-upper{% endif %}{% if f.maxlength %} maxlength="{{ f.maxlength }}"{% endif %}{% if f.required %} required{% endif %}>
+            {% endif %}
+          {% endif %}
+          <span class="aw-err" data-for="{{ f.name }}" role="alert"></span>
+        </div>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+
+    {% if form.note %}<p class="aw-note-strong">{{ form.note }}</p>{% endif %}
+    <ul class="aw-notes">
+      <li>Applicants are shortlisted on the information you provide.</li>
+      <li>Shortlisted applicants are asked for catalogues, sales literature, bio-data and photographs.</li>
+      <li>Selected candidates are invited for an interview and presentation.</li>
+      <li>The Selection Committee may request more information or visit your works or factory.</li>
+    </ul>
+    <p class="aw-wait">Kindly wait a minute after clicking on submit</p>
+    <p id="aw-msg" class="aw-msg" role="status"></p>
+    <button class="aw-btn" type="submit">Submit Nomination</button>
+  </form>
+</div>
+
+<script src="{% static 'js/awards.js' %}?v={{ asset_v }}"></script>
+{% endblock %}

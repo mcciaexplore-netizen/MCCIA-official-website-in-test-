@@ -1,0 +1,115 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Visitor Management System - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/visitor.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="vs">
+  <header class="vs-head">
+    <h1>MCCIA <span>Visitor Management System</span></h1>
+    <ol class="vs-steps" aria-label="Progress">
+      <li class="on" data-dot="1">1</li><li data-dot="2">2</li><li data-dot="3">3</li>
+    </ol>
+  </header>
+
+  <form class="vs-card" id="vs-form" novalidate>
+    <!-- Step 1 -->
+    <section class="vs-step on" data-step="1" aria-labelledby="vs1">
+      <h2 id="vs1">Visitor Check-In</h2>
+      <p class="vs-sub">Please fill in your visit details</p>
+      <label>Branch
+        <select name="branch" required>
+          <option value="">Select a branch...</option>
+          {% for b in branches %}<option>{{ b }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Who to meet
+        <input type="text" name="whom" placeholder="Name of the person you are meeting" required>
+      </label>
+      <label>Company name
+        <input type="text" name="company1" autocomplete="organization">
+      </label>
+      <label>Purpose of visit
+        <select name="purpose" required>
+          <option value="">Select purpose...</option>
+          {% for p in purposes %}<option>{{ p }}</option>{% endfor %}
+        </select>
+      </label>
+      <p class="vs-err" role="alert" hidden></p>
+      <div class="vs-btns"><button type="button" class="vs-btn" data-next>Continue</button></div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="vs-step" data-step="2" aria-labelledby="vs2">
+      <h2 id="vs2">Personal Information</h2>
+      <p class="vs-sub">Please provide your contact details</p>
+      <label>Company Name *
+        <input type="text" name="company" required autocomplete="organization">
+      </label>
+      <label>Mobile Number
+        <input type="tel" name="mobile" inputmode="tel" autocomplete="tel">
+      </label>
+      <label>Email Address
+        <input type="email" name="email" autocomplete="email">
+      </label>
+      <label>Verification method *
+        <select name="method" required>
+          <option value="">Select verification method...</option>
+          <option value="aadhaar">Aadhaar QR Scan (Recommended)</option>
+          <option value="manual">Manual Entry</option>
+        </select>
+      </label>
+      <p class="vs-summary" data-summary>Visiting - at -</p>
+      <p class="vs-err" role="alert" hidden></p>
+      <div class="vs-btns"><button type="button" class="vs-btn ghost" data-back>Back</button><button type="button" class="vs-btn" data-next>Continue to Verification</button></div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="vs-step" data-step="3" aria-labelledby="vs3">
+      <h2 id="vs3">Verify Your Identity</h2>
+      <p class="vs-sub">Choose your preferred verification method</p>
+      <div class="vs-tabs" role="tablist">
+        <button type="button" role="tab" data-method="aadhaar" aria-selected="false">Aadhaar Scan (Recommended)</button>
+        <button type="button" role="tab" data-method="manual" aria-selected="true">Manual Entry</button>
+      </div>
+
+      <div class="vs-pane" data-pane="aadhaar" hidden>
+        <p class="vs-note">Aadhaar QR verification needs a verification service that is not connected to this site yet. Please use <a href="#" data-method-link="manual">manual entry</a> for now.</p>
+      </div>
+
+      <div class="vs-pane" data-pane="manual">
+        <p class="vs-or">Enter your details</p>
+        <label>Full Name *
+          <input type="text" name="fullname" required autocomplete="name">
+        </label>
+        <label>Mobile Number
+          <input type="tel" name="mobile2" inputmode="tel" autocomplete="tel">
+        </label>
+        <label>Email Address
+          <input type="email" name="email2" autocomplete="email">
+        </label>
+        <label>Designation
+          <input type="text" name="designation" autocomplete="organization-title">
+        </label>
+        <p class="vs-err" role="alert" hidden></p>
+        <div class="vs-btns"><button type="button" class="vs-btn ghost" data-back>Back</button><button type="submit" class="vs-btn">Submit Entry</button></div>
+      </div>
+    </section>
+
+    <!-- Step 4 -->
+    <section class="vs-step" data-step="4" aria-labelledby="vs4">
+      <h2 id="vs4">Welcome!</h2>
+      <dl class="vs-done">
+        <dt>Visitor</dt><dd data-out="name">-</dd>
+        <dt>Visiting</dt><dd data-out="visit">-</dd>
+        <dt>Time</dt><dd data-out="time">-</dd>
+      </dl>
+      <p class="vs-ok">Access Granted</p>
+      <div class="vs-btns"><button type="button" class="vs-btn" data-reset>New Visitor</button></div>
+    </section>
+  </form>
+</div>
+
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/visitor.js' %}?v={{ asset_v }}"></script>{% endblock %}

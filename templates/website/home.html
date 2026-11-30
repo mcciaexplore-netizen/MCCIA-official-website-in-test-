@@ -1,0 +1,186 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Hero -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-photos" aria-hidden="true">
+    <img src="{% static 'img/hero-left.jpg' %}" alt="">
+    <img src="{% static 'img/hero-mid.jpg' %}" alt="">
+    <img src="{% static 'img/hero-right.jpg' %}" alt="">
+  </div>
+  <div class="hero-card">
+    <h1>Maharashtra’s Largest<br>Industry <span class="accent">Network.</span></h1>
+    <a href="#" class="learn-more">Learn More <span class="dot-arrow" aria-hidden="true"></span></a>
+  </div>
+</section>
+
+<!-- Tagline -->
+<section class="tagline">
+  <p class="tag-roll" aria-label="We Connect. We Analyze. We Advocate. We Grow.">We <span class="tag-words" aria-hidden="true"><span class="accent is-on">Connect.</span><span class="accent">Analyze.</span><span class="accent">Advocate.</span><span class="accent">Grow.</span></span></p>
+</section>
+
+<!-- Latest updates: the banner and the text list are driven by the same data and stay in sync (static/js/main.js) -->
+<section class="updates" aria-labelledby="updates-h" data-updates>
+  <div class="updates-banner">
+    {% for u in updates %}
+    <a class="up-slide{% if forloop.first %} is-active{% endif %}" href="{{ u.url }}" data-i="{{ forloop.counter0 }}"{% if not forloop.first %} aria-hidden="true" tabindex="-1"{% endif %}>
+      <img src="{% static u.image %}" alt="{{ u.alt }}"{% if not forloop.first %} loading="lazy"{% endif %}>
+    </a>
+    {% endfor %}
+    <div class="up-dots" role="tablist" aria-label="Latest updates">
+      {% for u in updates %}<button type="button" class="up-dot{% if forloop.first %} is-active{% endif %}" data-i="{{ forloop.counter0 }}" aria-label="{{ u.title }}"></button>{% endfor %}
+    </div>
+  </div>
+  <div class="updates-text">
+    <h2 id="updates-h">Latest Updates</h2>
+    <div class="up-list" data-uplist>
+      <div class="up-track">
+      {% for u in updates %}
+      <article class="up-item{% if forloop.first %} is-active{% endif %}" data-i="{{ forloop.counter0 }}" tabindex="0">
+        <h3>{{ u.title }}</h3>
+        <p>{{ u.line1 }}<br>{{ u.line2 }}</p>
+      </article>
+      {% endfor %}
+      </div>
+      <div class="up-track" aria-hidden="true">
+      {% for u in updates %}
+      <article class="up-item{% if forloop.first %} is-active{% endif %}" data-i="{{ forloop.counter0 }}">
+        <h3>{{ u.title }}</h3>
+        <p>{{ u.line1 }}<br>{{ u.line2 }}</p>
+      </article>
+      {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Highlights (stories) -->
+<section class="highlights" aria-labelledby="hl-h">
+  <h2 id="hl-h">Highlights of <span class="accent">MCCIA</span></h2>
+  <div class="carousel">
+    <ul class="hl-track" data-track data-stories>
+      {% for g in story_groups %}
+      <li class="story-item{% if g.has_stories %} has-new{% endif %}" data-group="{{ g.id }}">
+        <button type="button" class="story-btn" data-group="{{ g.id }}"{% if not g.has_stories %} disabled{% endif %}
+                aria-label="{{ g.title }}{% if g.has_stories %} - view stories{% endif %}">
+          <span class="circle"><img src="{{ g.cover }}" alt=""></span>
+          <span class="lbl">{{ g.title }}</span>
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+    <button class="arrow-btn" type="button" data-next aria-label="Next highlights">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- Story viewer -->
+<div class="sv" id="story-viewer" role="dialog" aria-modal="true" aria-label="Stories" hidden>
+  <div class="sv-card">
+    <div class="sv-bars" id="sv-bars"></div>
+    <div class="sv-head">
+      <img id="sv-cover" src="" alt="">
+      <strong id="sv-title"></strong>
+      <button type="button" class="sv-close" id="sv-close" aria-label="Close stories">&times;</button>
+    </div>
+    <img class="sv-img" id="sv-img" src="" alt="">
+    <button type="button" class="sv-zone sv-prev" id="sv-prev" aria-label="Previous story"></button>
+    <button type="button" class="sv-zone sv-next" id="sv-next" aria-label="Next story"></button>
+    <div class="sv-foot">
+      <p id="sv-caption"></p>
+      <a id="sv-link" href="#" target="_blank" rel="noopener" hidden>Learn more</a>
+    </div>
+  </div>
+</div>
+{{ story_groups|json_script:"story-data" }}
+
+<!-- Stats -->
+<section class="stats" aria-labelledby="stats-h">
+  <div class="stats-copy">
+    <h2 id="stats-h">Driving Results,<br>Making a Difference.</h2>
+    <p>MCCIA - Among the few chambers<br>of Commerce serving India since<br>before Independence.</p>
+  </div>
+  <ul class="stat-panel">
+    <li><img src="{% static 'img/stat-1.png' %}" alt=""><strong>16K</strong><span>Participants<br>Hosted</span></li>
+    <li><img src="{% static 'img/stat-2.png' %}" alt=""><strong>150</strong><span>Events<br>Hosted</span></li>
+    <li><img src="{% static 'img/stat-3.png' %}" alt=""><strong>3K</strong><span>Organizational<br>Members</span></li>
+    <li><img src="{% static 'img/stat-4.png' %}" alt=""><strong>500+</strong><span>Individual<br>Members</span></li>
+    <li><img src="{% static 'img/stat-5.png' %}" alt=""><strong>5K</strong><span>Organizations<br>Benefitted</span></li>
+  </ul>
+</section>
+
+<!-- Services -->
+<section class="services" aria-labelledby="svc-h">
+  <h2 id="svc-h">Services</h2>
+  <div class="svc-body">
+    <ul class="svc-grid">
+      <li><a href="#"><img src="{% static 'img/svc-1.png' %}" alt=""><span>Advisory</span></a></li>
+      <li><a href="#"><img src="{% static 'img/svc-2.png' %}" alt=""><span>Book a Hall</span></a></li>
+      <li><a href="#"><img src="{% static 'img/svc-3.png' %}" alt=""><span>Certificate of Origin</span></a></li>
+      <li><a href="#"><img src="{% static 'img/svc-4.png' %}" alt=""><span>Visa Recommendation</span></a></li>
+      <li><a href="#"><img src="{% static 'img/svc-5.png' %}" alt=""><span>Agri Export Facilitation</span></a></li>
+      <li><a href="#"><img src="{% static 'img/svc-6.png' %}" alt=""><span>Sustainability Desk</span></a></li>
+      <li><a href="#"><img src="{% static 'img/svc-7.png' %}" alt=""><span>Member’s Lounge Booking</span></a></li>
+      <li><a href="#"><img src="{% static 'img/svc-8.png' %}" alt=""><span>Library</span></a></li>
+    </ul>
+    <p class="svc-tag">Unmatched Services, <span class="accent-light">Unmatched excellence.</span></p>
+  </div>
+</section>
+
+<!-- Members -->
+<section class="members" aria-labelledby="mem-h">
+  <h2 id="mem-h" class="ruled"><span>Our <span class="accent">Members</span></span></h2>
+  <div class="mem-marquee">
+   <div class="mem-move">
+    <ul class="mem-set">
+      <li><div class="mem-card"><img src="{% static 'img/mem-fiat-w.png' %}" alt="Fiat" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-bajaj-w.png' %}" alt="Bajaj" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-persistent-w.png' %}" alt="Persistent" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-bom-w.png' %}" alt="Bank of Maharashtra" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-kirloskar-w.png' %}" alt="Kirloskar" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-garware-w.png' %}" alt="Garware Bestretch" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-electronica-w.png' %}" alt="Electronica Plastic Machines" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-gestamp-w.png' %}" alt="Gestamp" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-bharatforge-w.png' %}" alt="Kalyani Bharat Forge" loading="lazy"></div></li>
+    </ul>
+    <ul class="mem-set" aria-hidden="true">
+      <li><div class="mem-card"><img src="{% static 'img/mem-fiat-w.png' %}" alt="" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-bajaj-w.png' %}" alt="" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-persistent-w.png' %}" alt="" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-bom-w.png' %}" alt="" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-kirloskar-w.png' %}" alt="" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-garware-w.png' %}" alt="" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-electronica-w.png' %}" alt="" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-gestamp-w.png' %}" alt="" loading="lazy"></div></li>
+      <li><div class="mem-card"><img src="{% static 'img/mem-bharatforge-w.png' %}" alt="" loading="lazy"></div></li>
+    </ul>
+   </div>
+  </div>
+</section>
+
+<!-- Become a member -->
+<section class="join" aria-labelledby="join-h">
+  <div class="join-copy">
+    <h2 id="join-h">"Facilitating Business Triumphs,<br><span class="accent-light">Every Day, Everywhere"</span></h2>
+    <p class="join-lead">Become a member at MCCIA</p>
+    <ul class="join-list">
+      <li>Why become a member?</li>
+      <li>How to become a member?</li>
+    </ul>
+    <a href="#" class="learn-more lg">Learn More <span class="dot-arrow" aria-hidden="true"></span></a>
+  </div>
+  <div class="join-photo"><img src="{% static 'img/handshake.jpg' %}" alt="Two people shaking hands across a table"></div>
+</section>
+
+<!-- Virtual tour -->
+<section class="tour" aria-labelledby="tour-h">
+  <div class="tour-map"><img src="{% static 'img/map.jpg' %}" alt="Map showing MCCIA office locations around Pune"></div>
+  <div class="tour-copy">
+    <h2 id="tour-h">Step Inside, Virtually.<br><span class="accent-light">Explore Our Offices!</span></h2>
+    <a class="btn-green" href="{% url 'website:virtual_tour' %}">Take a Virtual Tour</a>
+  </div>
+</section>
+
+{% endblock %}

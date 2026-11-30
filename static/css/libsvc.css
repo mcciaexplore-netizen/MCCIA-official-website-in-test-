@@ -1,0 +1,13 @@
+/* Services > Library (/library/), live-site layout. Builds on advisory.css + coo.css. */
+.ls-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 18px 44px; margin: 36px 0 0; padding: 0; }
+.ls-stats li { display: flex; align-items: center; gap: 12px; font-size: 20px; color: #111; }
+.ls-stats img { height: 38px; width: auto; }
+.ls-stats b { font-size: 25px; color: #00487c; }
+.ls-cats { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 18px 0 0; padding: 0; }
+.ls-cats li { display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 10px 16px; text-align: center; font-size: 17px; font-weight: 600; color: #00487c; background: #e6edf2; border: 1px solid #a3b8cc; border-radius: 4px; }
+.ls-visit { margin-top: 40px; }
+@media (max-width: 768px) {
+  .ls-stats li { font-size: 16px; }
+  .ls-stats b { font-size: 20px; }
+  .ls-cats { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,60 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Past Presidents - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/presidents.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="ppt-wrap">
+  <aside class="ppt-side" aria-label="About Us">
+    <ul>
+      <li><a href="{% url 'website:about' %}">About MCCIA</a></li>
+      <li><a href="{% url 'website:vision_mission' %}">Vision and Mission</a></li>
+      <li><a href="{% url 'website:executive_board' %}">Executive Board</a></li>
+      <li><a href="{% url 'website:executive_committee' %}">Executive Committee</a></li>
+      <li><a href="{% url 'website:committees' %}">Committees</a></li>
+      <li><a href="{% url 'website:our_team' %}">Our Team</a></li>
+      <li><a href="{% url 'website:past_presidents' %}" aria-current="page" class="is-on">Past Presidents</a></li>
+      <li><a href="{% url 'website:contact_us' %}">Contact Us</a></li>
+      <li><a href="{% url 'website:career' %}">Career</a></li>
+    </ul>
+  </aside>
+
+  <main class="ppt-main">
+    <h1 class="ppt-title"><span>Past Presidents</span></h1>
+    <form class="pp-filters" onsubmit="return false">
+      <input id="pp-q" type="search" placeholder="Search by name or year" aria-label="Search presidents">
+      <select id="pp-era" aria-label="Filter by decade"><option value="">All decades</option><option value="2020-2029">2020s</option><option value="2010-2019">2010s</option><option value="2000-2009">2000s</option><option value="1990-1999">1990s</option><option value="1980-1989">1980s</option><option value="1970-1979">1970s</option><option value="1930-1969">Before 1970</option></select>
+      <button type="reset" id="pp-reset">Reset</button>
+    </form>
+    <p class="pp-count" id="pp-count" aria-live="polite"></p>
+    <table class="ppt-table">
+      <thead><tr><th scope="col">President Name</th><th scope="col">Year</th></tr></thead>
+      <tbody>
+        {% for p in presidents %}
+        <tr class="ppt-row" data-text="{{ p.name|lower }} {{ p.term }}" data-year="{{ p.term|slice:":4" }}"><td>{{ p.name }}</td><td>{{ p.term }}</td></tr>
+        {% endfor %}
+        <tr id="pp-none" hidden><td colspan="2">No presidents match your search.</td></tr>
+      </tbody>
+    </table>
+  </main>
+</div>
+
+{% endblock %}
+{% block extra_js %}<script>
+(function () {
+  var rows = [].slice.call(document.querySelectorAll('.ppt-row')), q = document.getElementById('pp-q'), era = document.getElementById('pp-era');
+  function run() {
+    var t = q.value.trim().toLowerCase(), r = era.value ? era.value.split('-').map(Number) : null, n = 0;
+    rows.forEach(function (i) {
+      var y = +i.dataset.year, ok = (!t || i.dataset.text.indexOf(t) > -1) && (!r || (y >= r[0] && y <= r[1]));
+      i.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById('pp-none').hidden = n > 0;
+    document.getElementById('pp-count').textContent = n + (n === 1 ? ' president' : ' presidents');
+  }
+  q.addEventListener('input', run); era.addEventListener('input', run);
+  document.getElementById('pp-reset').addEventListener('click', function () { setTimeout(run, 0); });
+  run();
+})();
+</script>{% endblock %}

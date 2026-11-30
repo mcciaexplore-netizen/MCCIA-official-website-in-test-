@@ -1,0 +1,12 @@
+<div class="pb-tablewrap">
+  <table class="pb-table">
+    <thead><tr><th scope="col">Deliverables</th><th scope="col" class="pt">Platinum</th><th scope="col" class="gd">Gold</th></tr></thead>
+    <tbody>
+      {% for name, p, g in deliverables %}
+      <tr><th scope="row">{{ name }}</th>
+        <td>{% if p == 'yes' %}<span class="ok" aria-label="Included">&#10003;</span>{% elif p == 'no' %}<span class="no" aria-label="Not included">&times;</span>{% else %}{{ p }}{% endif %}</td>
+        <td>{% if g == 'yes' %}<span class="ok" aria-label="Included">&#10003;</span>{% elif g == 'no' %}<span class="no" aria-label="Not included">&times;</span>{% else %}{{ g }}{% endif %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

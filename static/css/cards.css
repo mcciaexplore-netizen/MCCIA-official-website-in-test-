@@ -1,0 +1,34 @@
+/* Icon-card grids: /initiatives/ and /about-us/committees/. Design scale 1440px. */
+.ic-initiatives { --w: 1259px; --gx: 26px; --gy: 24px; --back-top: 60px; --back-gap: 61px; --bottom: 111px; --h: 388px; }
+.ic-committees { --w: 1226px; --gx: 12px; --gy: 12px; --back-top: 49px; --back-gap: 30px; --bottom: 95px; --h: 386px; }
+
+.ic-page { width: min(var(--w), calc(100% - 2 * var(--pad))); margin: 0 auto; padding: var(--back-top) 0 var(--bottom); }
+.ic-page .mb-back { margin: 0 0 var(--back-gap); }
+.ic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gy) var(--gx); }
+
+.ic-card { display: flex; flex-direction: column; min-height: var(--h); padding: 50px 42px 33px 31px; background: #e6edf2; border: 1px solid #c4d4e1; border-radius: 4px; box-shadow: 0 1px 2px rgba(0, 60, 100, .12); }
+.ic-icon { flex: none; display: flex; align-items: flex-start; height: 74px; }
+.ic-icon img { max-width: 100%; height: auto; }
+.ic-card h2 { margin: 7px 0 0; font-size: 27px; letter-spacing: .01em; font-weight: 500; line-height: 37px; text-transform: uppercase; color: #00487c; }
+.ic-text { margin-top: 11px; font-size: 15px; font-weight: 500; line-height: 20px; color: #111; }
+.ic-text p { margin: 0; }
+.ic-text p + p { margin-top: 10px; }
+.ic-committees .ic-card h2 { margin-right: -22px; }
+.ic-more { margin-top: auto; align-self: flex-end; padding-top: 12px; margin-right: -9px; display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: #111; }
+.ic-more:hover { color: #00487c; }
+.ic-more:hover svg { transform: translateX(3px); }
+.ic-more svg { transition: transform .15s; }
+
+@media (max-width: 1100px) {
+  .ic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ic-initiatives, .ic-committees { --gx: 20px; --gy: 20px; --back-top: 44px; --back-gap: 30px; --bottom: 80px; }
+  .ic-card h2 { font-size: 22px; line-height: 32px; }
+}
+@media (max-width: 640px) {
+  .ic-grid { grid-template-columns: minmax(0, 1fr); }
+  .ic-card { min-height: 0; padding: 32px 24px 24px; }
+  .ic-card h2 { font-size: 20px; line-height: 30px; }
+  .ic-icon { height: 64px; }
+  .ic-icon img { max-height: 64px; width: auto; }
+  .ic-initiatives, .ic-committees { --back-top: 32px; --back-gap: 24px; --bottom: 60px; }
+}

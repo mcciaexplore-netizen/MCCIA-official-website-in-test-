@@ -1,0 +1,58 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}{{ award.title }} - MCCIA Awards{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/awards.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="aw-wrap aw-detail">
+  <a class="aw-back" href="{% url 'website:awards' %}">&larr; All awards</a>
+
+  <header class="aw-dhead">
+    <img src="{% static 'img/awards/' %}{{ award.image }}" alt="{{ award.title }}" width="220">
+    <div>
+      <p class="aw-kicker">{{ award.category }}</p>
+      <h1>{{ award.title }}</h1>
+      <p class="aw-since">Since {{ award.since }}</p>
+      <a class="aw-btn" href="{% url 'website:award_page' award.form_slug %}">Nominate for this award</a>
+    </div>
+  </header>
+
+  <section class="aw-dsec"><h2>About this award</h2><p>{{ award.about }}</p></section>
+
+  <section class="aw-dsec"><h2>Award highlights</h2>
+    <ul class="aw-ticks">{% for h in award.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="aw-dsec"><h2>Award timeline</h2>
+    <ol class="aw-timeline">
+      {% for t, d in award.timeline %}<li{% if forloop.first %} class="on"{% endif %}><h4>{{ t }}</h4><span>{{ d }}</span></li>{% endfor %}
+    </ol>
+  </section>
+
+  <div class="aw-two">
+    <section class="aw-dsec"><h3>Eligibility criteria</h3><p><strong>{{ award.eligibility }}</strong></p><p>{{ award.eligibility_detail }}</p></section>
+    <section class="aw-dsec"><h3>Prize and recognition</h3>{% for p in award.prize %}<p>{% if forloop.first %}<strong>{{ p }}</strong>{% else %}{{ p }}{% endif %}</p>{% endfor %}</section>
+  </div>
+
+  <section class="aw-dsec"><h3>Share this Award</h3>
+    <ul class="aw-share">
+      <li><a href="https://www.linkedin.com/company/mcciapune/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://twitter.com/MCCIA_Pune" target="_blank" rel="noopener">X / Twitter</a></li>
+      <li><a href="https://www.facebook.com/punemccia" target="_blank" rel="noopener">Facebook</a></li>
+      <li><a href="https://www.instagram.com/mccia.pune/" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </section>
+
+  <p class="aw-questions">Questions? <strong>{{ contact.names }}</strong><br>
+    {% for e in contact.email %}<a href="mailto:{{ e }}">{{ e }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+    &middot; {% for m in contact.mobile %}<a href="tel:+91{{ m }}">{{ m }}</a>{% if not forloop.last %} / {% endif %}{% endfor %}</p>
+
+  <section class="aw-cta aw-cta-sm">
+    <h2>Ready to nominate?</h2>
+    <a class="aw-btn" href="{% url 'website:award_page' award.form_slug %}">Nominate for this award</a>
+    <p>Submission deadline: <strong>{{ closing }}</strong></p>
+  </section>
+</div>
+
+{% endblock %}

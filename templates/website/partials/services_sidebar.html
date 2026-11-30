@@ -1,0 +1,11 @@
+<aside class="adv-side" aria-label="Services">
+    <ul>
+      <li><a href="{% url 'website:advisory' %}"{% if active == 'advisory' %} aria-current="page"{% endif %}>Advisory</a></li>
+      <li><a href="#">Book a Hall</a></li>
+      <li><a href="{% url 'website:certificate_of_origin' %}"{% if active == 'coo' %} aria-current="page"{% endif %}>Certificate of Origin</a></li>
+      <li><a href="{% url 'website:visa_recommendation' %}"{% if active == 'visa' %} aria-current="page"{% endif %}>Visa Recommendation</a></li>
+      <li><a href="{% url 'website:library' %}"{% if active == 'library' %} aria-current="page"{% endif %}>Library</a></li>
+      <li><a href="{% url 'website:aefc' %}"{% if active == 'aefc' %} aria-current="page"{% endif %}>Agri Export Facilitation Center</a></li>
+      <li><a href="{% url 'website:sustainability_desk' %}"{% if active == 'sd' %} aria-current="page"{% endif %}>Sustainability Desk</a></li>
+    </ul>
+  </aside>

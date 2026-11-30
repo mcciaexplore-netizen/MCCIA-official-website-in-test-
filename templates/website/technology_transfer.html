@@ -1,0 +1,49 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Technology Transfer - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/advisory.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/coo.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/msme.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="adv">
+  {% include 'website/partials/initiatives_sidebar.html' with active='tech' %}
+
+  <div class="adv-main tt-art">
+    <h1 class="adv-title"><span>Technology Transfer</span></h1>
+    <p class="coo-sub">Innovation and Technology Transfer Cell, MCCIA<br><strong>Supported by Rajiv Gandhi Science and Technology Commission, Govt of Maharashtra</strong></p>
+    <p class="tt-tabs"><span>Technology Transfer</span><span>Innovation</span><span>I.P. Facilitation centre</span></p>
+
+    <p class="coo-p">The Hon. Prime Minister of India, recently launched the STARTUP initiative and the mission to enhance the number of startups and Entrepreneurship. A major emphasis is being placed on Innovation, Entrepreneurship and Startups. The entire initiative has a definite orientation to Technology, Innovation and New Product Development.</p>
+    <p class="coo-p">Technology transfer is a process of transferring skills, knowledge, technologies, and methods of manufacturing to ensure that the scientific and technological developments are accessible to a wider range of users who can develop and exploit the available technology into new products, processes, applications, materials or services. There are number of well known institutions like the Institute of Chemical Technology (ICT) earlier known as UDCT, Mumbai, National Chemical Laboratory (NCL), Pune and such others. These institutes have not been utilized commercially to the extent desired. Proactive efforts are needed in identifying suitable technologies, packaging for delivery and identifying the end users such as MSMEs, potential start ups, entrepreneurs who in turn will use this technology commercially for innovative products and this will further foster Entrepreneurship.</p>
+    <p class="coo-p">With this objective in mind, and also to efficiently support the Hon. Prime Minister&rsquo;s initiative, MCCIA is setting up the first of its kind <strong>Innovation and Technology Transfer Cell in Pune supported by the Rajiv Gandhi Science &amp; Technology Commission</strong> to identify technology/processes that are ripe for commercial exploitation and make it available to the end user. Along with this we are establishing the Innovation promotion and IP facilitation cell also.</p>
+    <p class="coo-p">This cell will get engaged in the preparation and making available Detailed Project Reports (DPR). This will also benefit MSMEs, Startups by undertaking projects to generate additional revenue.</p>
+
+    <h2 class="coo-h">Objectives:</h2>
+    <ul class="coo-steps">{% for o in objectives %}<li>{{ o }}</li>{% endfor %}</ul>
+
+    <h2 class="coo-h">Activities of the Cell:</h2>
+    <ul class="coo-steps">{% for a in activities %}<li>{{ a }}</li>{% endfor %}</ul>
+
+    <h2 class="coo-h">Projects under the Cell:</h2>
+    <ul class="coo-steps">{% for p in projects %}<li>{{ p }}</li>{% endfor %}</ul>
+
+    <p class="coo-p">A Technical Committee comprising of Scientists, Technologists and Experts is constituted to monitor the activities of the ITT Cell.</p>
+    <h2 class="coo-h">Committee Composition:</h2>
+    <ul class="coo-steps">{% for m in committee %}<li>{{ m }}</li>{% endfor %}</ul>
+    <p class="coo-p"><strong>Convener:</strong> Mr. Prashant Girbane, Director General, MCCIA</p>
+
+    <h2 class="coo-h">Technologies available with MCCIA &ndash;</h2>
+    <ul class="coo-steps tt-techs">
+      {% for t in technologies %}<li>{{ t.title }} <a href="{{ t.url }}" target="_blank" rel="noopener">(click here to know more)</a></li>{% endfor %}
+    </ul>
+
+    <h2 class="coo-h">Contact:</h2>
+    <ul class="coo-contacts">
+      <li><h3>Cell coordinator</h3><p>Mr. Sudhanwa Kopardekar<br>91-20-25709211<br><a href="mailto:sudhanwak@mcciapune.com">sudhanwak@mcciapune.com</a></p></li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %}

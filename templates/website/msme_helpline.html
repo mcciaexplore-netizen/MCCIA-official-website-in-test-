@@ -1,0 +1,106 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}MSME Helpline - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/coo.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/msme.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1 class="split" style="--split: 30%">MSME Helpline</h1>
+  </div>
+</section>
+
+<div class="mb-wrap ms-page">
+  <section class="ms-hero">
+    <h2>Free expert guidance for your business</h2>
+    <p>The MSME Helpline is an MCCIA initiative that connects small businesses with experienced professionals, at no charge. It serves MSMEs in more than 300 districts.</p>
+    <div class="ms-actions">
+      <a class="coo-btn" href="#connect">Schedule now</a>
+      <a class="coo-btn ms-alt" href="https://wa.me/918806109000" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </section>
+
+  <ul class="ms-stats">
+    <li><strong>10,000+</strong><span>Consultations</span></li>
+    <li><strong>5,000+</strong><span>MSMEs impacted</span></li>
+    <li><strong>100+</strong><span>Industry experts</span></li>
+    <li><strong>300+</strong><span>Districts covered</span></li>
+  </ul>
+
+  <h2 class="coo-h">How it works</h2>
+  <ol class="ms-steps">
+    <li><strong>Schedule</strong><span>Pick a domain, a date and a time that suits you.</span></li>
+    <li><strong>Consult</strong><span>Speak with an expert about your question.</span></li>
+    <li><strong>Get solutions</strong><span>Leave with clear, practical next steps.</span></li>
+  </ol>
+
+  <h2 class="coo-h">Expert domains</h2>
+  <div class="ms-dom">
+    {% for name, qs in domains %}
+    <details>
+      <summary>{{ name }}</summary>
+      <ul>{% for q in qs %}<li>{{ q }}</li>{% endfor %}</ul>
+      <a class="ms-link" href="#connect" data-domain="{{ name }}">Schedule a consultation</a>
+    </details>
+    {% endfor %}
+  </div>
+
+  <h2 class="coo-h">Publications</h2>
+  <ul class="ms-pubs">{% for p in publications %}<li>{{ p }}</li>{% endfor %}</ul>
+
+  <h2 class="coo-h">Why choose us</h2>
+  <ul class="coo-steps">
+    <li>Dedicated experts.</li>
+    <li>Solutions customised to your business.</li>
+    <li>Free consultations.</li>
+    <li>Guidance you can act on.</li>
+  </ul>
+
+  <h2 class="coo-h" id="connect">Connect with us</h2>
+  <div class="ms-conn">
+    <form id="ms-form" method="post" action="{% url 'website:msme_connect' %}" novalidate>
+      {% csrf_token %}
+      <label>Name *<input name="name" required autocomplete="name"></label>
+      <label>Company<input name="company" autocomplete="organization"></label>
+      <label>Phone *<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Domain
+        <select name="domain"><option value="">Select a domain</option>{% for d in domain_choices %}<option>{{ d }}</option>{% endfor %}</select>
+      </label>
+      <label>Preferred date<input name="preferred_date" type="date"></label>
+      <label>Preferred time<input name="preferred_time" type="time"></label>
+      <label class="wide">Your concern<textarea name="concern" rows="4"></textarea></label>
+      <p class="ms-note wide">Sundays, the 2nd, 4th and 5th Saturdays and MCCIA holidays are not available.</p>
+      <p id="ms-msg" class="ms-msg wide" role="status"></p>
+      <button class="coo-btn" type="submit">Submit</button>
+    </form>
+    <ul class="coo-contacts ms-side">
+      <li><h3>Helpline</h3><p>+91 83088 09334<br>Office: +91 20 2570 9288</p></li>
+      <li><h3>WhatsApp</h3><p>+91 88061 09000</p></li>
+      <li><h3>MCCIA</h3><p>+91 20 2570 9000<br><a href="mailto:info@mcciapune.com">info@mcciapune.com</a></p></li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function () {
+  var f = document.getElementById('ms-form'), m = document.getElementById('ms-msg');
+  document.querySelectorAll('.ms-link').forEach(function (a) {
+    a.addEventListener('click', function () { f.elements.domain.value = a.dataset.domain; });
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    f.querySelectorAll('.err').forEach(function (x) { x.classList.remove('err'); });
+    fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then(function (r) { return r.json().then(function (j) { return [r.ok, j]; }); })
+      .then(function (a) {
+        if (a[0]) { m.className = 'ms-msg ok wide'; m.textContent = a[1].message; f.reset(); return; }
+        m.className = 'ms-msg bad wide'; m.textContent = Object.values(a[1].errors).join(' ');
+        Object.keys(a[1].errors).forEach(function (k) { if (f.elements[k]) f.elements[k].classList.add('err'); });
+      })
+      .catch(function () { m.className = 'ms-msg bad wide'; m.textContent = 'Could not send. Please try again.'; });
+  });
+})();
+</script>
+{% endblock %}

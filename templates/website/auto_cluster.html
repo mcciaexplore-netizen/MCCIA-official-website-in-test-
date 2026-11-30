@@ -1,0 +1,79 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Auto Cluster Development and Research Institute - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/advisory.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/coo.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/autocluster.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1>Auto <span class="accent">Cluster</span></h1>
+  </div>
+</section>
+
+<div class="adv">
+  {% include 'website/partials/initiatives_sidebar.html' with active='auto' %}
+
+  <div class="adv-main">
+    <h2 class="adv-title"><span>Auto Cluster Development and Research Institute</span></h2>
+    <p class="coo-sub">ISO 9001:2015 certified organization and NABL accredited laboratory</p>
+    <img class="ac-hero" src="{% static 'img/ac/auto_cluster.png' %}" alt="Auto Cluster Development and Research Institute building">
+
+    <h2 class="coo-h">Overview</h2>
+    <p class="coo-p">The institute is an initiative of the Mahratta Chamber of Commerce, Industries and Agriculture (MCCIA). It is supported by the Pimpri Chinchwad Municipal Corporation and the Government of Maharashtra, and was set up under the Industrial Infrastructure Upgradation Scheme (IIUS) of the Ministry of Commerce &amp; Industry, Government of India.</p>
+    <p class="coo-p">Its main goal is to help MSMEs meet OEM expectations for product development, quality, reliability and cost competitiveness. Established in Chinchwad in 2006-07 as the first industrial cluster of its kind, it has served more than 2,000 MSMEs in and around Pune. It aims to improve the global competitiveness of the auto industry through industry collaboration, innovation, appropriate technologies and collective learning.</p>
+    <ul class="coo-steps ac-bul">
+      <li>Latest technologies, including prototyping and 3D printing for quick testing of plastic parts.</li>
+      <li>An NABL-accredited Rubber and Polymer Laboratory used by automotive and engineering firms and their Tier 1 and Tier 2 suppliers.</li>
+      <li>The Pimpri Chinchwad Startup Incubation Centre, set up with PC Smart City and MCCIA on the Auto Cluster premises.</li>
+      <li>MoUs with educational institutions to give students industry practice knowledge with help from industry experts.</li>
+    </ul>
+
+    <h2 class="coo-h">Managing Director&rsquo;s Message</h2>
+    <div class="ac-md">
+      <img src="{% static 'img/ac/Shrikrishna_Gadgil.jpg' %}" alt="Mr. Shrikrishna Gadgil" width="140" height="170">
+      <div>
+        <p class="coo-p"><strong>Mr. Shrikrishna Gadgil</strong><br>CEO and Managing Director</p>
+        <p class="coo-p">The institute remains committed to enhancing the global competitiveness of the auto industry. Highlights of the facilities and plans:</p>
+      </div>
+    </div>
+    <ul class="coo-steps ac-bul">
+      <li>3D printing capacity, including newer machines that can expand output for MSMEs.</li>
+      <li>The NABL-accredited rubber and polymer lab.</li>
+      <li>The startup incubation centre, which currently supports about 13 startups.</li>
+      <li>Infrastructure: two exhibition halls (about 20,000 and 10,000 sq. ft.) and an auditorium seating about 170.</li>
+      <li>Over 200 exhibitions held in the past decade by organizers such as IMTMA, ACMA, CII, AGIS and MESSE, serving machine tools, auto components, rubber, metal, construction and other sectors.</li>
+      <li>Plans to become an excellence centre, offer advanced technology training, and prepare students for industry roles through ITI and engineering college MoUs.</li>
+    </ul>
+
+    <h2 class="coo-h">Services Offered</h2>
+    <div class="ac-svc">
+      {% for s in services %}
+      <article>
+        <h3>{{ s.title }}</h3>
+        <div class="ac-imgs">{% for f in s.images %}<img src="{% static f %}" alt="{{ s.title }}" loading="lazy">{% endfor %}</div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <h2 class="coo-h">Team</h2>
+    <p class="coo-p">Auto Cluster Development and Research Institute Team Members.</p>
+    <img class="ac-hero" src="{% static 'img/ac/auto_cluster_team.png' %}" alt="Auto Cluster team members" loading="lazy">
+
+    <h2 class="coo-h">Contact Details</h2>
+    <ul class="coo-contacts">
+      <li>
+        <h3>Address</h3>
+        <p>Auto Cluster Development &amp; Research Institute, H-Block, Plot No. C-181, Chinchwad East, Mumbai Pune Road, Pune - 411 019</p>
+      </li>
+      <li>
+        <h3>Contact</h3>
+        <p>+91 20 6633 3700<br><a href="http://www.autoclusterpune.org" target="_blank" rel="noopener">www.autoclusterpune.org</a><br><a href="mailto:marketing@autoclusterpune.org">marketing@autoclusterpune.org</a><br><a href="mailto:info@autoclusterpune.org">info@autoclusterpune.org</a></p>
+      </li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+/* Initiatives > Auto Cluster (/initiatives/auto-cluster/). Builds on advisory.css + coo.css. */
+.adv-side-l { text-align: left; padding: 22px 26px 26px; }
+.adv-side-l h2 { margin: 18px 0 6px; font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #fff; }
+.adv-side-l h2:first-child { margin-top: 0; }
+.adv-side-l li + li { border-top: 1px solid rgba(255,255,255,.35); }
+.adv-side-l a { text-align: left; padding: 10px 0; font-size: 16px; }
+.adv-main .adv-title { font-size: 34px; white-space: normal; text-align: center; }
+.ac-hero { display: block; width: 100%; height: auto; margin-top: 24px; border-radius: 8px; }
+.ac-bul { list-style: disc; }
+.ac-md { display: flex; gap: 24px; align-items: flex-start; margin-top: 16px; }
+.ac-md img { flex: none; width: 140px; height: auto; border-radius: 6px; }
+.ac-svc { display: grid; gap: 28px; margin-top: 18px; }
+.ac-svc h3 { margin: 0 0 10px; font-size: 18px; font-weight: 600; color: #00487c; }
+.ac-imgs { display: flex; flex-wrap: wrap; gap: 12px; }
+.ac-imgs img { flex: 1 1 160px; max-width: 100%; min-width: 0; max-height: 220px; object-fit: cover; border-radius: 6px; border: 1px solid #c9d2da; }
+@media (max-width: 1360px) { .adv-main .adv-title { font-size: 27px; } }
+@media (max-width: 768px) {
+  .adv-main .adv-title { font-size: 20px; }
+  .ac-md { flex-direction: column; }
+  .ac-imgs img { flex-basis: 45%; }
+}
+.ac-imgs img:only-child { flex: 0 1 auto; max-height: 340px; width: auto; object-fit: contain; }

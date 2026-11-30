@@ -1,0 +1,33 @@
+{# Blue left menu of the About Us pages. Include with: {% include 'website/partials/about_side.html' with active='committees' %} #}
+<aside class="ab-side" aria-label="About Us">
+  <ul>
+    <li><a href="{% url 'website:about' %}"{% if active == 'about' %} aria-current="page" class="is-on"{% endif %}>About MCCIA</a></li>
+    <li><a href="{% url 'website:vision_mission' %}"{% if active == 'vision' %} aria-current="page" class="is-on"{% endif %}>Vision and Mission</a></li>
+    <li><a href="{% url 'website:executive_board' %}"{% if active == 'board' %} aria-current="page" class="is-on"{% endif %}>Executive Board</a></li>
+    <li><a href="{% url 'website:executive_committee' %}"{% if active == 'exec' %} aria-current="page" class="is-on"{% endif %}>Executive Committee</a></li>
+    <li>
+      <details class="ab-dd">
+        <summary>Committees</summary>
+        <ul>
+          <li><a href="{% url 'website:committees' %}">All Committees</a></li>
+          {% for c in nav_committees %}<li><a href="{% url 'website:committee_detail' c.slug %}"{% if committee and c.pk == committee.pk %} aria-current="page" class="is-on"{% endif %}>{{ c.title }}</a></li>{% endfor %}
+        </ul>
+      </details>
+    </li>
+    <li><a href="{% url 'website:our_team' %}"{% if active == 'team' %} aria-current="page" class="is-on"{% endif %}>Our Team</a></li>
+    <li><a href="{% url 'website:past_presidents' %}"{% if active == 'presidents' %} aria-current="page" class="is-on"{% endif %}>Past Presidents</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mahratta_Chamber_of_Commerce,_Industries_and_Agriculture" target="_blank" rel="noopener">Wiki Page</a></li>
+    <li>
+      <details class="ab-dd"{% if active == 'contact' %} open{% endif %}>
+        <summary>Contact Us</summary>
+        <ul>
+          <li><a href="{% url 'website:contact_us' %}">Our Offices</a></li>
+          <li><a href="{% url 'website:hall_landing' %}">Hall Booking Contact</a></li>
+          <li><a href="{% url 'website:visa_recommendation' %}">Visa Recommendation</a></li>
+          <li><a href="{% url 'website:certificate_of_origin' %}">Certificate of Origin</a></li>
+          <li><a href="{% url 'website:library' %}">Library</a></li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+</aside>

@@ -1,0 +1,31 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}MCCIA Blog - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/publications.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1>MCCIA <span class="accent">Blog</span></h1>
+  </div>
+</section>
+
+<div class="pub-wrap">
+  {% include 'website/partials/publications_tabs.html' with active='blog' %}
+  <h2 class="pub-title"><span>Blog</span></h2>
+
+  <ul class="pub-grid">
+    {% for p in posts %}
+    <li>
+      <a href="{{ p.url }}" target="_blank" rel="noopener">
+        <span class="pub-tags">{% for t in p.tags %}<i>{{ t }}</i>{% endfor %}</span>
+        <h2>{{ p.title }}</h2>
+        <span class="pub-foot"><time>{{ p.date }}</time><span class="pub-go" aria-hidden="true">&rarr;</span></span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% endblock %}

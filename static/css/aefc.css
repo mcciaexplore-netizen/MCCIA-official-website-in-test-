@@ -1,0 +1,20 @@
+/* Services > Agriculture Export Facilitation Centre (/services/agri-export-facilitation-center/). */
+.adv-main .adv-title { font-size: 36px; white-space: normal; text-align: center; }
+.adv-main .coo-h:first-of-type { margin-top: 36px; }
+.ae-slider { position: relative; margin-top: 24px; }
+.ae-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 8px; }
+.ae-track::-webkit-scrollbar { display: none; }
+.ae-track figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 16 / 7; background: #e6edf2; }
+.ae-track img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ae-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0,72,124,.85); color: #fff; font-size: 25px; line-height: 40px; cursor: pointer; }
+.ae-btn:hover { background: #00487c; }
+.ae-btn.prev { left: 12px; } .ae-btn.next { right: 12px; }
+.ae-info { display: block; max-width: 100%; height: auto; margin-top: 18px; }
+.ae-topics { columns: 2; column-gap: 40px; }
+.ae-topics li { break-inside: avoid; }
+@media (max-width: 1360px) { .adv-main .adv-title { font-size: 29px; } }
+@media (max-width: 768px) {
+  .adv-main .adv-title { font-size: 20px; }
+  .ae-track figure { aspect-ratio: 4 / 3; }
+  .ae-topics { columns: 1; }
+}

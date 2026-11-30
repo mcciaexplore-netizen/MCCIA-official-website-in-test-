@@ -1,0 +1,24 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Executive Committee - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/exec.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1 class="split" style="--split: 72%">Elected and Co-opted Members</h1>
+  </div>
+</section>
+
+<div class="mb-wrap ex-wrap">
+  <div class="mb-intro tight">
+    <a class="mb-back" href="{% url 'website:home' %}" aria-label="Back to home">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <p>The Commercial reference Library of MCCIA has been in inception since 6th May 1978. It was inaugurated by the then Union Minister of Industries, Shri George Fernandez. It oversees the scenic beauty of Pune, providing a peaceful reading atmosphere. It is one of the major reference resources in Pune which is open to all.</p>
+  </div>
+  <div class="ex-panel" role="region" aria-label="Executive Committee members"></div>
+</div>
+
+{% endblock %}

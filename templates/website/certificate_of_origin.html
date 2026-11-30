@@ -1,0 +1,39 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Certificate of Origin - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/advisory.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/coo.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="adv">
+  {% include 'website/partials/services_sidebar.html' with active='coo' %}
+
+  <div class="adv-main">
+    <h1 class="adv-title"><span>Certificate of Origin</span></h1>
+    <p class="coo-sub">(Non-Preferential)</p>
+    <p class="adv-lead">MCCIA is authorized to issue Non-Preferential Certificates of Origin to exporters.</p>
+    <p class="coo-p">The service is available only for goods manufactured and exported from India. MCCIA also attests documents such as packing lists and invoices that are used in exports.</p>
+
+    <h2 class="coo-h">Prerequisites</h2>
+    <ol class="coo-steps">
+      {% for step in steps %}<li>{{ step }}</li>{% endfor %}
+    </ol>
+
+    <div class="coo-docs">
+      {% for d in documents %}<a class="coo-btn" href="{{ d.url }}" target="_blank" rel="noopener">{{ d.label }} <span>({{ d.kind }})</span></a>{% endfor %}
+    </div>
+
+    <h2 class="coo-h">Contacts</h2>
+    <ul class="coo-contacts">
+      {% for c in contacts %}
+      <li>
+        <h3>{{ c.office }}</h3>
+        {% for p in c.people %}<p><b>{{ p.name }}</b><br>{% if p.email %}<a href="mailto:{{ p.email }}">{{ p.email }}</a><br>{% endif %}{{ p.phone }}</p>{% endfor %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+{% endblock %}

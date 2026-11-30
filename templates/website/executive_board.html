@@ -1,0 +1,41 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Executive Board - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/presidents.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/board.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<div class="ppt-wrap">
+  <aside class="ppt-side" aria-label="About Us">
+    <ul>
+      <li><a href="{% url 'website:about' %}">About MCCIA</a></li>
+      <li><a href="{% url 'website:vision_mission' %}">Vision and Mission</a></li>
+      <li><a href="{% url 'website:executive_board' %}" aria-current="page" class="is-on">Executive Board</a></li>
+      <li><a href="{% url 'website:executive_committee' %}">Executive Committee</a></li>
+      <li><a href="{% url 'website:committees' %}">Committees</a></li>
+      <li><a href="{% url 'website:our_team' %}">Our Team</a></li>
+      <li><a href="{% url 'website:past_presidents' %}">Past Presidents</a></li>
+      <li><a href="{% url 'website:contact_us' %}">Contact Us</a></li>
+      <li><a href="{% url 'website:career' %}">Career</a></li>
+    </ul>
+  </aside>
+
+  <main class="ppt-main eb-main">
+    <h1 class="ppt-title"><span>Executive Board</span></h1>
+    <ul class="eb-grid">
+      {% for m in members %}
+      <li class="eb-card">
+        <img src="{% static m.photo %}" alt="{{ m.name }}" loading="lazy">
+        <div class="eb-txt">
+          <h2>{{ m.name }}</h2>
+          <p class="eb-role">{{ m.role }}</p>
+          <p class="eb-org">{{ m.org }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </main>
+</div>
+
+{% endblock %}

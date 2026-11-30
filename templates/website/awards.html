@@ -1,0 +1,101 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}MCCIA Annual Awards 2026 - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/awards.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="aw-hero">
+  <div class="aw-wrap">
+    <p class="aw-eyebrow">MCCIA Annual Awards 2026</p>
+    <h1>Excellence<br>doesn&rsquo;t always<br>announce itself</h1>
+    <p class="aw-sub">Recognising excellence across industry, entrepreneurship and social impact.</p>
+    <div class="aw-hero-row">
+      <a class="aw-btn" href="#categories">Interested? &rarr;</a>
+      <p class="aw-close">Nominations close <strong>{{ closing }}</strong></p>
+    </div>
+    <p class="aw-legacy">MCCIA Awards &middot; 79 years of legacy</p>
+  </div>
+</section>
+
+<div class="aw-wrap aw-main">
+  <section class="aw-sec" aria-labelledby="ov-h">
+    <p class="aw-kicker">Overview</p>
+    <h2 id="ov-h">A longstanding platform for the businesses shaping industry</h2>
+    <p>This is an invitation to bring forward the work, the people and the journeys that deserve wider recognition.</p>
+    <p>The MCCIA Awards 2026 recognise such achievements across industry, entrepreneurship, innovation, exports, sustainability and social responsibility.</p>
+    <blockquote>From a breakthrough idea to a resilient entrepreneur, from a business taking Indian capability to global markets to an organisation embedding sustainability in how it operates, excellence takes many forms.</blockquote>
+    <h3 class="aw-h3">Areas we recognise</h3>
+    <ol class="aw-areas">{% for a in areas %}<li><span>{{ forloop.counter|stringformat:"02d" }}</span>{{ a }}</li>{% endfor %}</ol>
+  </section>
+
+  <section class="aw-sec" id="categories" aria-labelledby="cat-h">
+    <p class="aw-kicker">The MCCIA Awards</p>
+    <h2 id="cat-h">Categories for every kind of excellence</h2>
+    <p>Explore the award categories and open one to review its criteria.</p>
+    <ul class="aw-cards">
+      {% for a in awards %}
+      <li><a href="{% url 'website:award_page' a.slug %}">
+        <span class="aw-since">Since {{ a.since }}</span>
+        <strong>{{ a.category }}</strong>
+        <span class="aw-elig">{{ a.eligibility }}</span>
+        <em>{{ a.sidebar }}</em>
+        <span class="aw-go" aria-hidden="true">&rarr;</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="aw-sec" aria-labelledby="rec-h">
+    <h2 id="rec-h">Recognition that goes beyond a trophy</h2>
+    <p>An MCCIA Award places your organisation&rsquo;s achievements within a longstanding industry platform.</p>
+    <ul class="aw-benefits">{% for t, d in benefits %}<li><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ul>
+  </section>
+
+  <section class="aw-sec" aria-labelledby="sel-h">
+    <p class="aw-kicker">Award Selection Process</p>
+    <h2 id="sel-h">From application to announcement</h2>
+    <p>Start by submitting your application. Shortlisted candidates may then be asked for documents, a presentation, or a workplace visit.</p>
+    <ol class="aw-steps">{% for t, d in steps %}<li><span>{{ forloop.counter }}</span><div><h3>{{ t }}</h3><p>{{ d }}</p></div></li>{% endfor %}</ol>
+    <p class="aw-final"><strong>After careful evaluation and deliberation, the jury finalises the awardees.</strong></p>
+  </section>
+
+  <section class="aw-sec" aria-labelledby="faq-h">
+    <p class="aw-kicker">FAQs</p>
+    <h2 id="faq-h">Everything you need to know about applying</h2>
+    <div class="aw-faq">
+      {% for q, paras in faqs %}
+      <details>
+        <summary>{{ q }}</summary>
+        <div class="aw-ans">
+          {% if forloop.counter == 4 %}
+            <p>The MCCIA Annual Awards feature nine categories:</p>
+            <ul>{% for c, n in faq_categories %}<li><strong>{{ c }}</strong><br>{{ n }}</li>{% endfor %}</ul>
+          {% elif forloop.last %}
+            <p>For queries regarding the MCCIA Annual Awards, please contact:</p>
+            <p>{% for n, r in contact.people %}<strong>{{ n }}</strong><br>{{ r }}<br>{% endfor %}</p>
+            <p>Tel: {% for t in contact.tel %}<a href="tel:{{ t|cut:' ' }}">{{ t }}</a>{% if not forloop.last %} / {% endif %}{% endfor %}<br>
+            Mobile: {% for m in contact.mobile %}<a href="tel:+91{{ m }}">{{ m }}</a>{% if not forloop.last %} / {% endif %}{% endfor %}<br>
+            Email: {% for e in contact.email %}<a href="mailto:{{ e }}">{{ e }}</a>{% if not forloop.last %} / {% endif %}{% endfor %}</p>
+          {% else %}
+            {% for p in paras %}<p>{% if forloop.parentloop.counter == 6 and forloop.first %}Visit the <a href="{% url 'website:awards' %}">MCCIA Awards</a> page and select the Award you wish to apply for.{% else %}{{ p }}{% endif %}</p>{% endfor %}
+          {% endif %}
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="aw-cta" aria-labelledby="cta-h">
+    <p class="aw-kicker">Ready to apply?</p>
+    <h2 id="cta-h">Your business belongs among India&rsquo;s best.</h2>
+    <p>Nominations close <strong>{{ closing }}</strong>. The selection process is thorough and fair, assessed by an expert jury and an industry selection committee.</p>
+    <div class="aw-cta-row">
+      <a class="aw-btn" href="#categories">Interested? &rarr;</a>
+      <a class="aw-link" href="mailto:{{ contact.email|join:',' }}">Write to {{ contact.names }}</a>
+    </div>
+    <p class="aw-foot"><a href="tel:+912025709000">+91 20 2570 9000</a> &middot; <a href="mailto:info@mcciapune.com">info@mcciapune.com</a> &middot; <a href="https://www.mcciapune.com">mcciapune.com</a></p>
+  </section>
+</div>
+
+{% endblock %}

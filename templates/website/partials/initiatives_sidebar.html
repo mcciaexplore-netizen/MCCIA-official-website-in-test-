@@ -1,0 +1,25 @@
+<aside class="adv-side adv-side-l" aria-label="Initiatives">
+  <h2>Institutions</h2>
+  <ul>
+    <li><a href="{% url 'website:auto_cluster' %}"{% if active == 'auto' %} aria-current="page"{% endif %}>Auto Cluster</a></li>
+    <li><a href="{% url 'website:electronic_cluster' %}"{% if active == 'ecf' %} aria-current="page"{% endif %}>Electronic Cluster</a></li>
+  </ul>
+  <h2><a href="{% url 'website:awards' %}">Awards</a></h2>
+  <ul>
+    <li><a href="{% url 'website:award_page' 'gs-parkhe-award' %}">Late G. S. Parkhe Award</a></li>
+    <li><a href="{% url 'website:award_page' 'ramabai-joshi-award' %}">Late Ramabai Joshi Award</a></li>
+    <li><a href="{% url 'website:award_page' 'dr-rj-rathi-award' %}">Dr. R. J. Rathi Award</a></li>
+    <li><a href="{% url 'website:award_page' 'bg_deshmukh_award' %}">B. G. Deshmukh IAS Award</a></li>
+    <li><a href="{% url 'website:award_page' 'late-kiran-natu-udyojakta-puraskar-award' %}">Late Kiran Natu Udyojakta Puraskar</a></li>
+    <li><a href="{% url 'website:award_page' 'brig-sb-gorpade-award' %}">Brig. S B Ghorpade Award</a></li>
+    <li><a href="{% url 'website:award_page' 'late-shree-bg-chitale-award' %}">Late Shri B. G. Chitale Award</a></li>
+    <li><a href="{% url 'website:award_page' 's_l_KirloskarExportExcellenceAward' %}">S. L. Kirloskar Export Excellence Award</a></li>
+    <li><a href="{% url 'website:award_page' 'SustainabilityInstituted_KPIT_TechnologiesLtdAward' %}">MCCIA Award for Sustainability instituted by KPIT Technologies Ltd</a></li>
+  </ul>
+  <h2>Initiatives</h2>
+  <ul>
+    <li><a href="{% url 'website:mfg_lean_transfer' %}"{% if active == 'lean' %} aria-current="page"{% endif %}>Mfg Lean Transfer</a></li>
+    <li><a href="{% url 'website:technology_transfer' %}"{% if active == 'tech' %} aria-current="page"{% endif %}>Technology Transfer</a></li>
+    <li><a href="{% url 'website:ppcr' %}"{% if active == 'ppcr' %} aria-current="page"{% endif %}>PPCR</a></li>
+  </ul>
+</aside>

@@ -1,0 +1,19 @@
+/* Initiatives > Fellowship Program (MCCIA Youth Fellowship). MCCIA palette. */
+.fl-wrap { --fn: #00487c; --fg: #3aa94b; width: min(1100px, calc(100% - 2 * var(--pad))); margin: 0 auto; padding: 60px 0 110px; display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 64px; align-items: center; }
+.fl-poster { margin: 0; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid #d3dfe8; box-shadow: 0 1px 2px rgba(16,40,64,.06), 0 18px 40px -16px rgba(16,40,64,.35); transition: transform .3s, box-shadow .3s; }
+.fl-poster:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(16,40,64,.08), 0 26px 50px -18px rgba(16,40,64,.4); }
+.fl-poster img { display: block; width: 100%; height: auto; }
+.fl-eyebrow { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--fg); }
+.fl-body h1 { position: relative; margin: 0 0 30px; padding-bottom: 16px; font-size: 40px; line-height: 54px; font-weight: 700; color: var(--fn); letter-spacing: -.01em; }
+.fl-body h1::after { content: ""; position: absolute; left: 0; bottom: 0; width: 72px; height: 4px; border-radius: 2px; background: var(--fg); }
+.fl-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.fl-btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 30px; border-radius: 999px; background: linear-gradient(135deg, #3aa94b, #1d7a52); color: #fff; font-size: 16px; font-weight: 600; box-shadow: 0 1px 2px rgba(16,40,64,.15), 0 10px 22px -10px rgba(16,40,64,.5); transition: transform .2s, filter .2s; }
+.fl-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.fl-btn-alt { background: #fff; color: var(--fn); border: 1px solid var(--fn); box-shadow: none; }
+.fl-query { margin-top: 44px; padding: 24px 28px; border-radius: 14px; background: #e6edf2; border: 1px solid #a3b8cc; border-top: 4px solid var(--fg); max-width: 420px; box-shadow: 0 1px 2px rgba(16,40,64,.06), 0 6px 18px -8px rgba(16,40,64,.16); }
+.fl-query h2 { margin: 0 0 10px; font-size: 18px; color: var(--fn); }
+.fl-query p { margin: 0 0 8px; font-size: 15px; line-height: 24px; color: #222; }
+.fl-query a { color: var(--fn); font-weight: 600; text-decoration: underline; }
+@media (max-width: 900px) { .fl-wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 40px 0 80px; } .fl-poster { max-width: 420px; margin: 0 auto; } }
+@media (max-width: 768px) { .fl-body h1 { font-size: 27px; line-height: 38px; } .fl-btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .fl-poster, .fl-btn { transition: none; } }

@@ -1,0 +1,31 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Our Team - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/team.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1 class="split" style="--split: 50%">Our Team</h1>
+  </div>
+</section>
+
+
+
+<div class="tm-wrap">
+  <a class="mb-back" href="{% url 'website:home' %}" aria-label="Back to home">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+  </a>
+  {% for row in rows %}
+  <ul class="tm-grid{% if forloop.first %} is-lead{% endif %}">
+    {% for m in row %}
+    <li class="tm">
+      <img src="{% static m.photo %}" alt="{{ m.name }}" loading="lazy">
+      <div class="tm-txt"><h2>{{ m.name }}</h2><p>{{ m.role }}</p></div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</div>
+
+{% endblock %}

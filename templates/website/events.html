@@ -1,0 +1,85 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Events - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/events.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1 class="split" style="--split: 50%">Events</h1>
+  </div>
+</section>
+
+<div class="ev-page">
+  <form class="ev-side" id="ev-form" method="get" action="{% url 'website:events' %}" aria-label="Filter events">
+    <p class="ev-filter">
+      <svg viewBox="0 0 32 28" width="28" height="24" fill="none" stroke="#0b4f86" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 5h28M2 14h28M2 23h28"/><circle cx="20" cy="5" r="3.200" fill="#0b4f86"/><circle cx="10" cy="14" r="3.200" fill="#0b4f86"/><circle cx="21" cy="23" r="3.200" fill="#0b4f86"/></svg>
+      <span>Filter by</span>
+      {% if filters_active %}<a class="ev-clear" href="{% url 'website:events' %}">Clear</a>{% endif %}
+    </p>
+
+    <details class="ev-group" open>
+      <summary>Hall Location <i class="chev" aria-hidden="true"></i></summary>
+      <ul>
+        {% for o in locations %}<li><label{% if not o.count and not o.checked %} class="dim"{% endif %}><input type="checkbox" name="location" value="{{ o.value }}"{% if o.checked %} checked{% endif %}><span>{{ o.label }}</span><em>{{ o.count }}</em></label></li>{% endfor %}
+      </ul>
+    </details>
+
+    <details class="ev-group" open>
+      <summary>Areas of Interest <i class="chev" aria-hidden="true"></i></summary>
+      <ul class="ev-scroll">
+        {% for o in interests %}<li><label{% if not o.count and not o.checked %} class="dim"{% endif %}><input type="checkbox" name="interest" value="{{ o.value }}"{% if o.checked %} checked{% endif %}><span>{{ o.label }}</span><em>{{ o.count }}</em></label></li>{% endfor %}
+      </ul>
+    </details>
+
+    <details class="ev-group" open>
+      <summary>Program Tags <i class="chev" aria-hidden="true"></i></summary>
+      <ul>
+        <li><label><input type="radio" name="program" value=""{% if program_all_checked %} checked{% endif %}><span>All Programs</span></label></li>
+        {% for o in programs %}<li><label{% if not o.count and not o.checked %} class="dim"{% endif %}><input type="radio" name="program" value="{{ o.value }}"{% if o.checked %} checked{% endif %}><span>{{ o.label }}</span><em>{{ o.count }}</em></label></li>{% endfor %}
+      </ul>
+    </details>
+
+    <details class="ev-group" open>
+      <summary>Month <i class="chev" aria-hidden="true"></i></summary>
+      <ul>
+        <li><label><input type="radio" name="month" value=""{% if month_all_checked %} checked{% endif %}><span>All months</span></label></li>
+        {% for o in months %}<li><label{% if not o.count and not o.checked %} class="dim"{% endif %}><input type="radio" name="month" value="{{ o.value }}"{% if o.checked %} checked{% endif %}><span>{{ o.label }}</span><em>{{ o.count }}</em></label></li>{% endfor %}
+      </ul>
+    </details>
+
+    <noscript><button class="btn-apply" type="submit">Apply filters</button></noscript>
+  </form>
+
+  <div class="ev-main">
+    <p class="ev-total" aria-live="polite">{{ events|length }} event{{ events|length|pluralize }}</p>
+    <ul class="ev-list">
+      {% for e in events %}
+      <li class="ev-item">
+        {% if e.poster %}<div class="ev-banner"><img src="{{ e.poster.url }}" alt="{{ e.title }}" loading="lazy"></div>{% endif %}
+        <div class="ev-info">
+          {% if e.program %}<p class="ev-prog">&#9733; {{ e.program }}</p>{% endif %}
+          <h3>{{ e.title }}</h3>
+          <ul class="ev-meta">
+            <li><b>Date</b>{{ e.date_range }}</li>
+            <li><b>Time</b>{{ e.time_range }}</li>
+            <li><b>Venue</b>{{ e.venue }}</li>
+            <li><b>Price</b>{{ e.price_label }}</li>
+          </ul>
+          {% with tags=e.interests.all %}{% if tags %}<ul class="ev-tags">{% for i in tags %}<li><a href="?interest={{ i.name|urlencode }}">{{ i.name }}</a></li>{% endfor %}</ul>{% endif %}{% endwith %}
+        </div>
+        <a class="ev-register" href="{% if e.register_url %}{{ e.register_url }}{% else %}#{% endif %}">Register</a>
+      </li>
+      {% empty %}<li class="ev-none">No events match these filters. <a href="{% url 'website:events' %}">Clear filters</a></li>{% endfor %}
+    </ul>
+  </div>
+</div>
+
+<script>
+(function () {
+  var f = document.getElementById('ev-form');
+  if (f) f.addEventListener('change', function () { f.submit(); });
+})();
+</script>
+{% endblock %}

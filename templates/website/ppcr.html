@@ -1,0 +1,62 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Pune Platform for Covid-19 Response - MCCIA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/page.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/advisory.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/coo.css' %}?v={{ asset_v }}">
+<link rel="stylesheet" href="{% static 'css/ppcr.css' %}?v={{ asset_v }}">{% endblock %}
+{% block content %}
+
+<section class="pg-banner">
+  <div class="mb-wrap">
+    <h1 class="split" style="--split: 42%">PPCR</h1>
+  </div>
+</section>
+
+<div class="adv">
+  {% include 'website/partials/initiatives_sidebar.html' with active='ppcr' %}
+
+  <div class="adv-main pp-art">
+    <div class="pp-donate">
+      <div><p>Link for pan Maharashtra</p><a class="coo-btn" href="https://fundraisers.giveindia.org/fundraisers/pune-platform-for-covid-response" target="_blank" rel="noopener">Donate Now</a></div>
+      <div><p>Link for individual districts</p><a class="coo-btn" href="https://www.mcciapune.com/initiatives/ppcr-dist/" target="_blank" rel="noopener">Donate Now</a></div>
+    </div>
+
+    <h2 class="adv-title"><span>Pune Platform for Covid-19 Response</span></h2>
+    <p class="coo-p">During the onset of the COVID-19 pandemic, MCCIA envisaged the need for a common platform to assess potential gaps in the demand and supply in the healthcare sector which treated Covid-19 patients. This led to the creation of PPCR (Pune Platform for COVID-19 Response), a need-based, time-bound, pro-bono activity. Over the last year, funds have been raised to supplement the steps being taken by the Government to contain the spread of the virus and to extend humanitarian assistance to those in need. This is not just a monetary initiative, the city&rsquo;s brightest minds have collaborated to see it through.</p>
+    <p class="coo-p">PPCR now comprises of 250+ Private &amp; Government hospitals, 10+ Government offices, 150+ Corporates and 1000+ individual donors. From raising funds to channelizing resources, from distribution of ration kits to arranging ventilators/HFNO&rsquo;s and from training medical staff to counselling citizens, PPCR has proactively pursued the cause of supplementing government efforts and helped the system sustain the pandemic pressure.</p>
+
+    <div class="pp-car" id="pp-car" role="region" aria-roledescription="carousel" aria-label="Presentation on PPCR">
+      <div class="pp-track">
+        {% for s in slides %}<figure><img src="{% static s %}" alt="Presentation on PPCR, page {{ forloop.counter }} of {{ slides|length }}" {% if not forloop.first %}loading="lazy"{% endif %}></figure>{% endfor %}
+      </div>
+      <button class="pp-prev" type="button" aria-label="Previous page">&lsaquo;</button>
+      <button class="pp-next" type="button" aria-label="Next page">&rsaquo;</button>
+      <p class="pp-count" aria-live="polite"></p>
+    </div>
+    <p class="coo-p"><a class="pp-dl" href="{{ presentation }}" download>Click here to download the presentation</a></p>
+
+    <p class="coo-p">So far, PPCR has delivered about 50% of Pune&rsquo;s ventilator capacity and increased Pune&rsquo;s COVID beds capacity by 700%. Thanks to these efforts, Pune now has the highest COVID bed capacity and highest ventilator capacity in the country, surpassing Mumbai, Delhi and Bangalore.</p>
+
+    <h2 class="coo-h">Mission Vayu</h2>
+    <p class="coo-p">As the demand for oxygen &amp; ventilators skyrocketed amid the surge in the Covid-19 caseloads, PPCR arranged for the procurement and donation of BiPaPs and Oxygen Concentrators to the worst affected areas across the country. This initiative was supported by the Temasek Foundation, Amazon, Olam, Air India and the Ministry of Civil Aviation. PPCR has supplied this essential COVID equipment to every district in Maharashtra and also to districts also across Rajasthan, Karnataka, Uttar Pradesh, Madhya Pradesh, West Bengal, Gujrat and Tamil Nadu. 12 oxygen generating plants have been set up across the state with the support of corporates like the Tata Group. Mission Vayu came to life and was delivered within a week&rsquo;s time thanks to the active involvement of multiple stakeholders.</p>
+    <p class="coo-p">If you too wish to contribute to this cause and help us save thousands of lives every week, please donate via the following link - <a class="pp-dl" href="https://fundraisers.giveindia.org/fundraisers/pune-platform-for-covid-response" target="_blank" rel="noopener">https://fundraisers.giveindia.org/fundraisers/pune-platform-for-covid-response</a></p>
+    <p class="coo-p">We have also started raising resources for specific districts across Maharashtra. <a class="pp-dl" href="https://www.mcciapune.com/media/printmedia/Mission_Vayu_Flyer_-_India_Donations.pdf" target="_blank" rel="noopener">Click here</a> for more information.</p>
+    <p class="coo-p">For further queries, write to us at <a class="pp-dl" href="mailto:csr@mcciapune.com">csr@mcciapune.com</a></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var car = document.getElementById('pp-car'); if (!car) return;
+  var track = car.querySelector('.pp-track'), n = track.children.length, i = 0, c = car.querySelector('.pp-count');
+  function show(k) { i = (k + n) % n; track.style.transform = 'translateX(' + (-100 * i) + '%)'; c.textContent = (i + 1) + ' / ' + n; }
+  car.querySelector('.pp-prev').addEventListener('click', function () { show(i - 1); });
+  car.querySelector('.pp-next').addEventListener('click', function () { show(i + 1); });
+  var x0 = null;
+  car.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  car.addEventListener('touchend', function (e) { if (x0 !== null) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) show(i + (d < 0 ? 1 : -1)); } x0 = null; });
+  show(0);
+})();
+</script>
+{% endblock %}

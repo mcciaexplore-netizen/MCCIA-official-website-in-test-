@@ -1,0 +1,60 @@
+/* Initiatives > GCC (Pune GCC Summit 2027). MCCIA palette. */
+.gc-hero, .gc-wrap { --gn: #00487c; --gd: #012d50; --gg: #3aa94b; --ggl: #5fd16a; }
+.gc-wrap { width: min(1180px, calc(100% - 2 * var(--pad))); margin: 0 auto; }
+.gc-hero { background: linear-gradient(180deg, #eef4f8, #fff); border-bottom: 4px solid var(--gg); }
+.gc-hero-in { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 48px; align-items: center; padding: 50px 0; }
+.gc-hero img { width: 100%; height: auto; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(16,40,64,.06), 0 14px 32px -14px rgba(16,40,64,.3); }
+.gc-eyebrow { margin: 0 0 6px; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gg); }
+.gc-venue { margin: 0 0 18px; font-size: 16px; color: #333; }
+.gc-hero h1 { margin: 0; font-size: 36px; line-height: 50px; font-weight: 700; color: var(--gn); letter-spacing: -.01em; }
+.gc-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+.gc-btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 28px; border-radius: 999px; background: linear-gradient(135deg, #3aa94b, #1d7a52); color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 1px 2px rgba(16,40,64,.15), 0 10px 22px -10px rgba(16,40,64,.5); transition: transform .2s, filter .2s; }
+.gc-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.gc-btn-alt { background: #fff; color: var(--gn); border: 1px solid var(--gn); box-shadow: none; }
+.gc-on-dark { background: transparent; color: #fff; border-color: #fff; }
+
+.gc-main { padding: 20px 0 100px; }
+.gc-sec { padding-top: 50px; }
+.gc-sec h2 { position: relative; margin: 0 0 22px; padding-bottom: 14px; font-size: 29px; line-height: 42px; font-weight: 600; color: var(--gn); }
+.gc-sec h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 64px; height: 4px; border-radius: 2px; background: var(--gg); }
+.gc-sec p { margin: 0 0 14px; font-size: 16px; line-height: 30px; color: #222; max-width: 920px; }
+.gc-big { padding: 20px 26px; border-radius: 14px; background: linear-gradient(135deg, #00487c, #012d50); border-left: 6px solid var(--gg); color: #fff !important; font-size: 22px !important; line-height: 36px !important; font-weight: 600; }
+.gc-stand .gc-shift { padding: 16px 22px; border-left: 4px solid var(--gg); background: #e6edf2; border-radius: 0 12px 12px 0; font-size: 18px; color: var(--gn); }
+.gc-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.gc-cards li { position: relative; padding: 26px 24px; border-radius: 16px; background: linear-gradient(135deg, #00487c, #012d50); border-top: 4px solid var(--gg); color: #fff; box-shadow: 0 1px 2px rgba(16,40,64,.1), 0 12px 28px -12px rgba(16,40,64,.45); transition: transform .3s, box-shadow .3s; }
+.gc-cards li:hover { transform: translateY(-5px); box-shadow: 0 2px 4px rgba(16,40,64,.12), 0 22px 40px -14px rgba(16,40,64,.55); }
+.gc-cards span { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 14px; border-radius: 50%; background: var(--gg); font-weight: 700; }
+.gc-cards h3 { margin: 0 0 8px; font-size: 18px; color: var(--ggl); }
+.gc-cards p { margin: 0; font-size: 15px; line-height: 24px; color: #fff; }
+.gc-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.gc-ticks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; }
+.gc-ticks li { position: relative; padding: 14px 16px 14px 48px; border-radius: 12px; background: #fff; border: 1px solid #d3dfe8; font-size: 16px; line-height: 25px; box-shadow: 0 1px 2px rgba(16,40,64,.05); }
+.gc-ticks li::before { content: "\2713"; position: absolute; left: 14px; top: 15px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--gg); color: #fff; font-size: 13px; font-weight: 700; }
+.gc-why { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.gc-why li { padding: 22px; border-radius: 14px; background: #e6edf2; border: 1px solid #a3b8cc; border-top: 4px solid var(--gg); box-shadow: 0 1px 2px rgba(16,40,64,.06), 0 6px 18px -8px rgba(16,40,64,.16); }
+.gc-why h3 { margin: 0 0 8px; font-size: 16px; color: var(--gn); }
+.gc-why p { margin: 0 !important; font-size: 15px !important; line-height: 24px !important; }
+.gc-join { margin-top: 56px; padding: 44px 40px; border-radius: 20px; background: linear-gradient(120deg, #012d50, #00487c 60%, #0b6aa3); border-top: 4px solid var(--gg); color: #fff; }
+.gc-join .gc-eyebrow { color: var(--ggl); }
+.gc-join h2 { margin: 0 0 14px; font-size: 29px; color: #fff; }
+.gc-join p { margin: 0 0 14px; font-size: 16px; line-height: 28px; color: #e6f0f7; }
+.gc-join a { color: #fff; text-decoration: underline; }
+.gc-join .gc-btn { text-decoration: none; }
+.gc-contact { margin: 18px 0; padding: 16px 20px; border-radius: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); max-width: 360px; }
+.gc-contact p { margin: 0; font-size: 16px; line-height: 26px; }
+.gc-tag { margin: 24px 0 0 !important; font-size: 18px !important; font-weight: 600; color: var(--ggl) !important; }
+
+@media (max-width: 1100px) { .gc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gc-why { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gc-hero-in { grid-template-columns: 300px minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 768px) {
+  .gc-hero-in { grid-template-columns: minmax(0, 1fr); padding: 32px 0; gap: 24px; }
+  .gc-hero img { max-width: 320px; }
+  .gc-hero h1 { font-size: 25px; line-height: 36px; }
+  .gc-sec h2, .gc-join h2 { font-size: 22px; line-height: 32px; }
+  .gc-sec p { font-size: 16px; line-height: 27px; }
+  .gc-big { font-size: 17px !important; line-height: 30px !important; }
+  .gc-cards, .gc-two, .gc-ticks, .gc-why { grid-template-columns: minmax(0, 1fr); }
+  .gc-two { gap: 0; }
+  .gc-actions .gc-btn { width: 100%; }
+  .gc-join { padding: 30px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .gc-cards li, .gc-btn { transition: none; } }
