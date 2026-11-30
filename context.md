@@ -1,4 +1,4 @@
-# MCCIA website: context log
+﻿# MCCIA website: context log
 
 A running note of what has been implemented or changed, step by step, with links.
 Local site: http://127.0.0.1:8000/ . Full detail lives in [document.md](document.md) (steps) and [ENDPOINTS.md](ENDPOINTS.md) (every endpoint).
@@ -10,6 +10,12 @@ Local site: http://127.0.0.1:8000/ . Full detail lives in [document.md](document
 ---
 
 ## Latest changes (most recent first)
+
+### Python environment rebuilt (Step 82)
+- The old .venv pointed to a Python that no longer exists. Installed Python 3.13.17 and rebuilt .venv from requirements.txt (Django 6.1.3); the old one is kept as .venv_old_lenovo and can be deleted. Run with `.venv\Scripts\python.exe manage.py runserver 8000`. Crawled 88 pages, 408 assets and 26 query links (all 200); POST endpoints and 9 award forms tested on a temporary database.
+
+### MCCIA Blog root tokens (Step 81)
+- Bootstrap 4 root variables and base rules (colours, breakpoints, font stacks, box-sizing, line-height 1.15) added to [publications.css](static/css/publications.css), scoped to a new `pub-blog` class on the wrapper in [mccia_blog.html](templates/website/mccia_blog.html). Montserrat is kept. Tested: five Media pages and all internal links return 200; 32 posts render.
 
 ### Figma banner on listed pages + Digital Directory (Step 80)
 - Added the membership Figma title banner (navy overlay, white/green title, breadcrumb) to Auto Cluster, Electronics Cluster, Mfg. Lean Transfer, PPCR, Pune AFC, CEWE, MCCIA Blog, Sampada, Annual Report and Government Updates; each page's own title is now an h2. Content, fonts (Montserrat) and colours unchanged.
@@ -105,3 +111,4 @@ Several pages use copy that was condensed or paraphrased because the page-fetch 
 
 ## Running the project
 `.venv\Scripts\python.exe manage.py runserver 8000` (the server is already running in the background; it reloads on edits, so a brief 404 right after a change is normal).
+
